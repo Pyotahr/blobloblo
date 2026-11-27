@@ -23,7 +23,7 @@ jobs:
           go-version: "1.27.4"
           cache: false
       - name: Instalar detector de secretos open source
-        run: go install github.com/gitleaks/gitleaks/v8@v8.30.1
+        run: go install github.com/zricethezav/gitleaks/v8@v8.30.1
       - name: Buscar secretos en el historial
         run: gitleaks git --redact --exit-code 1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
