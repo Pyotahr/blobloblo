@@ -16,6 +16,8 @@ Profesor: base y permisos. Cada célula: servicio, aporte React, incorporación 
 
 ## Pipeline de integración
 
-Seguridad de secretos, lint YAML y validación Compose, Sonar de los scripts, build de imagen de validación y scan de esa imagen con Grype. Esta imagen es una herramienta de comprobación, no otro servicio del marketplace. El pipeline NO analiza nuevamente imágenes de servicios ajenos: cada repositorio construye y analiza la suya. Una etapa adicional analiza las imágenes externas de RabbitMQ y PostgreSQL; cualquier cambio de esas referencias debe reflejarse en la matriz de análisis.
+Seguridad de secretos, lint YAML, validación Compose y SAST con Semgrep Community Edition. Grype analiza las imágenes externas de PostgreSQL y RabbitMQ. No existe una imagen de aplicación propia ni un endpoint para ejecutar DAST en este repositorio: los seis repositorios de aplicaciones hacen build, scan image y DAST sobre sus imágenes.
 
-Sonar requiere [configuración docente](docs/SONAR.md) y falla explícitamente mientras falte. No se publican imágenes ni se despliega automáticamente. Las ejecuciones privadas consumen la cuota de Actions: revisar uso y presupuestos.
+[Política y reportes de seguridad](docs/SEGURIDAD.md). No requiere cuenta ni token de un servicio de análisis. Las ejecuciones privadas consumen la cuota de GitHub Actions. Los hallazgos reales bloquean el control correspondiente.
+
+El Dockerfile auxiliar de validación se conserva como herramienta opcional; no es un servicio HTTP, no forma parte de Compose y no se usa en el pipeline vigente. La validación de configuración se ejecuta directamente con Python y Compose.

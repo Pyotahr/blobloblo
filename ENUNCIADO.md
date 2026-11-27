@@ -1,7 +1,7 @@
 # Trabajo grupal · Marketplace interconectado
 
 **Arquitectura de Software · UTEM · Profesor Diego Hernández**  
-**Versión:** propuesta docente 1.7 · 26 de noviembre de 2026.  
+**Versión:** propuesta docente 1.8 · 26 de noviembre de 2026.  
 **Participantes:** 17 estudiantes; cinco células: A, C y D de tres integrantes; B y E de cuatro.  
 **Evaluación:** sistema interconectado, 35% de la nota del curso. Dos hitos internos: 50% y 50%. No constituye una cuarta evaluación ni reemplaza la interrogación individual.
 
@@ -151,7 +151,7 @@ Cada célula entrega carga, éxito, vacío y error de su aporte al frontend cuan
 - **Concurrencia:** además de la última unidad de stock, expliquen cómo protegen operaciones repetidas y cambios simultáneos. Identifiquen la garantía de la base de datos o mecanismo utilizado y demuéstrenla con una prueba.
 - **Escalamiento:** cada célula compara aumentar recursos de una instancia (vertical) con agregar instancias (horizontal). Identifica su cuello de botella, estado compartido y efecto sobre consumidores, duplicados y base de datos. Propone una métrica que permitiría decidir cuándo escalar. No se exige una prueba de carga masiva.
 - **Alta disponibilidad:** el diagrama identifica puntos únicos de fallo y propone redundancia, recuperación y sus límites. Distingan una propuesta de una garantía demostrada: reiniciar un contenedor no prueba alta disponibilidad. No se exige un clúster productivo real.
-- **GitHub y despliegues:** la base incorpora etapas de seguridad, lint/pruebas, Sonar, build Docker y scan de imagen según el repositorio. Cada célula mantiene sus controles y aporta pruebas de negocio/contrato; el profesor configura el servidor/proyectos y credenciales de Sonar. Mientras falte esa configuración, se registra el bloqueo externo y no se penaliza a la célula por ese solo hecho. No se agrega una nota por herramienta. Cada célula aporta cambios revisables y un flujo automatizado de comprobación. El curso documenta cómo desplegar una versión identificada y volver a una versión anterior.
+- **GitHub y despliegues:** la base incorpora etapas de seguridad, lint/pruebas, SAST con Semgrep CE, build Docker, scan de imagen y DAST con OWASP ZAP según corresponda al repositorio. Cada célula mantiene sus controles y aporta pruebas de negocio/contrato; las herramientas de análisis son gratuitas y no requieren una cuenta ni token de análisis. SAST revisa el código sin ejecutarlo; DAST prueba la aplicación ejecutándose. En integración se valida Compose y se analizan imágenes externas, sin inventar un DAST para un repositorio sin aplicación HTTP. No se agrega una nota por herramienta. Cada célula aporta cambios revisables y un flujo automatizado de comprobación. El curso documenta cómo desplegar una versión identificada y volver a una versión anterior.
 - **Ambiente único:** se exige solo PROD académico, ejecutado con Docker Compose y datos ficticios. Las pruebas se realizan durante el desarrollo y en GitHub Actions; no se exige un despliegue QA separado ni promoción entre ambientes. Registren la versión desplegada y el procedimiento de reversión. Nunca usen datos reales ni secretos en GitHub.
 
 **Aceptación transversal por célula:** evidencia separación hexagonal, decisión de persistencia, análisis de escalamiento/disponibilidad y participación en el despliegue. No basta incluir definiciones: cada punto debe referirse a su capacidad y a una consecuencia observable.
@@ -320,7 +320,7 @@ Preguntas orientadoras: «¿Qué cambiaría si el mensaje llega dos veces?», «
 - Confirmar horario de cierre y conversión a nota; entrega en GitHub, fechas y ponderaciones ya confirmadas.
 - Revisar el alcance de aplicación de los contenidos confirmados; no agregar tecnologías o patrones obligatorios no enseñados.
 - Asignar estudiantes a las cinco células y confirmar el dominio propuesto.
-- Habilitar accesos a los siete repositorios privados, entregar y comprobar la base Compose y las plantillas/configuración iniciales; acordar computador de demostración y tecnología del frontend. Comprobar la base técnica y configurar Sonar antes de exigir el análisis a las células; las funcionalidades de negocio siguen pendientes.
+- Habilitar accesos a los siete repositorios privados, entregar y comprobar la base Compose y las plantillas/configuración iniciales; acordar computador de demostración y tecnología del frontend. Comprobar la base técnica y los controles SAST/DAST gratuitos antes de exigirlos a las células; las funcionalidades de negocio siguen pendientes.
 - Mantener la interrogación individual de 35% en su planificación propia; estas dos presentaciones no resuelven su logística.
 
 **Cambios de la versión 1.2:** distribución confirmada de 17 estudiantes en cinco células (3 + 4 + 3 + 3 + 4); despacho y notificaciones quedan bajo E; se actualizan dependencias, pruebas y agenda de ambos hitos. Se mantienen ponderaciones y criterios de las dos rúbricas.
@@ -336,3 +336,5 @@ Preguntas orientadoras: «¿Qué cambiaría si el mensaje llega dos veces?», «
 **Cambios de la versión 1.6:** se incorporan organización y enlaces reales de los siete repositorios, responsabilidades por célula en servicio/frontend/integración y ubicación de evidencias. Se alinean los dos hitos y sus rúbricas comunes sin modificar pesos. Se elimina la consulta agregada del backend de Catálogo para mantener el frontend directo a APIs y sin BFF; se distingue despliegue manual de comprobaciones en Actions.
 
 **Cambios de la versión 1.7:** React y Go confirmados por el profesor; base técnica y controles de seguridad, lint, Sonar, construcción y análisis de imágenes. El profesor configura Sonar; se mantiene una sola nota de proyecto y las ponderaciones de ambos hitos.
+
+**Cambios de la versión 1.8:** por instrucción del profesor se retira Sonar. SAST mediante Semgrep Community Edition y DAST mediante OWASP ZAP Baseline en frontend y servicios; integración valida configuración y analiza imágenes externas. Sin cuentas ni tokens de análisis. El alcance inicial de DAST se limita a los endpoints de la base y debe ampliarse al implementar contratos.
