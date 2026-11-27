@@ -360,29 +360,3 @@ La nota del proyecto es grupal por célula. Las explicaciones de todos aportan e
 **15 de diciembre:** 10 minutos para preparación; 15 para demostración común; 60 para cinco células (7 de demostración/explicación + 5 de preguntas); 25 para revisar fallos seleccionados; 10 de cierre y holgura. La demostración común tiene operadores rotativos y no asigna dirección permanente a una célula.
 
 Preguntas orientadoras: «¿Qué cambiaría si el mensaje llega dos veces?», «¿Qué evidencia demuestra que el cobro ocurrió?», «¿Por qué descartaron la alternativa?», «¿Qué pasa si la compensación también falla?». El propósito es explicar mecanismos y decisiones con evidencia, no leer diapositivas.
-
-## 8. Lista docente antes de publicar
-
-- Confirmar horario de cierre y conversión a nota; entrega en GitHub, fechas y ponderaciones ya confirmadas.
-- Revisar el alcance de aplicación de los contenidos confirmados; no agregar tecnologías o patrones obligatorios no enseñados.
-- Asignar estudiantes a las cinco células y confirmar el dominio propuesto.
-- Habilitar accesos a los siete repositorios privados; comprobar la base Compose y las plantillas/configuración iniciales. Acordar computador de demostración, esquemas/roles SQL, entrega privada de credenciales y conectividad TLS hacia Supabase. Go y React ya están definidos. Comprobar la base técnica y los controles SAST/DAST gratuitos antes de exigirlos a las células; las funcionalidades de negocio siguen pendientes.
-- Mantener la interrogación individual de 35% en su planificación propia; estas dos presentaciones no resuelven su logística.
-
-**Cambios de la versión 1.2:** distribución confirmada de 17 estudiantes en cinco células (3 + 4 + 3 + 3 + 4); despacho y notificaciones quedan bajo E; se actualizan dependencias, pruebas y agenda de ambos hitos. Se mantienen ponderaciones y criterios de las dos rúbricas.
-
-**Control de versión:** esta propuesta desarrolla el encargo actual de marketplace y sustituye para este entregable el dominio tentativo de mesa de ayuda del documento anterior. No modifica ese archivo ni confirma por sí sola decisiones pendientes. No se actualizó `05_ESTADO_SEMESTRE.md` porque no está disponible en esta copia del proyecto.
-
-**Cambios de la versión 1.3:** primera rúbrica común a todas las células; frontend único modular con responsabilidades repartidas; rutas ilustrativas de despliegue gratuito con GitHub y límites documentados. La decisión del frontend fue confirmada por el profesor y se acota en la versión 1.4.
-
-**Registro histórico de la versión 1.4 — reemplazado en ambientes por la versión 1.5:** frontend único de tres pantallas (catálogo, compra y seguimiento); aportes repartidos entre las cinco células; sin microfrontends ni paneles técnicos obligatorios. Despliegue común con Compose, ambientes QA/PROD aislados y URL pública opcional. Se mantienen las ponderaciones y rúbricas.
-
-**Cambios de la versión 1.5 — decisión confirmada:** un solo ambiente PROD académico con Docker Compose; se retira QA separado y la promoción QA→PROD de entregables y rúbricas. Sin BFF. Se explicitan siete repositorios y la responsabilidad compartida de integración sobre una base inicial docente. Las pruebas durante desarrollo y en GitHub Actions se mantienen.
-
-**Cambios de la versión 1.6:** se incorporan organización y enlaces reales de los siete repositorios, responsabilidades por célula en servicio/frontend/integración y ubicación de evidencias. Se alinean los dos hitos y sus rúbricas comunes sin modificar pesos. Se elimina la consulta agregada del backend de Catálogo para mantener el frontend directo a APIs y sin BFF; se distingue despliegue manual de comprobaciones en Actions.
-
-**Cambios de la versión 1.7:** React y Go confirmados por el profesor; base técnica y controles de seguridad, lint, Sonar, construcción y análisis de imágenes. El profesor configura Sonar; se mantiene una sola nota de proyecto y las ponderaciones de ambos hitos.
-
-**Cambios de la versión 1.8:** por instrucción del profesor se retira Sonar. SAST mediante Semgrep Community Edition y DAST mediante OWASP ZAP Baseline en frontend y servicios; integración valida configuración y analiza imágenes externas. Sin cuentas ni tokens de análisis. El alcance inicial de DAST se limita a los endpoints de la base y debe ampliarse al implementar contratos.
-
-**Cambios de la versión 1.9:** se incorpora la conexión PostgreSQL en Supabase proporcionada por el profesor, sin contraseña; se distingue recurso externo de los contenedores Compose y se documentan migraciones, configuración y separación de datos. Se consolidan Go, React, ambiente PROD único, siete repositorios, integración compartida y SAST/DAST gratuitos en una tabla de acuerdos vigentes. Se alinean entregables y rúbricas sin modificar sus ponderaciones. Los roles, esquemas y el acceso efectivo no se dan por provisionados ni comprobados.
