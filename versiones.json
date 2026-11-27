@@ -1,0 +1,23 @@
+{
+  "estado": "Base docente; completar revisiones exactas para cada hito",
+  "repositorios": {
+    "servicio-catalogo": {
+      "revision": null
+    },
+    "servicio-pedidos": {
+      "revision": null
+    },
+    "servicio-inventario": {
+      "revision": null
+    },
+    "servicio-pagos": {
+      "revision": null
+    },
+    "servicio-despacho-notificaciones": {
+      "revision": null
+    },
+    "marketplace-frontend": {
+      "revision": null
+    }
+  }
+}
