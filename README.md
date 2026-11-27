@@ -13,4 +13,6 @@ Implementar contratos y criterios del [enunciado](https://github.com/utem-arquit
 
 ## Pipeline
 
-Seguridad (Gitleaks CLI y govulncheck), lint/pruebas, Sonar con Quality Gate, construcción Docker y análisis de esa misma imagen con Grype. Hallazgos altos/críticos bloquean el análisis de imagen. No se publican imágenes ni se despliega automáticamente. Revisar [configuración de Sonar](docs/SONAR.md): sin configurar, esa etapa falla explícitamente. El build/scan puede ejecutarse para diagnosticar aunque Sonar no esté listo; una entrega completa requiere todos los controles aplicables aprobados.
+Seguridad de secretos y dependencias, lint/pruebas, SAST con Semgrep Community Edition, build Docker, scan de la misma imagen con Grype y DAST con OWASP ZAP Baseline en contenedor temporal. Requiere aprobar seguridad, lint y SAST antes de construir. No requiere cuenta ni token para análisis. No publica imágenes ni realiza un despliegue permanente.
+
+[Política, alcance y reportes de seguridad](docs/SEGURIDAD.md). Las capacidades de negocio y su cobertura de pruebas siguen a cargo de las células.
