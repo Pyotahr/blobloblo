@@ -1,25 +1,40 @@
-# Trabajo grupal · Marketplace interconectado
+# Trabajo grupal final · Marketplace interconectado
 
-**Arquitectura de Software · UTEM · Profesor Diego Hernández**  
-**Versión:** propuesta docente 1.9 · 26 de noviembre de 2026.  
-**Participantes:** 17 estudiantes; cinco células: A, C y D de tres integrantes; B y E de cuatro.  
-**Evaluación:** sistema interconectado, 35% de la nota del curso. Dos hitos internos: 50% y 50%. No constituye una cuarta evaluación ni reemplaza la interrogación individual.
+**Arquitectura de Software · UTEM · Diego Hernández**  
+**Versión 2.0 · 29 de noviembre de 2026**
 
-**Confirmado por el profesor:** backends en **Go**, frontend en **React** y persistencia SQL provista en **PostgreSQL administrado por Supabase**, con los parámetros de conexión de la sección 3. Se mantiene un frontend único con tres pantallas principales (catálogo, compra y seguimiento), despliegue común con Docker Compose en un único ambiente PROD académico y URL pública opcional. No se exige ambiente QA separado ni BFF; el frontend consulta las APIs de las células. Presentaciones el 8 y 15 de diciembre de 2026, con 50% del proyecto en cada hito. Contenidos trabajados: microservicios, saga, mensajería, colas, circuit breaker, arquitectura hexagonal, bases de datos SQL y NoSQL, concurrencia, alta disponibilidad, escalamiento vertical y horizontal, GitHub, despliegues y ambientes QA/PROD. La entrega se realiza mediante los repositorios de GitHub enlazados en este documento. Hora de cierre y conversión de puntaje a nota: pendientes. Diagramas y formatos documentales son medios de evidencia; no se exige dominar una notación no enseñada.
+## Resumen del trabajo
 
-### Decisiones vigentes para este trabajo
+Como curso construirán **Mercado Común**, un marketplace: una plataforma donde un cliente consulta productos, compra y sigue su pedido. El sistema debe funcionar de principio a fin aunque algunas partes fallen o reciban solicitudes repetidas.
 
-| Aspecto | Acuerdo actual |
-|---|---|
-| Equipos | Cinco células: A, C y D de 3 estudiantes; B y E de 4. Total: 17. |
-| Backend y frontend | Cinco capacidades backend en Go y una aplicación React con catálogo, compra y seguimiento. Sin BFF ni microfrontends. |
-| Repositorios | Un repositorio de servicio por célula, uno de frontend y uno de integración; enlaces y responsables en la sección 3. |
-| Ejecución | Un ambiente PROD académico; Docker Compose ejecuta las aplicaciones y la mensajería y documenta la conexión a PostgreSQL externo. URL pública opcional. |
-| Datos | PostgreSQL en Supabase para el componente SQL. El uso justificado de NoSQL acordado en el alcance se mantiene; motor y capacidad se cierran en el primer hito. |
-| Controles | Secretos y dependencias, lint/pruebas, SAST con Semgrep CE, build y scan de imágenes propias y DAST con ZAP Baseline donde hay aplicación HTTP. En integración: configuración, scripts y referencias a imágenes externas. Sin Sonar ni cuentas de análisis obligatorias. |
-| Evaluación | Proyecto: 35% del curso. Hitos del 8 y 15 de diciembre de 2026: 50% cada uno. No se agrega otra nota. |
+Se organizarán en **cinco células** que desarrollan capacidades distintas y las conectan mediante contratos: acuerdos sobre los datos, operaciones y resultados que intercambian. Cada célula entrega su servicio, aporta al frontend común y participa en la integración.
 
-## 1. Enunciado para estudiantes
+| Célula | Responsabilidad principal | Integrantes |
+|---|---|---:|
+| A | Catálogo, precios y estructura del frontend | 3 |
+| B | Pedidos y coordinación de la saga | 4 |
+| C | Inventario y reservas | 3 |
+| D | Pagos simulados y tolerancia a fallos | 3 |
+| E | Despacho y notificaciones | 4 |
+
+**Lo esencial que deben entregar:**
+
+1. **Diseño y contratos acordados:** responsabilidades claras, arquitectura, interfaces revisadas entre células y decisiones justificadas.
+2. **Sistema integrado:** cinco capacidades backend en **Go**, un frontend **React** con catálogo, compra y seguimiento, y ejecución común mediante **Docker Compose**.
+3. **Persistencia y comunicación:** PostgreSQL en **Supabase**, un uso justificado de NoSQL y mensajería para los procesos que corresponda. Cada servicio mantiene los datos de su responsabilidad.
+4. **Pruebas y evidencia:** demostrar una compra exitosa y el comportamiento frente a falta de stock, pago rechazado, mensajes duplicados y dependencias caídas, según la responsabilidad de cada célula.
+5. **Entrega en GitHub:** código, contratos, instrucciones, versiones y resultados de pruebas enlazados desde el README de `marketplace-integracion`. Cada integrante explica su aporte.
+
+| Fecha | Presentación | Peso dentro del proyecto |
+|---|---|---:|
+| **8 de diciembre de 2026** | Contratos y arquitectura: qué ofrece cada célula, cómo se conectan y cómo comprobarán que funciona. | **50%** |
+| **15 de diciembre de 2026** | Demostración del sistema integrado ante el curso, con evidencias de funcionamiento y fallos. | **50%** |
+
+El proyecto representa **35% de la nota final del curso**. Las dos presentaciones forman parte de esa misma evaluación. Las rúbricas completas y los entregables de cada fecha están en las secciones 4 y 5.
+
+**Alcance acotado:** una compra contiene un producto y una cantidad; los pagos y las notificaciones son simulados. Se utiliza un único ambiente **PROD académico**, con datos ficticios. No se exige una URL pública, un BFF, microfrontends ni un ambiente QA separado. La hora de cierre y la escala de conversión a nota se comunicarán por el canal del curso.
+
+## 1. Problema y alcance
 
 La empresa ficticia **Mercado Común** necesita coordinar compras de productos ofrecidos por distintos vendedores. Durante una campaña, muchos clientes intentan comprar el mismo stock. Además, el medio de pago y el sistema de despacho pueden responder lentamente o estar temporalmente caídos.
 
@@ -43,7 +58,7 @@ Cada célula implementa una capacidad de negocio con datos bajo su responsabilid
 
 ## 2. Células y criterios de aceptación
 
-Los nombres de operaciones y eventos de esta propuesta expresan significado; el curso acuerda sus nombres definitivos, formato y transporte en el primer hito. Cada célula identifica los contratos de los que es proveedora, consumidora o ambas. Recibir una llamada no significa consumir una API ajena: no deben inventar dependencias para cumplir una cantidad de contratos. Cada célula participa en la revisión de al menos un contrato con otra célula.
+Los nombres de operaciones y eventos de este enunciado expresan significado; el curso acuerda sus nombres definitivos, formato y transporte en el primer hito. Cada célula identifica los contratos de los que es proveedora, consumidora o ambas. Recibir una llamada no significa consumir una API ajena: no deben inventar dependencias para cumplir una cantidad de contratos. Cada célula participa en la revisión de al menos un contrato con otra célula.
 
 ### A · Catálogo, consulta y estructura del frontend — 3 estudiantes
 
@@ -61,7 +76,7 @@ Los nombres de operaciones y eventos de esta propuesta expresan significado; el 
 
 ### B · Pedidos y coordinación de la saga — 4 estudiantes
 
-**Responsabilidad:** mantener el estado del pedido y coordinar la **saga**, secuencia de transacciones locales con acciones compensatorias cuando el flujo no puede completarse. Se propone orquestación: Pedidos decide el siguiente paso y solicita acciones a las otras capacidades.
+**Responsabilidad:** mantener el estado del pedido y coordinar la **saga**, secuencia de transacciones locales con acciones compensatorias cuando el flujo no puede completarse. Como punto de partida pueden usar orquestación: Pedidos decide el siguiente paso y solicita acciones a las otras capacidades. Justifiquen la coordinación que implementen.
 
 **Ofrece:** creación y consulta de pedido; eventos de compra confirmada o cancelada. **Consume:** precio de A, reserva de C y operaciones de D. Los eventos son consumidos por las funciones de despacho y notificaciones de E.
 
@@ -135,14 +150,14 @@ El curso entrega **una aplicación web integrada**, organizada en secciones. No 
 | A | Estructura y navegación comunes, listado de productos y entrada a la consulta de compra. |
 | B | Formulario mínimo para crear una compra y vista de su estado, incluyendo cancelación o compensación pendiente. |
 | C | Disponibilidad de stock para catálogo/compra; reservas y concurrencia se demuestran con pruebas o herramientas de API, sin pantalla adicional obligatoria. |
-| D | Resultado del pago en compra/seguimiento; reversas y fallos se demuestran mediante pruebas o herramientas de API. Controles visuales opcionales solo en modo docente controlado. |
+| D | Resultado del pago en compra/seguimiento; reversas y fallos se demuestran mediante pruebas o herramientas de API. Controles visuales opcionales solo en modo de prueba controlado. |
 | E | Vista de seguimiento de despacho y avisos asociados al pedido. |
 
 El alcance visual obligatorio se limita a **tres pantallas principales: catálogo, compra y seguimiento**. A aporta catálogo y navegación; B aporta creación y estado del pedido; C aporta los datos de disponibilidad; D aporta el resultado del pago; E aporta despacho y notificaciones en seguimiento. No se exigen cinco pantallas ni un panel administrativo. Las vistas de stock/reservas y controles de simulación de fallos indicados en la tabla son apoyos técnicos opcionales: pueden demostrarse mediante pruebas, consola o herramientas de API.
 
 Cada célula entrega carga, éxito, vacío y error de su aporte al frontend cuando correspondan, y documenta sus variables de conexión. A integra la navegación, pero no programa las pantallas de los demás. El frontend común utiliza React y los servicios utilizan Go; el curso valida la integración en el primer hito. No se evalúan animaciones, identidad gráfica ni funcionalidades comerciales adicionales.
 
-**Aceptación común:** desde la aplicación se puede seleccionar un producto, iniciar la compra y consultar su resultado y seguimiento sin editar código ni usar herramientas de desarrollo. Las pantallas técnicas pueden quedar en una sección docente. Los controles de inyección de fallos no quedan abiertos en el ambiente final.
+**Aceptación común:** desde la aplicación se puede seleccionar un producto, iniciar la compra y consultar su resultado y seguimiento sin editar código ni usar herramientas de desarrollo. Las pantallas técnicas pueden quedar en una sección técnica de demostración. Los controles de inyección de fallos no quedan abiertos en el ambiente final.
 
 ## 3. Acuerdos técnicos comunes
 
@@ -151,12 +166,12 @@ Cada célula entrega carga, éxito, vacío y error de su aporte al frontend cuan
 - **Cambios:** registren quién acepta un cambio incompatible, cómo se avisa y cómo se mantiene o migra la versión anterior. Un contrato publicado unilateralmente no cuenta como acordado.
 - **Mensajería:** definan la distribución de eventos y las colas de cada consumidor. Asuman que un mensaje puede entregarse más de una vez. La **idempotencia** significa que repetir una misma operación no repite su efecto de negocio. No prometan entrega «exactamente una vez» sin demostrar qué garantiza cada parte.
 - **Consistencia:** documenten cómo evitan que un cambio confirmado en datos quede sin su mensaje correspondiente. Pueden justificar una estrategia enseñada o acotar y demostrar la recuperación de esa ventana de fallo; no se exige un patrón adicional no visto en clases.
-- **Tecnología confirmada:** frontend único en React y cinco backends en Go, a solicitud del profesor. Se utilizan herramientas open source; cada célula decide las bibliotecas y el diseño de persistencia dentro de la base SQL provista y del componente NoSQL acordado y cumple los contratos comunes. Un SaaS gratuito no equivale a software open source. No se exige una marca cloud ni alojamiento pagado.
+- **Tecnología:** frontend único en React y cinco backends en Go. Se utilizan herramientas open source; cada célula decide las bibliotecas y el diseño de persistencia dentro de la base SQL provista y del componente NoSQL acordado y cumple los contratos comunes. Un SaaS gratuito no equivale a software open source. No se exige una marca cloud ni alojamiento pagado.
 - **Ejecución:** entreguen un ambiente común reproducible; se acepta despliegue compartido o ejecución local integrada con instrucciones y configuración. No se exige alta disponibilidad real. Usen datos ficticios y mantengan secretos fuera del repositorio.
 - **Evidencia:** logs correlacionados, estados persistidos y resultados de pruebas deben permitir seguir la compra. No se evalúa por número de commits ni por volumen de código.
 - **IA:** se permite como apoyo. Cada célula documenta una hipótesis propia, qué verificó, evidencia y adaptación. Si utilizó IA, señala su aporte. Los integrantes deben comprender y explicar la solución.
 
-### Aplicación de los demás contenidos enseñados
+### Contenidos que deben aplicar
 
 - **Arquitectura hexagonal:** cada célula separa reglas de negocio de entradas y salidas mediante puertos (interfaces que necesita u ofrece el núcleo) y adaptadores (implementaciones para HTTP, mensajería, persistencia o proveedor externo). Entrega un esquema y muestra un caso donde puede probar la regla sin depender de la infraestructura. El lenguaje backend es Go; no se exige programación orientada a objetos ni una biblioteca específica para estructurar los puertos y adaptadores.
 - **SQL y NoSQL:** PostgreSQL administrado en Supabase es el recurso SQL provisto. Cada célula justifica qué datos mantiene allí y cómo los organiza según transacciones, consultas y consistencia. El sistema común debe contener al menos un uso justificado de SQL y uno de NoSQL, acordados en el primer hito; no se pide duplicar cada servicio en ambos modelos. Inventario y pagos son candidatos para SQL; catálogo o notificaciones pueden explorar NoSQL. Son propuestas, no asignaciones obligatorias. Se evalúa el ajuste al problema, no la cantidad de motores.
@@ -168,9 +183,9 @@ Cada célula entrega carga, éxito, vacío y error de su aporte al frontend cuan
 
 **Aceptación transversal por célula:** evidencia separación hexagonal, decisión de persistencia, análisis de escalamiento/disponibilidad y participación en el despliegue. No basta incluir definiciones: cada punto debe referirse a su capacidad y a una consecuencia observable.
 
-### Conexión SQL provista por el profesor
+### Conexión a la base SQL
 
-El componente SQL del trabajo utiliza **PostgreSQL en Supabase**, un servicio administrado externo al computador donde se ejecuta Compose. Los siguientes datos fueron suministrados por el profesor; **no se incluye la contraseña**:
+El componente SQL del trabajo utiliza **PostgreSQL en Supabase**, un servicio administrado externo al computador donde se ejecuta Compose. Utilicen los siguientes parámetros; **la contraseña se entrega por un canal privado**:
 
 | Parámetro | Valor informado |
 |---|---|
@@ -192,19 +207,19 @@ PGUSER=postgres
 
 **Configuración y comprobación:** cada servicio que use SQL recibe sus valores mediante variables de entorno o un archivo local excluido de Git. El frontend React solo consulta APIs: nunca recibe la contraseña, una cadena de conexión PostgreSQL ni credenciales en variables `VITE_`. Las pruebas automáticas no deben modificar los datos del PROD compartido; usen datos/recursos temporales aislados para sus comprobaciones.
 
-Usen conexión cifrada TLS y validación del certificado; la configuración recomendada es `sslmode=verify-full` con el certificado de la base montado como archivo y su ruta indicada al driver. El profesor debe proporcionar o verificar esa configuración antes del uso compartido. Si la conexión directa no funciona desde la red de ejecución, revisen su compatibilidad IPv6 y soliciten al profesor la conexión de Session pooler obtenida del panel del proyecto; no inventen otro host ni desactiven TLS para resolverlo. [Supabase: conexión a PostgreSQL](https://supabase.com/docs/guides/database/connecting-to-postgres), [TLS y certificados](https://supabase.com/docs/guides/platform/ssl-enforcement).
+Usen conexión cifrada TLS y validación del certificado; la configuración recomendada es `sslmode=verify-full` con el certificado de la base montado como archivo y su ruta indicada al driver. Verifiquen los parámetros y el certificado de conexión antes de integrar el servicio. Si la conexión directa no funciona desde la red de ejecución, revisen su compatibilidad IPv6 y soliciten por el canal del curso los parámetros de Session pooler del proyecto; no inventen otro host ni desactiven TLS para resolverlo. [Supabase: conexión a PostgreSQL](https://supabase.com/docs/guides/database/connecting-to-postgres), [TLS y certificados](https://supabase.com/docs/guides/platform/ssl-enforcement).
 
 **Responsabilidades y separación de datos:** compartir una base física no permite que un servicio consulte o modifique tablas de otra célula. Los intercambios de negocio siguen pasando por contratos. Cada célula mantiene sus migraciones (cambios versionados de estructura), datos ficticios y consultas bajo su responsabilidad.
 
-Como convención inicial, se propone un esquema —espacio de nombres dentro de PostgreSQL— para cada capacidad que utilice SQL: `catalogo`, `pedidos`, `inventario`, `pagos` y `despacho_notificaciones`. No se obliga a usar SQL en una capacidad asignada al componente NoSQL. Los nombres y responsables se acuerdan en el primer hito. **La creación de esquemas y roles específicos aún no se ha realizado como parte de este documento.**
+Acuerden un esquema —espacio de nombres dentro de PostgreSQL— para cada capacidad que utilice SQL. Pueden usar los nombres `catalogo`, `pedidos`, `inventario`, `pagos` y `despacho_notificaciones`. No se obliga a usar SQL en una capacidad asignada al componente NoSQL. Los nombres y responsables se acuerdan en el primer hito. Verifiquen qué esquema y credenciales tienen asignados antes de crear tablas o ejecutar migraciones.
 
-El usuario `postgres` es el acceso informado por el profesor, no evidencia de aislamiento de permisos. Se recomienda que el profesor habilite roles con acceso solo al esquema de cada servicio y distribuya las credenciales por privado. Mientras exista un usuario compartido, la separación de esquemas es una convención arquitectónica y no garantiza por sí sola que un equipo no pueda acceder a otros datos. La asignación de roles y permisos queda como preparación docente pendiente; los estudiantes no administran cuentas ni contraseñas de otras células.
+El usuario de referencia es `postgres`. Utilicen las credenciales y los permisos que se les asignen, sin administrar cuentas de otras células. Mientras exista un usuario compartido, separar esquemas no constituye aislamiento de permisos: respeten los límites de datos y comuniquen cualquier acceso que exceda su responsabilidad.
 
-**Estado de la base técnica:** los repositorios incluyen scaffolding y un PostgreSQL local de ejemplo en Compose. Agregar estos parámetros al enunciado no conecta automáticamente los servicios a Supabase. Para la entrega, adapten la configuración a la base SQL externa y representen esa dependencia en el diagrama; el PostgreSQL local puede conservarse para pruebas aisladas o como referencia, sin convertirlo en un segundo ambiente PROD ni exigir una segunda base SQL operativa. El acceso efectivo, TLS y permisos deben comprobarse antes de integrar: no se afirma que estén verificados en este documento.
+**Estado de la base técnica:** los repositorios incluyen scaffolding y un PostgreSQL local de ejemplo en Compose. Agregar estos parámetros al enunciado no conecta automáticamente los servicios a Supabase. Para la entrega, adapten la configuración a la base SQL externa y representen esa dependencia en el diagrama; el PostgreSQL local puede conservarse para pruebas aisladas o como referencia, sin convertirlo en un segundo ambiente PROD ni exigir una segunda base SQL operativa. Antes de integrar, comprueben el acceso efectivo, TLS y los permisos de su servicio.
 
 ### Repositorios e infraestructura común
 
-La organización [utem-arquitectura-software-2026](https://github.com/utem-arquitectura-software-2026) y los siete repositorios siguientes **ya están creados y son privados**. Los repositorios ya contienen una base docente React para el frontend, Go para los cinco backends y Docker Compose para integración, además de los controles automáticos indicados. Esa base no implementa las capacidades de negocio ni acredita integración del marketplace. El profesor debe habilitar el acceso de los estudiantes antes de iniciar el trabajo.
+La organización [utem-arquitectura-software-2026](https://github.com/utem-arquitectura-software-2026) y los siete repositorios siguientes **ya están creados y son privados**. Los repositorios ya contienen una base inicial React para el frontend, Go para los cinco backends y Docker Compose para integración, además de los controles automáticos indicados. Esa base no implementa las capacidades de negocio ni acredita integración del marketplace. Comprueben que pueden acceder a su repositorio y a los dos repositorios compartidos; comuniquen por el canal del curso cualquier bloqueo de acceso.
 
 | Repositorio | Responsable | Qué debe mantener |
 |---|---|---|
@@ -214,7 +229,7 @@ La organización [utem-arquitectura-software-2026](https://github.com/utem-arqui
 | [servicio-pagos](https://github.com/utem-arquitectura-software-2026/servicio-pagos) | D · 3 integrantes | Backend de pagos/reversas, proveedor ficticio, circuit breaker, simulación de fallos y pruebas. |
 | [servicio-despacho-notificaciones](https://github.com/utem-arquitectura-software-2026/servicio-despacho-notificaciones) | E · 4 integrantes | Despacho y notificaciones con responsabilidades y consumidores diferenciados, pruebas de mensajería y configuración propia. Un repositorio no obliga a un solo proceso. |
 | [marketplace-frontend](https://github.com/utem-arquitectura-software-2026/marketplace-frontend) | Todas; A coordina estructura y navegación | Una aplicación web y un despliegue. Cada célula mantiene su aporte a catálogo, compra o seguimiento, sus llamadas a APIs y sus estados de error. |
-| [marketplace-integracion](https://github.com/utem-arquitectura-software-2026/marketplace-integracion) | Todas; profesor administra | README común de entrega, `compose.yaml`, contratos oficiales, arquitectura común, versiones, datos de prueba y evidencias integradas. No es un BFF ni otro servicio de negocio. |
+| [marketplace-integracion](https://github.com/utem-arquitectura-software-2026/marketplace-integracion) | Todas las células | README común de entrega, `compose.yaml`, contratos oficiales, arquitectura común, versiones, datos de prueba y evidencias integradas. No es un BFF ni otro servicio de negocio. |
 
 #### Qué aporta cada célula a los repositorios compartidos
 
@@ -226,13 +241,13 @@ La organización [utem-arquitectura-software-2026](https://github.com/utem-arqui
 | D | Resultado del pago y reversa dentro de compra/seguimiento, con detalle técnico opcional fuera del flujo del cliente. | Incorpora Pagos y proveedor ficticio a Compose; aporta contratos de cobro/consulta/reversa y evidencia de duplicados, resultado incierto y circuito. |
 | E | Seguimiento del despacho y notificaciones del pedido. | Incorpora sus procesos a Compose; configura sus colas/suscripciones en la base común, aporta contratos de despacho/avisos y evidencia de consumo, duplicados y recuperación. |
 
-#### Base docente y mantenimiento compartido
+#### Uso de la base inicial e integración compartida
 
-El profesor entrega la base inicial de Compose, instrucciones de arranque, plantillas de contratos y configuración sin secretos. El profesor informa la conexión PostgreSQL en Supabase y prepara los accesos; las células acuerdan la organización de datos, el componente NoSQL y la configuración de mensajería; esa base no resuelve los contratos ni las reglas de negocio evaluadas. Cada célula incorpora y mantiene sus componentes y conexiones. Los alumnos no son evaluados por código inicial que haya entregado el profesor, sino por su adaptación, comprensión e integración.
+Los repositorios contienen una base inicial de Go, React, Compose, plantillas y controles automáticos. Completen los contratos, la organización de datos, el componente NoSQL y la configuración de mensajería. Cada célula incorpora y mantiene sus componentes y conexiones. La evaluación considera su adaptación, comprensión e integración de esa base, junto con las capacidades de negocio que implementen.
 
-Cada célula designa un enlace de integración. Es una función temporal dentro de su grupo, no una sexta célula ni una nota adicional. Los cinco enlaces coordinan nombres de servicios, puertos, configuración y datos de prueba; ninguna célula queda a cargo de reparar los servicios ajenos. El profesor administra permisos y resuelve bloqueos del entorno base. Se acuerda un computador para la demostración, sin exigir disponibilidad permanente ni URL pública.
+Cada célula designa un enlace de integración. Es una función temporal dentro de su grupo, no una sexta célula ni una nota adicional. Los cinco enlaces coordinan nombres de servicios, puertos, configuración y datos de prueba; ninguna célula queda a cargo de reparar los servicios ajenos. Registren los bloqueos de acceso o configuración por el canal del curso. Se acuerda un computador para la demostración, sin exigir disponibilidad permanente ni URL pública.
 
-Los cambios se proponen mediante **pull requests** (solicitudes de revisión). En contratos, revisan proveedor y consumidores afectados; en Compose y otros recursos compartidos, revisa al menos otra célula afectada. Si falta acceso o una función de revisión no está habilitada por el plan, registren el acuerdo en una issue o acta enlazada. No se exige revisión del profesor en cada cambio. No reemplacen toda la configuración común para incorporar un solo servicio.
+Los cambios se proponen mediante **pull requests** (solicitudes de revisión). En contratos, revisan proveedor y consumidores afectados; en Compose y otros recursos compartidos, revisa al menos otra célula afectada. Si falta acceso o una función de revisión no está habilitada por el plan, registren el acuerdo en una issue o acta enlazada. La revisión técnica se realiza entre las células afectadas. No reemplacen toda la configuración común para incorporar un solo servicio.
 
 #### Dónde queda cada evidencia
 
@@ -247,11 +262,11 @@ Los contratos oficiales se mantienen en `marketplace-integracion`; las copias qu
 
 ### Ejemplos de despliegue con GitHub y herramientas gratuitas
 
-**Ruta acordada:** sistema completo con Compose en un computador disponible, con un único ambiente PROD académico. La URL pública es opcional. La segunda ruta es una ampliación opcional, sin puntaje adicional. Los proveedores de alojamiento mencionados son ejemplos, no requisitos. «PROD» nombra el ambiente final académico con datos ficticios, no una promesa de servicio comercial. Condiciones consultadas el 26 de noviembre de 2026; revisen cuotas antes de crear recursos. Software open source ejecutado en un computador disponible no equivale a alojamiento cloud gratuito.
+**Ruta acordada:** sistema completo con Compose en un computador disponible, con un único ambiente PROD académico. La URL pública es opcional. La segunda ruta es una ampliación opcional, sin puntaje adicional. Los proveedores de alojamiento mencionados son ejemplos, no requisitos. «PROD» nombra el ambiente final académico con datos ficticios, no una promesa de servicio comercial. Revisen las cuotas vigentes antes de crear recursos. Software open source ejecutado en un computador disponible no equivale a alojamiento cloud gratuito.
 
 #### Ruta 1 · Sistema completo con Compose en un computador disponible
 
-**Componentes y límites:** frontend React y servicios Go ejecutados con Docker Engine y Compose; PostgreSQL en Supabase como dependencia SQL externa; una base NoSQL y RabbitMQ para mensajería según los acuerdos de integración. La organización de datos, las bibliotecas y los contratos corresponden a los estudiantes; Go, React y el recurso SQL ya están definidos por el profesor. Requiere un equipo con recursos suficientes y disponibilidad durante la demostración; no exige contratar alojamiento.
+**Componentes y límites:** frontend React y servicios Go ejecutados con Docker Engine y Compose; PostgreSQL en Supabase como dependencia SQL externa; una base NoSQL y RabbitMQ para mensajería según los acuerdos de integración. La organización de datos, las bibliotecas y los contratos corresponden a los estudiantes; Go, React y el recurso SQL ya están definidos. Requiere un equipo con recursos suficientes y disponibilidad durante la demostración; no exige contratar alojamiento.
 
 1. `marketplace-integracion` fija versiones de los cinco repositorios de servicio y de `marketplace-frontend`. Incluye archivos de despliegue, ejemplos de configuración sin secretos y datos iniciales.
 2. Al abrir un pull request, GitHub Actions ejecuta pruebas de contrato y comprobaciones de los componentes modificados. Si pasan, registra el identificador de la versión candidata. Actions ofrece uso gratuito de ejecutores estándar en repositorios públicos; en privados deben revisar su cuota. [GitHub: facturación de Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
@@ -259,7 +274,7 @@ Los contratos oficiales se mantienen en `marketplace-integracion`; las copias qu
 4. Se despliega una versión identificada que haya aprobado las comprobaciones de GitHub Actions. El despliegue puede ser manual y documentado; automatizarlo es opcional. [Docker: despliegue con Compose](https://docs.docker.com/compose/how-tos/production/).
 5. Se comprueba desde el navegador y se registra versión, hora y resultado. Para volver atrás se conserva la versión anterior y se documenta la compatibilidad de sus datos; cambiar de imagen no revierte automáticamente una migración de base de datos.
 
-**Ejemplo de recorrido:** pull request → Actions aprueba pruebas → versión identificada `entrega-02` → despliegue con Compose en PROD académico → compra desde el frontend. GitHub ejecuta las comprobaciones; los contenedores permanentes viven en el equipo de demostración, no en un ejecutor temporal de Actions. Si el profesor no tiene acceso por red, se demuestra por pantalla compartida y se entregan instrucciones reproducibles.
+**Ejemplo de recorrido:** pull request → Actions aprueba pruebas → versión identificada `entrega-02` → despliegue con Compose en PROD académico → compra desde el frontend. GitHub ejecuta las comprobaciones; los contenedores permanentes viven en el equipo de demostración, no en un ejecutor temporal de Actions. Si el sistema no es accesible por red, demuestren su ejecución por pantalla compartida y entreguen instrucciones reproducibles.
 
 #### Ruta 2 · Frontend público gratuito y sistema completo en el equipo de demostración
 
@@ -272,7 +287,7 @@ El frontend puede publicarse como **sitio estático gratuito en Render**, conect
 
 **Límites relevantes de Render Free:** los servicios web se suspenden tras 15 minutos sin tráfico; no disponen de discos persistentes ni escalamiento a varias instancias, y sus horas gratuitas se comparten dentro del workspace. Si se eligiera adicionalmente su PostgreSQL gratuito, este expira a los 30 días; esa alternativa no es la base SQL provista para este trabajo. Por ello, esta ruta no garantiza alojar gratis y permanentemente todo el marketplace ni demuestra alta disponibilidad. Documenten arranque y recuperación. [Render: límites de los recursos gratuitos](https://render.com/docs/free).
 
-**Elección confirmada para este plazo:** ruta 1 para demostrar todo el sistema; ruta 2 solo si desean además una URL pública del frontend y pueden resolver el acceso a las APIs sin comprometer la integración. Las dos tienen la misma valoración si cumplen contratos, reproducibilidad, despliegue en PROD académico y evidencia. No se otorgan puntos por contratar infraestructura.
+**Ruta de entrega:** ruta 1 para demostrar todo el sistema; ruta 2 solo si desean además una URL pública del frontend y pueden resolver el acceso a las APIs sin comprometer la integración. Las dos tienen la misma valoración si cumplen contratos, reproducibilidad, despliegue en PROD académico y evidencia. No se otorgan puntos por contratar infraestructura.
 
 ## 4. Hito 1 · Contratos y arquitectura · 8 de diciembre
 
@@ -286,11 +301,11 @@ El `README.md` de [marketplace-integracion](https://github.com/utem-arquitectura
 2. Diagrama común de contexto y de componentes ejecutables con sus datos y comunicaciones; se puede usar C4 si fue enseñado. Una vista común, con detalle por célula cuando ayude.
 3. Secuencia de compra exitosa y secuencia de fallo con compensación, estados de saga y comportamiento ante resultado incierto.
 4. Contratos versionados, ejemplos válidos/ inválidos y constancia de revisión de proveedor y consumidores mediante issue, pull request o acta breve.
-5. Dos decisiones justificadas por célula: problema, alternativa descartada, elección y consecuencia. Incluyan la decisión que más afecta a otro equipo y la organización de sus datos en el recurso SQL provisto o componente NoSQL acordado; distingan decisiones propias de las tecnologías ya fijadas por el profesor. Adjuntan el esquema hexagonal y análisis de escalamiento y disponibilidad por célula; el mapa común representa el despliegue en PROD académico con Compose.
+5. Dos decisiones justificadas por célula: problema, alternativa descartada, elección y consecuencia. Incluyan la decisión que más afecta a otro equipo y la organización de sus datos en el recurso SQL provisto o componente NoSQL acordado; distingan decisiones propias de las tecnologías ya fijadas para el trabajo. Adjuntan el esquema hexagonal y análisis de escalamiento y disponibilidad por célula; el mapa común representa el despliegue en PROD académico con Compose.
 6. Plan de aceptación: escenarios, datos iniciales, resultado esperado y responsables de producir la evidencia. Una demostración pequeña de intercambio ofrecido o consumido, real o mediante simulador, valida al menos un contrato por célula.
-7. Plan de incorporación a Compose por célula: componentes, conexiones, persistencia y configuración necesaria, incluyendo la dependencia externa de Supabase cuando corresponda, su esquema/rol propuesto y quién debe habilitarlo. No se exige todavía la compra completa funcionando. Riesgos y pendientes con responsable y fecha; indiquen qué está simulado y qué parte de la base docente ya está disponible.
+7. Plan de incorporación a Compose por célula: componentes, conexiones, persistencia y configuración necesaria, incluyendo la dependencia externa de Supabase cuando corresponda, su esquema/rol propuesto y quién debe habilitarlo. No se exige todavía la compra completa funcionando. Riesgos y pendientes con responsable y fecha; indiquen qué está simulado y qué parte de la base inicial ya está disponible.
 
-**Presentación por célula:** 8 minutos de exposición y 4 de preguntas/acuerdo con consumidores. Todos intervienen. Se presenta qué ofrece, qué necesita, una secuencia, un fallo y qué evidencia validará el acuerdo. Los pares consumidores deben señalar conformidad o una discrepancia concreta.
+**Presentación por célula:** 8 minutos de exposición y 4 de revisión de acuerdos con consumidores. Todos intervienen. Se presenta qué ofrece, qué necesita, una secuencia, un fallo y qué evidencia validará el acuerdo. Los pares consumidores deben señalar conformidad o una discrepancia concreta.
 
 ### Rúbrica del hito 1 — 100 puntos
 
@@ -301,7 +316,7 @@ La misma rúbrica se aplica a las cinco células. Se evalúa su responsabilidad 
 | Alcance y diseño de la solución | 20 | Define responsabilidad, límites, datos e interfaces; el diseño permite ubicar su repositorio de servicio y sus aportes al frontend y a la integración compartidos. | Diseño comprensible con una omisión menor de alcance o relación. | Límites confusos o diseño desconectado de su responsabilidad. | No presenta diseño evaluable. |
 | Calidad de los contratos | 25 | Sus interfaces necesarias especifican datos y significado, ejemplos válidos e inválidos, resultados alternativos y versión, de forma que otro equipo pueda utilizarlas. | Contratos utilizables con omisiones menores que no impiden el intercambio principal. | Contratos ambiguos o incompletos que requieren supuestos del consumidor. | No presenta contratos utilizables. |
 | Acuerdos y plan de integración | 20 | Proveedores y consumidores registran revisión; identifica dependencias, aportes propios a Compose/frontend, secuencia de integración y pendientes con responsables y fechas. | Hay revisión y plan, con un acuerdo o dependencia pendiente claramente identificado. | Acuerdos unilaterales o plan sin responsables ni secuencia verificable. | No hay evidencia de coordinación. |
-| Justificación de decisiones | 20 | Justifica al menos dos decisiones de su alcance con problema, alternativa, consecuencias y efecto en otros; distingue decisiones propias, recursos docentes provistos y propuestas pendientes. | Una decisión completa o dos con comparación o consecuencias poco desarrolladas. | Enumera tecnologías o patrones sin justificar su ajuste al caso. | No presenta decisiones justificadas. |
+| Justificación de decisiones | 20 | Justifica al menos dos decisiones de su alcance con problema, alternativa, consecuencias y efecto en otros; distingue decisiones propias, recursos iniciales provistos y propuestas pendientes. | Una decisión completa o dos con comparación o consecuencias poco desarrolladas. | Enumera tecnologías o patrones sin justificar su ajuste al caso. | No presenta decisiones justificadas. |
 | Validación y comunicación | 15 | Valida al menos un intercambio ofrecido o consumido, real o simulado, y define pruebas con resultados esperados para su función y un fallo; todos explican su aporte. | Validación o pruebas parcialmente completas, con explicación suficiente. | Solo exposición descriptiva o resultados esperados no observables. | No presenta validación ni explicación evaluable. |
 
 ## 5. Hito 2 · Sistema integrado y demostración al curso · 15 de diciembre
@@ -310,12 +325,12 @@ La misma rúbrica se aplica a las cinco células. Se evalúa su responsabilidad 
 
 ### Entregables
 
-1. Código y revisión exacta de cada servicio y del frontend en sus repositorios. El README de `marketplace-integracion` enlaza los aportes de cada célula a su servicio, al frontend y a Compose/contratos/pruebas comunes, con pull requests o evidencia equivalente. Se informa qué base fue entregada por el profesor y qué completó el equipo.
+1. Código y revisión exacta de cada servicio y del frontend en sus repositorios. El README de `marketplace-integracion` enlaza los aportes de cada célula a su servicio, al frontend y a Compose/contratos/pruebas comunes, con pull requests o evidencia equivalente. Se informa qué corresponde a la base inicial y qué completó el equipo.
 2. Instrucciones para iniciar el sistema completo, datos de prueba y pasos de demostración. Enlacen las comprobaciones ejecutadas en GitHub Actions y registren por separado la versión desplegada en PROD académico con Compose, la verificación del flujo y el procedimiento de reversión. El despliegue manual documentado es válido; no se exige que GitHub Actions realice el despliegue. Incluyan cómo activar los fallos simulados y configurar conexiones sin revelar credenciales. Documenten migraciones y datos ficticios de su responsabilidad; no publiquen volcados ni datos de otras células.
 3. Arquitectura y contratos actualizados, con cambios respecto al primer hito y aceptación de consumidores afectados.
 4. Evidencias de las pruebas comunes y de los criterios de aceptación propios: resultado esperado, resultado obtenido y enlace o registro que lo demuestra. Incluyan al menos una comprobación automatizada de contrato y una del mecanismo de fallo o duplicación bajo su responsabilidad. Enlacen también los reportes SAST, DAST y de imágenes que correspondan, indicando el alcance analizado y el tratamiento de hallazgos. El DAST inicial sobre salud no acredita cobertura de las futuras APIs de negocio.
 5. Registro breve de decisiones finales, limitaciones y un caso de hipótesis–verificación–adaptación por célula, señalando uso de IA cuando exista.
-6. Presentación y demostración ante el grupo curso. Cada integrante explica una contribución y evidencia. Las preguntas del proyecto no sustituyen la interrogación individual, que conserva su nota propia.
+6. Presentación y demostración ante el grupo curso: 7 minutos por célula para demostrar y explicar, más 5 minutos de revisión de evidencias y decisiones. Cada integrante explica una contribución con evidencia. La interrogación individual del curso conserva su evaluación propia.
 
 ### Pruebas comunes obligatorias
 
@@ -331,7 +346,7 @@ La misma rúbrica se aplica a las cinco células. Se evalúa su responsabilidad 
 | Mensaje duplicado e inválido | Sin despacho/aviso duplicado; mensaje inválido aislado con causa y continuidad de consumo. | E (despacho y notificaciones) |
 | Dos compras por última unidad | A lo sumo una reserva aceptada; stock nunca negativo. | B, C |
 
-Las pruebas se ejecutan antes de la exposición y se entregan sus resultados. Durante la clase se demuestra el flujo exitoso y una selección de fallos indicada por el profesor; no es necesario repetir todas las pruebas en vivo. No presenten un simulador como integración real: declaren qué partes están conectadas y cuáles sustituidas.
+Las pruebas se ejecutan antes de la exposición y se entregan sus resultados. Durante la clase se demuestra el flujo exitoso y una selección de los fallos exigidos para sus capacidades; no es necesario repetir todas las pruebas en vivo. No presenten un simulador como integración real: declaren qué partes están conectadas y cuáles sustituidas.
 
 ### Rúbrica del hito 2 — 100 puntos
 
@@ -347,16 +362,8 @@ Rúbrica común para las cinco células: los mecanismos y fallos se valoran seg�
 
 ## 6. Cálculo y aplicación de las rúbricas
 
-Cada criterio se califica con nivel entero de 0 a 3. **Aporte = peso × nivel / 3**. Los pesos de cada hito suman 100. **Puntaje del proyecto = 0,50 × puntaje hito 1 + 0,50 × puntaje hito 2.** La conversión de puntaje a nota y su exigencia se informan por el profesor según las reglas del curso; no se fija aquí una escala nueva.
+Cada criterio se califica con nivel entero de 0 a 3. **Aporte = peso × nivel / 3**. Los pesos de cada hito suman 100. **Puntaje del proyecto = 0,50 × puntaje hito 1 + 0,50 × puntaje hito 2.** La conversión de puntaje a nota y su exigencia se comunicarán por el canal del curso según las reglas de la asignatura.
 
-La rúbrica se aplica por célula, con evidencias comunes para la integración. Los siete repositorios no generan siete notas: cada célula recibe un puntaje por hito considerando sus aportes en los tres espacios que le corresponden (servicio propio, frontend e integración). No se califica cantidad de repositorios, commits o pull requests; se evalúan resultados y comprensión. La misma evidencia puede sustentar criterios distintos, pero no genera puntos adicionales por estar copiada en varios lugares. Un fallo ajeno no implica automáticamente la misma pérdida para todos: el profesor distingue el origen y revisa cumplimiento propio, pruebas contra el contrato acordado, reporte oportuno y colaboración en resolverlo. Una prueba con simulador acredita el contrato, pero no acredita por sí sola integración real. No se aplican descuentos adicionales fuera de los criterios por el mismo hecho.
+La rúbrica se aplica por célula, con evidencias comunes para la integración. Los siete repositorios no generan siete notas: cada célula recibe un puntaje por hito considerando sus aportes en los tres espacios que le corresponden (servicio propio, frontend e integración). No se califica cantidad de repositorios, commits o pull requests; se evalúan resultados y comprensión. La misma evidencia puede sustentar criterios distintos, pero no genera puntos adicionales por estar copiada en varios lugares. Un fallo ajeno no implica automáticamente la misma pérdida para todos: se considera el origen del fallo, el cumplimiento propio, las pruebas contra el contrato acordado, el reporte oportuno y la colaboración en resolverlo. Una prueba con simulador acredita el contrato, pero no acredita por sí sola integración real. No se aplican descuentos adicionales fuera de los criterios por el mismo hecho.
 
-La nota del proyecto es grupal por célula. Las explicaciones de todos aportan evidencia al criterio de comprensión; no se establece una fórmula individual adicional ni sanciones automáticas. Ausencias y situaciones especiales se resuelven según las reglas institucionales y el profesor.
-
-## 7. Organización propuesta de las dos sesiones — 120 minutos cada una
-
-**8 de diciembre:** 10 minutos de mapa común; 60 minutos para cinco células (8 de presentación + 4 de preguntas cada una); 35 minutos de revisión cruzada y cierre de discrepancias; 15 minutos de holgura y acuerdos. Los contratos se entregan antes de iniciar la sesión para permitir revisión; la hora concreta se informará.
-
-**15 de diciembre:** 10 minutos para preparación; 15 para demostración común; 60 para cinco células (7 de demostración/explicación + 5 de preguntas); 25 para revisar fallos seleccionados; 10 de cierre y holgura. La demostración común tiene operadores rotativos y no asigna dirección permanente a una célula.
-
-Preguntas orientadoras: «¿Qué cambiaría si el mensaje llega dos veces?», «¿Qué evidencia demuestra que el cobro ocurrió?», «¿Por qué descartaron la alternativa?», «¿Qué pasa si la compensación también falla?». El propósito es explicar mecanismos y decisiones con evidencia, no leer diapositivas.
+La nota del proyecto es grupal por célula. Las explicaciones de todos aportan evidencia al criterio de comprensión; no se establece una fórmula individual adicional ni sanciones automáticas. Las ausencias y situaciones especiales se resuelven según las reglas institucionales.
