@@ -1,0 +1,5 @@
+# Tiempo hasta «no disponible» en el frontend (cliente HTTP común, plazo 5 s) · 2026-12-12T00:47:27-03:00
+$ node herramientas/medir-no-disponible.mjs http://localhost:8081   # catálogo arriba, PostgreSQL detenido
+API apagada (conexión rechazada)   estado=no_disponible codigo=SIN_CONEXION           t=0.030 s
+API colgada (sin respuesta)        estado=no_disponible codigo=PLAZO_AGOTADO          t=5.011 s
+Catálogo con base caída (503)      estado=no_disponible codigo=CATALOGO_NO_DISPONIBLE t=0.031 s
