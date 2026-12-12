@@ -1,0 +1,24 @@
+# QA completa en ramas hito2/integracion de Mercado-comun-Borrador · 2026-12-12T01:05:55-03:00
+
+## servicio-catalogo · https://github.com/Mercado-comun-Borrador/servicio-catalogo/actions/runs/48927831622
+- Seguridad de código y dependencias: success
+- SAST · Semgrep Community Edition: success
+- Lint y pruebas Go: success
+- Build Docker: success
+- DAST · OWASP ZAP Baseline: success
+- Scan image: success
+
+## marketplace-frontend · https://github.com/Mercado-comun-Borrador/marketplace-frontend/actions/runs/48928358506
+- SAST · Semgrep Community Edition: success
+- Lint, pruebas y build React: success
+- Seguridad de código y dependencias: success
+- Build Docker: success
+- DAST · OWASP ZAP Baseline: success
+- Scan image: success
+
+## marketplace-integracion · https://github.com/Mercado-comun-Borrador/marketplace-integracion/actions/runs/48927836172
+- SAST · Semgrep Community Edition: success
+- Seguridad de código y dependencias: success
+- Lint y validación Compose: success
+- Scan imagen de infraestructura (postgres:17-alpine): failure
+- Scan imagen de infraestructura (rabbitmq:4-management-alpine): failure
