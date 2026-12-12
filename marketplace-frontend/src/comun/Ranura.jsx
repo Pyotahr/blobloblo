@@ -13,7 +13,7 @@ class Aislamiento extends React.Component {
     return { fallo: true }
   }
   componentDidCatch(error) {
-    console.error(`[ranura ${this.props.nombre}]`, error)
+    console.error('[ranura]', this.props.nombre, error)
   }
   render() {
     if (this.state.fallo) return <p role="alert" className="aviso aviso-caido">Sección no disponible.</p>

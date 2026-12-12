@@ -3,6 +3,7 @@
 package main
 
 import (
+	"bytes"
 	"embed"
 	"encoding/json"
 	"errors"
@@ -115,9 +116,9 @@ func nuevoHandler(files fs.FS, configPath string) http.Handler {
 			}
 			h.Set("Content-Type", "application/json")
 			h.Set("Cache-Control", "no-store")
-			_, _ = w.Write(config)
+			http.ServeContent(w, r, "config.json", time.Time{}, bytes.NewReader(config))
 		case limpia == "/" || limpia == "/index.html":
-			servirIndex(w, index)
+			servirIndex(w, r, index)
 		case strings.HasPrefix(limpia, "/assets/"):
 			h.Set("Cache-Control", "public, max-age=31536000, immutable")
 			static.ServeHTTP(w, r)
@@ -131,13 +132,14 @@ func nuevoHandler(files fs.FS, configPath string) http.Handler {
 				http.NotFound(w, r)
 				return
 			}
-			servirIndex(w, index)
+			servirIndex(w, r, index)
 		}
 	})
 }
 
-func servirIndex(w http.ResponseWriter, index []byte) {
+// servirIndex entrega el index.html incrustado en el build (contenido fijo, sin datos del cliente).
+func servirIndex(w http.ResponseWriter, r *http.Request, index []byte) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-cache")
-	_, _ = w.Write(index)
+	http.ServeContent(w, r, "index.html", time.Time{}, bytes.NewReader(index))
 }
