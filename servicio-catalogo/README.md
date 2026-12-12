@@ -22,6 +22,7 @@ transport (HTTP) ──► application (casos de uso, plazo 2 s) ──► ports
                               domain (Producto, reglas, errores)
 ```
 
+- Puertos: entrada `ports.ConsultaCatalogo` (lo implementa `application.Catalogo`, lo usa `transport`) y salida `ports.RepositorioProductos`.
 - `internal/domain`, `internal/application` e `internal/ports` no importan `net/http` ni `pgx`; se comprueba con `grep -rn 'net/http\|pgx' internal/domain internal/application internal/ports`.
 - Cadena de plazos: núcleo **2 s** → servidor **3 s** (`TimeoutHandler`, con 503 en formato común) → B espera 3,5 s y el frontend 5 s.
 - Un producto con precio < 1 o moneda ≠ CLP nunca se publica: el servicio responde 503 antes que un precio dudoso.

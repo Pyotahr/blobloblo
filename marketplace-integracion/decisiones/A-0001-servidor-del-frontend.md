@@ -1,6 +1,6 @@
 # Decisión A-0001 · Servidor del frontend: Go mínimo, no nginx
 
-**Célula:** A · **Fecha:** 12-dic-2026 · **Estado:** aceptada en el borrador
+**Célula:** A · **Fecha:** 12-dic-2026 · **Estado:** aceptada en el borrador · **Cambia** lo dicho en el informe del Hito 1, §6.1 («nginx sirve la aplicación»)
 
 Contexto y problema:
 El frontend React se compila a archivos estáticos, pero necesita tres cosas que un servidor de archivos no da por defecto. (1) Al recargar `/seguimiento/:pedidoId` o `/producto/:id`, el servidor debe devolver `index.html` en vez de 404. (2) Las URL de las seis API deben poder cambiarse sin reconstruir la imagen; con `VITE_*` quedan fijas al compilar. (3) Una política CSP que permita llamar solo a esas URL.
@@ -20,6 +20,8 @@ Se elige la opción 2.
 Consecuencias y células afectadas:
 - **Todas las células (B–E):** sus secciones leen la URL de su API con `useConfig().<servicio>` (`pedidos`, `inventario`, `pagos`, `despacho`, `notificaciones`). Las variables `VITE_*` desaparecen.
 - **Compose:** el contenedor `frontend` monta `./frontend/config.json:/config/config.json:ro`.
+- **Punto único de fallo** (Hito 1 §6.1): pasa a ser el contenedor `frontend` (Go) en vez de nginx; el análisis no cambia.
+- Caché: el Hito 1 proponía caché corta para lecturas del frontend; por ahora el catálogo responde `Cache-Control: no-store` para todos, porque es más simple y no arriesga que B reciba un precio viejo. Se puede afinar después.
 - Lo que se pierde frente a nginx: compresión gzip y HTTP/2 sin esfuerzo. No hacen falta para una demo local.
 
 Evidencia y condición para revisar la decisión:

@@ -14,6 +14,9 @@ import (
 // PlazoNucleo es el primer eslabón de la cadena de plazos: núcleo 2 s, servidor HTTP 3 s, cliente 3,5–5 s.
 const PlazoNucleo = 2 * time.Second
 
+// Catalogo implementa ports.ConsultaCatalogo.
+var _ ports.ConsultaCatalogo = (*Catalogo)(nil)
+
 // Catalogo implementa las consultas de productos.
 type Catalogo struct {
 	repo  ports.RepositorioProductos
