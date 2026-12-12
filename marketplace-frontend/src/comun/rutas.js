@@ -1,0 +1,39 @@
+// Rutas del frontend sin librería (ADR 0002): History API + coincidencia de patrones.
+// Lógica pura para poder probarla con node --test.
+
+export const rutas = [
+  { id: 'catalogo', patron: '/', titulo: 'Catálogo' },
+  { id: 'producto', patron: '/producto/:id', titulo: 'Producto' },
+  { id: 'seguimiento', patron: '/seguimiento/:pedidoId', titulo: 'Seguimiento' },
+]
+
+const segmentoSeguro = /^[A-Za-z0-9._~-]{1,64}$/
+
+// resolver devuelve { id, params } o { id: 'no-encontrada', params: {} }.
+export function resolver(ruta) {
+  const limpia = (ruta || '/').split(/[?#]/)[0].replace(/\/+$/, '') || '/'
+  const partes = limpia.split('/').filter(Boolean)
+  for (const r of rutas) {
+    const esperado = r.patron.split('/').filter(Boolean)
+    if (esperado.length !== partes.length) continue
+    const params = {}
+    let ok = true
+    for (let i = 0; i < esperado.length; i++) {
+      if (esperado[i].startsWith(':')) {
+        let valor
+        try { valor = decodeURIComponent(partes[i]) } catch { ok = false; break }
+        if (!segmentoSeguro.test(valor)) { ok = false; break }
+        params[esperado[i].slice(1)] = valor
+      } else if (esperado[i] !== partes[i]) { ok = false; break }
+    }
+    if (ok) return { id: r.id, params }
+  }
+  return { id: 'no-encontrada', params: {} }
+}
+
+// construir arma una ruta a partir de su id y parámetros (codificados).
+export function construir(id, params = {}) {
+  const r = rutas.find((x) => x.id === id)
+  if (!r) throw new Error(`ruta desconocida: ${id}`)
+  return r.patron.replace(/:([A-Za-z]+)/g, (_, k) => encodeURIComponent(params[k] ?? ''))
+}

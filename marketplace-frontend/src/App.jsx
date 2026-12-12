@@ -1,12 +1,22 @@
-import React, { useState } from 'react'
-import { pages } from './pages.js'
+import React from 'react'
+import { Enlace, useRuta } from './comun/navegacion.jsx'
+
+function Pagina() {
+  const { ruta } = useRuta()
+  switch (ruta.id) {
+    case 'catalogo': return <section><h2>Catálogo</h2></section>
+    case 'producto': return <section><h2>Producto {ruta.params.id}</h2></section>
+    case 'seguimiento': return <section><h2>Seguimiento del pedido {ruta.params.pedidoId}</h2></section>
+    default: return <section><h2>Página no encontrada</h2><Enlace a="/">Volver al catálogo</Enlace></section>
+  }
+}
 
 export default function App() {
-  const [selected, setSelected] = useState('catalogo')
-  const page = pages.find((item) => item.id === selected)
-  return <main>
-    <header><p>Arquitectura de Software · UTEM</p><h1>Mercado Común</h1></header>
-    <nav aria-label="Navegación principal">{pages.map((item) => <button key={item.id} aria-current={selected === item.id ? 'page' : undefined} onClick={() => setSelected(item.id)}>{item.title}</button>)}</nav>
-    <section aria-labelledby="page-title"><h2 id="page-title">{page.title}</h2><p>{page.description}</p><p className="notice">Base docente: esta pantalla todavía no realiza operaciones de negocio.</p></section>
-  </main>
+  return <>
+    <header className="cabecera">
+      <Enlace a="/" className="marca">Mercado Común</Enlace>
+      <nav aria-label="Navegación principal"><Enlace a="/">Catálogo</Enlace></nav>
+    </header>
+    <main><Pagina /></main>
+  </>
 }
