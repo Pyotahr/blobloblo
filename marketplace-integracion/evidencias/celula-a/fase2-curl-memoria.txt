@@ -1,0 +1,105 @@
+$ curl -i http://localhost:8081/health
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: demo-11868
+X-Frame-Options: DENY
+Content-Length: 16
+
+{"estado":"ok"}
+
+
+$ curl -i http://localhost:8081/ready
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: demo-10789
+X-Frame-Options: DENY
+Content-Length: 19
+
+{"estado":"listo"}
+
+
+$ curl -i http://localhost:8081/api/v1/productos
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: demo-29628
+X-Frame-Options: DENY
+Content-Length: 436
+
+[{"id":"p-001","nombre":"Botella deportiva","descripcion":"Botella 750 ml","precio":9990,"moneda":"CLP","actualizadoEn":"2026-12-05T12:00:00Z"},{"id":"p-002","nombre":"Polera técnica","descripcion":"Polera de secado rápido","precio":14990,"moneda":"CLP","actualizadoEn":"2026-12-05T12:00:00Z"},{"id":"p-003","nombre":"Gorro de lana","descripcion":"Gorro térmico","precio":5990,"moneda":"CLP","actualizadoEn":"2026-12-05T12:00:00Z"}]
+
+
+$ curl -i http://localhost:8081/api/v1/productos/p-001
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: demo-588
+X-Frame-Options: DENY
+Content-Length: 143
+
+{"id":"p-001","nombre":"Botella deportiva","descripcion":"Botella 750 ml","precio":9990,"moneda":"CLP","actualizadoEn":"2026-12-05T12:00:00Z"}
+
+
+$ curl -i http://localhost:8081/api/v1/productos/p-999
+HTTP/1.1 404 Not Found
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: demo-31597
+X-Frame-Options: DENY
+Content-Length: 99
+
+{"codigo":"NO_ENCONTRADO","mensaje":"no existe el producto indicado","correlationId":"demo-31597"}
+
+
+$ curl -i http://localhost:8081/api/v1/productos/p_001
+HTTP/1.1 400 Bad Request
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: demo-29183
+X-Frame-Options: DENY
+Content-Length: 91
+
+{"codigo":"ID_INVALIDO","mensaje":"id con formato inválido","correlationId":"demo-29183"}
+
+
+$ curl -i -X OPTIONS -H "Origin: http://localhost:8080" http://localhost:8081/api/v1/productos
+HTTP/1.1 204 No Content
+Access-Control-Allow-Headers: Content-Type, Idempotency-Key, X-Correlation-ID
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Origin: http://localhost:8080
+Access-Control-Expose-Headers: X-Correlation-ID, Retry-After, Idempotent-Replayed, Location
+Access-Control-Max-Age: 600
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: b752603a-3ad1-4b9b-abfe-6f05076275ee
+X-Frame-Options: DENY
+
