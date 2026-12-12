@@ -11,7 +11,11 @@ export function Catalogo() {
   const config = useConfig()
   const [resultado, reintentar] = usePedido(config.catalogo, '/api/v1/productos')
   return <section aria-labelledby="titulo-catalogo">
-    <h1 id="titulo-catalogo">Catálogo</h1>
+    <div className="portada">
+      <span className="portada-etiqueta">Comunidad UTEM</span>
+      <h1 id="titulo-catalogo">Catálogo</h1>
+      <p>Productos y precios vigentes del marketplace. Elige uno para ver su detalle, disponibilidad y compra.</p>
+    </div>
     <Estado resultado={resultado} vacio="Todavía no hay productos publicados." reintentar={reintentar}>
       {(productos) => <ul className="grilla">
         {productos.map((p) => {
@@ -21,6 +25,7 @@ export function Catalogo() {
               <h2>{p.nombre}</h2>
               <p className="descripcion">{p.descripcion}</p>
               <p className="precio">{precio ?? 'Precio no disponible'}</p>
+              <span className="tarjeta-accion" aria-hidden="true">Ver detalle →</span>
             </Enlace>
           </li>
         })}

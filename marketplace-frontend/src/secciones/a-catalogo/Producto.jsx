@@ -17,7 +17,7 @@ export function Producto({ id }) {
   const { navegar } = useRuta()
   const [resultado, reintentar] = usePedidoProducto(config.catalogo, id)
   return <section aria-labelledby="titulo-producto">
-    <p><Enlace a="/">← Volver al catálogo</Enlace></p>
+    <p><Enlace a="/" className="volver">← Volver al catálogo</Enlace></p>
     <Estado resultado={resultado} mensajesError={mensajes} reintentar={reintentar}>
       {(p) => {
         const precio = formatearPrecio(p.precio, p.moneda)

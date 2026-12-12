@@ -22,10 +22,20 @@ export default function App() {
   return <>
     <a href="#contenido" className="saltar">Saltar al contenido</a>
     <header className="cabecera">
-      <Enlace a="/" className="marca">Mercado Común</Enlace>
-      <nav aria-label="Navegación principal"><Enlace a="/" aria-current={ruta.id === 'catalogo' ? 'page' : undefined}>Catálogo</Enlace></nav>
+      <div className="cabecera-interior">
+        <Enlace a="/" className="marca">
+          <img src="/img/logo-utem.svg" alt="UTEM" width="116" height="40" />
+          <span className="marca-texto"><strong>Mercado Común</strong><small>Arquitectura de Software 2026</small></span>
+        </Enlace>
+        <nav aria-label="Navegación principal"><Enlace a="/" aria-current={ruta.id === 'catalogo' ? 'page' : undefined}>Catálogo</Enlace></nav>
+      </div>
     </header>
     <main id="contenido"><Pagina /></main>
-    <footer className="pie">Arquitectura de Software · UTEM 2026 · Prototipo académico, sin pagos reales</footer>
+    <footer className="pie">
+      <div className="pie-interior">
+        <span><strong>Mercado Común</strong> · Arquitectura de Software · UTEM 2026</span>
+        <span>Prototipo académico · datos ficticios · sin pagos reales</span>
+      </div>
+    </footer>
   </>
 }

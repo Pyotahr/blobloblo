@@ -1,0 +1,33 @@
+# Estilo visual UTEM en el frontend común (célula A) · 2026-12-12
+
+## Qué cambió
+- src/style.css: paleta de utem.cl, cinta degradada verde→azul en cabecera y pie, portada con degradado azul,
+  tarjetas con franja verde, botones redondeados, foco visible #2892ff, ajustes para pantalla angosta y reduced-motion.
+- App.jsx: logo UTEM + «Mercado Común» en la cabecera; pie en dos columnas. Catalogo.jsx: portada. Producto.jsx: clase del enlace «volver».
+- public/img/logo-utem.svg: logo oficial descargado de https://www.utem.cl/wp-content/themes/utem8oct/img/logo-utem.svg
+  (SVG solo con <path>/<polygon>; sin <script>, href ni <image>). Se sirve desde el mismo origen: cumple el CSP img-src 'self'.
+- No se tocaron las carpetas de B–E (src/secciones/b-*, c-*, d-*, e-*) ni la lógica (http, rutas, config, ranuras).
+
+## Fuente de la paleta
+https://www.utem.cl/wp-content/themes/utem8oct/css/bundle.css (veces que aparece cada color):
+#004eaa 47 · #003368 31 · #0068e3 32 · #8cd835 15 · #78bf26 9 · #dbe4ed 24 · #c9d6e3 24 · #0b2341 15 · #2892ff 7
+Degradado principal del sitio: linear-gradient(100deg,#003368,#004eaa).
+
+## Decisión
+- Alternativa descartada: cargar la fuente «Utem Sans» y el CSS del sitio. Habría exigido abrir el CSP a un origen externo
+  (style-src/font-src) y depender de un tercero en la demo. Se usa la fuente del sistema.
+- Contraste: el texto sobre verde #78bf26 va en #0b2341 (el blanco sobre ese verde no cumple AA). Los botones van en #004eaa con texto blanco.
+- Regla del curso: «No se evalúan animaciones, identidad gráfica» (ENUNCIADO.md, línea 158). El cambio no suma nota.
+  Se hizo porque el cliente lo pidió y no modifica contratos, rutas ni comportamiento.
+
+## Verificación
+- npx eslint .                → 0 errores (2 advertencias previas de react-refresh)
+- node --test tests/*.test.js → pass 14 · fail 0
+- go vet ./server && go test ./server → ok
+- GET /img/logo-utem.svg → 200 image/svg+xml
+- Capturas tomadas con Brave headless contra el catálogo real (:8081, en memoria):
+  estilo-utem-catalogo.png (1280 px), estilo-utem-producto.png, estilo-utem-movil.png (520 px)
+
+## Limitación
+- Uso del logo: autorizado por el cliente para un prototipo académico privado, sin uso público. Si el sistema se publicara, habría que pedir autorización a la UTEM.
+- Con ventanas menores de 500 px, Brave headless recorta la captura; no se probó en un teléfono real.
