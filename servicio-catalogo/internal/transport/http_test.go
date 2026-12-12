@@ -8,7 +8,7 @@ import (
 )
 
 func TestHealthContract(t *testing.T) {
-	req := httptest.NewRequest(http.MethodGet, "/healthz", nil)
+	req := httptest.NewRequest(http.MethodGet, "/health", nil)
 	res := httptest.NewRecorder()
 	NewHandler().ServeHTTP(res, req)
 	var body map[string]string

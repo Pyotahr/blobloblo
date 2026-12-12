@@ -4,7 +4,7 @@ COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
-FROM golang:1.27.4-alpine AS server
+FROM golang:1.27.5-alpine AS server
 WORKDIR /src
 COPY go.mod ./
 COPY server/main.go ./server/main.go
