@@ -12,6 +12,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/adapters/memoria"
 	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/application"
 	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/domain"
 )
@@ -57,8 +58,14 @@ func TestMigracionIdempotenteYDatos(t *testing.T) {
 		t.Fatal(err)
 	}
 	l, err := r.Listar(ctx)
-	if err != nil || len(l) != 3 || l[0].ID != "p-001" || l[0].Precio != 9990 || l[1].Precio != 14990 || l[2].Precio != 5990 {
-		t.Fatalf("%+v %v", l, err)
+	if err != nil || len(l) != 100 || l[0].ID != "p-001" || l[0].Precio != 9990 || l[1].Precio != 14990 || l[2].Precio != 5990 || l[99].ID != "p-100" {
+		t.Fatalf("%d productos: %v", len(l), err)
+	}
+	// La migración 003 y el repositorio en memoria tienen los mismos productos.
+	for i, m := range memoria.DatosAmpliados() {
+		if g := l[i+3]; g.ID != m.ID || g.Nombre != m.Nombre || g.Descripcion != m.Descripcion || g.Precio != m.Precio || !g.ActualizadoEn.Equal(m.ActualizadoEn) {
+			t.Fatalf("difiere %s: base %+v, memoria %+v", m.ID, g, m)
+		}
 	}
 	p, err := r.Obtener(ctx, "p-001")
 	if err != nil || p.Nombre != "Botella deportiva" || p.Moneda != "CLP" || !p.ActualizadoEn.Equal(time.Date(2026, 12, 5, 12, 0, 0, 0, time.UTC)) {
@@ -77,9 +84,9 @@ func TestRestriccionesDeLaTabla(t *testing.T) {
 	r := repoPrueba(t)
 	ctx := context.Background()
 	for _, sql := range []string{
-		"INSERT INTO " + r.esquema + ".productos (id, nombre, precio) VALUES ('p-100', 'x', 0)",
-		"INSERT INTO " + r.esquema + ".productos (id, nombre, precio, moneda) VALUES ('p-101', 'x', 10, 'USD')",
-		"INSERT INTO " + r.esquema + ".productos (id, nombre, precio) VALUES ('p 102', 'x', 10)",
+		"INSERT INTO " + r.esquema + ".productos (id, nombre, precio) VALUES ('p-900', 'x', 0)",
+		"INSERT INTO " + r.esquema + ".productos (id, nombre, precio, moneda) VALUES ('p-901', 'x', 10, 'USD')",
+		"INSERT INTO " + r.esquema + ".productos (id, nombre, precio) VALUES ('p 902', 'x', 10)",
 	} {
 		if _, err := r.pool.Exec(ctx, sql); err == nil {
 			t.Errorf("la base aceptó un dato inválido: %s", sql)

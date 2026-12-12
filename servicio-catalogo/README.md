@@ -58,6 +58,7 @@ Las migraciones están incrustadas en el binario (`internal/adapters/postgres/mi
 |---|---|
 | `001_esquema` | `catalogo.productos` con `CHECK` de id, `precio >= 1` y `moneda = 'CLP'` |
 | `002_datos_iniciales` | p-001 Botella deportiva 9990 · p-002 Polera técnica 14990 · p-003 Gorro de lana 5990 (idénticos a C), con `ON CONFLICT DO NOTHING` |
+| `003_catalogo_ampliado` | p-004 a p-100: 97 productos para el campus (útiles, tecnología, ropa, deporte, accesorios, hogar, comida, libros). Son los mismos que `memoria.DatosAmpliados()`, y `TestAmpliadoCoincideConMigracion` lo comprueba. **C todavía no tiene stock para estos ids:** hasta que lo registre, B cancelaría su compra con `STOCK_INSUFICIENTE` |
 
 La tabla `catalogo.migraciones` registra qué versiones ya se aplicaron. El pool usa `MaxConns = 4`, porque Supabase comparte su límite de conexiones entre las cinco células.
 
