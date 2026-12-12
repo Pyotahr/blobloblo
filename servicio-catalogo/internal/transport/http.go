@@ -14,20 +14,15 @@ import (
 	"time"
 
 	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/domain"
+	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/ports"
 )
 
 // PlazoServidor: el catálogo responde, aunque sea con 503, antes de 3 s (B espera 3,5 s).
 const PlazoServidor = 3 * time.Second
 
-// Consultas es lo que el adaptador necesita del núcleo.
-type Consultas interface {
-	Listar(ctx context.Context) ([]domain.Producto, error)
-	Obtener(ctx context.Context, id string) (domain.Producto, error)
-}
-
 // Config agrupa las dependencias del handler.
 type Config struct {
-	Catalogo   Consultas
+	Catalogo   ports.ConsultaCatalogo
 	Listo      func(ctx context.Context) error // nil: /ready responde siempre listo
 	CORSOrigen string                          // vacío: sin CORS
 	Plazo      time.Duration                   // <= 0: PlazoServidor
