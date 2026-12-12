@@ -6,5 +6,5 @@ export default [
   { ignores: ['dist/**', 'server/dist/**', 'node_modules/**'] },
   js.configs.recommended,
   { files: ['src/**/*.{js,jsx}'], languageOptions: { ecmaVersion: 'latest', sourceType: 'module', parserOptions: { ecmaFeatures: { jsx: true } }, globals: globals.browser }, plugins: { 'react-hooks': reactHooks, 'react-refresh': reactRefresh }, rules: { ...reactHooks.configs.recommended.rules, 'react-refresh/only-export-components': 'warn', 'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }] } },
-  { files: ['tests/**/*.js', '*.config.js'], languageOptions: { globals: globals.node } },
+  { files: ['tests/**/*.js', 'herramientas/**/*.mjs', '*.config.js'], languageOptions: { globals: globals.node } },
 ]
