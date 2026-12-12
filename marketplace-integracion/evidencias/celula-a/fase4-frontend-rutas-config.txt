@@ -1,0 +1,18 @@
+# Fase 4 · frontend: respaldo de rutas y config.json sin reconstruir · 2026-12-12T00:44:10-03:00
+
+$ curl -s -o /dev/null -w '%{http_code} %{content_type}' http://localhost:8080/seguimiento/7f3c9a10-2b4e-4d61-9a0f-1c2d3e4f5a6b
+200 text/html; charset=utf-8
+
+$ curl -s -o /dev/null -w '%{http_code} %{content_type}' http://localhost:8080/producto/p-001
+200 text/html; charset=utf-8
+
+$ curl -s -o /dev/null -w '%{http_code} %{content_type}' http://localhost:8080/assets/no-existe.js
+404 text/plain; charset=utf-8
+
+$ curl -s http://localhost:8080/config.json   # antes
+  "catalogo": "http://localhost:8081",
+# (se editó solo el archivo montado; la imagen y el proceso no se tocaron)
+$ curl -s http://localhost:8080/config.json   # después
+  "catalogo": "http://192.168.1.50:9081",
+$ curl -sI http://localhost:8080/ | grep Content-Security-Policy
+Content-Security-Policy: default-src 'self'; connect-src 'self' http://192.168.1.50:9081 http://localhost:8082 http://localhost:8083 http://localhost:8084 http://localhost:8085 http://localhost:8086; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
