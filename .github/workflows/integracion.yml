@@ -1,14 +1,19 @@
-name: Calidad y seguridad
+name: Calidad y seguridad · marketplace-integracion
 on:
   push:
     branches: [main]
+    paths: ["marketplace-integracion/**", ".github/workflows/integracion.yml"]
   pull_request:
+    paths: ["marketplace-integracion/**", ".github/workflows/integracion.yml"]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+defaults:
+  run:
+    working-directory: marketplace-integracion
 jobs:
   seguridad:
     name: Seguridad de código y dependencias
@@ -68,7 +73,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sast
-          path: reports/semgrep.json
+          path: marketplace-integracion/reports/semgrep.json
           if-no-files-found: warn
           retention-days: 7
   scan_infra:

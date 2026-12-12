@@ -1,14 +1,19 @@
-name: Calidad y seguridad
+name: Calidad y seguridad · servicio-catalogo
 on:
   push:
     branches: [main]
+    paths: ["servicio-catalogo/**", ".github/workflows/catalogo.yml"]
   pull_request:
+    paths: ["servicio-catalogo/**", ".github/workflows/catalogo.yml"]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+defaults:
+  run:
+    working-directory: servicio-catalogo
 jobs:
   seguridad:
     name: Seguridad de código y dependencias
@@ -71,7 +76,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sast
-          path: reports/semgrep.json
+          path: servicio-catalogo/reports/semgrep.json
           if-no-files-found: warn
           retention-days: 7
   build_docker:
@@ -153,7 +158,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dast
-          path: reports/zap/
+          path: servicio-catalogo/reports/zap/
           if-no-files-found: warn
           retention-days: 7
       - name: Detener contenedor de prueba
