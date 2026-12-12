@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"os"
@@ -11,6 +12,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/adapters/latencia"
 	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/adapters/memoria"
 	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/adapters/postgres"
 	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/application"
@@ -19,6 +21,10 @@ import (
 )
 
 func main() {
+	// "server salud" lo usa el healthcheck de Compose: la imagen scratch no tiene curl ni wget.
+	if len(os.Args) > 1 && os.Args[1] == "salud" {
+		os.Exit(salud(os.Getenv("PORT")))
+	}
 	log := slog.New(slog.NewJSONHandler(os.Stdout, nil)).With("service", "servicio-catalogo")
 	slog.SetDefault(log)
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -40,6 +46,14 @@ func ejecutar(ctx context.Context, env func(string) string, log *slog.Logger) er
 		return err
 	}
 	defer cerrar()
+	if extra := env("CATALOGO_LATENCIA_EXTRA"); extra != "" {
+		demora, err := time.ParseDuration(extra)
+		if err != nil || demora < 0 {
+			return fmt.Errorf("CATALOGO_LATENCIA_EXTRA inválida: %q", extra)
+		}
+		log.Warn("latencia extra activa (falla simulada)", "demora", demora.String())
+		repo = latencia.Repositorio{Base: repo, Demora: demora}
+	}
 	handler := transport.NewHandler(transport.Config{
 		Catalogo:   application.NuevoCatalogo(repo, application.PlazoNucleo),
 		Listo:      listo,
@@ -62,6 +76,23 @@ func ejecutar(ctx context.Context, env func(string) string, log *slog.Logger) er
 		return err
 	}
 	return nil
+}
+
+// salud consulta /ready del propio proceso y devuelve el código de salida para Docker.
+func salud(port string) int {
+	if port == "" {
+		port = "8080"
+	}
+	cliente := &http.Client{Timeout: 3 * time.Second}
+	res, err := cliente.Get("http://127.0.0.1:" + port + "/ready")
+	if err != nil {
+		return 1
+	}
+	res.Body.Close()
+	if res.StatusCode != http.StatusOK {
+		return 1
+	}
+	return 0
 }
 
 // armarRepositorio usa PostgreSQL si hay PGHOST; si no, memoria (solo desarrollo).

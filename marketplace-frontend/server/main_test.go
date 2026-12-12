@@ -91,3 +91,21 @@ func TestCabecerasYMetodos(t *testing.T) {
 		t.Fatal("origenes debe ignorar valores inválidos")
 	}
 }
+
+func TestSalud(t *testing.T) {
+	srv := httptest.NewServer(nuevoHandler(dist, ""))
+	defer srv.Close()
+	port := srv.URL[strings.LastIndex(srv.URL, ":")+1:]
+	if salud(port) != 0 {
+		t.Fatal("salud debió ser 0")
+	}
+	srv.Close()
+	if salud(port) != 1 {
+		t.Fatal("salud debió ser 1 con el servidor abajo")
+	}
+	sin := httptest.NewServer(nuevoHandler(fstest.MapFS{"index.html": dist["index.html"]}, ""))
+	defer sin.Close()
+	if salud(sin.URL[strings.LastIndex(sin.URL, ":")+1:]) != 1 {
+		t.Fatal("sin config.json salud debió ser 1")
+	}
+}

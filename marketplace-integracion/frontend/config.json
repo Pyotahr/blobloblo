@@ -1,0 +1,8 @@
+{
+  "catalogo": "http://localhost:8081",
+  "pedidos": "http://localhost:8082",
+  "inventario": "http://localhost:8083",
+  "pagos": "http://localhost:8084",
+  "despacho": "http://localhost:8085",
+  "notificaciones": "http://localhost:8086"
+}

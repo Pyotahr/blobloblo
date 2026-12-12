@@ -25,3 +25,16 @@ El Dockerfile auxiliar de validación se conserva como herramienta opcional; no 
 ## Base SQL provista
 
 Usar los parámetros de la sección «Conexión SQL provista por el profesor» del [enunciado vigente](ENUNCIADO.md). La contraseña se entrega por privado y se configura fuera de Git; nunca va en React ni en variables `VITE_`. Esta actualización documental no cambia Compose ni conecta automáticamente los servicios: Go sigue exponiendo únicamente su salud técnica. Verificar conectividad y TLS antes de integrar.
+
+## Célula A · catálogo y frontend
+
+| Paso | Comando o archivo |
+|---|---|
+| Levantar A con la base local | `docker compose up --build -d postgres servicio-catalogo frontend` |
+| Verificar | `docker compose ps` (ambos `healthy`) · `curl localhost:8081/ready` · abrir http://localhost:8080 |
+| Supabase | Completar `CATALOGO_PG*` en `.env` (ver `.env.example`) y copiar el certificado a `certs/supabase-ca.crt` |
+| Cambiar una URL del frontend | Editar `frontend/config.json` y recargar el navegador (sin rebuild, ADR A-0001) |
+| Falla simulada | `CATALOGO_LATENCIA_EXTRA=2500ms docker compose up -d servicio-catalogo`: el catálogo responde 503 en ~2 s |
+| Detener y recuperar | `docker compose stop servicio-catalogo` / `docker compose start servicio-catalogo`. Las migraciones son idempotentes |
+
+Decisiones: `decisiones/A-0001-*`, `decisiones/A-0002-*`. Evidencias: `evidencias/celula-a/`.
