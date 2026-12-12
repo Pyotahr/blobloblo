@@ -1,15 +1,37 @@
 # Frontend React · Mercado Común
 
-Base docente React y Vite, con tres pantallas vacías identificadas como pendientes. No simula compras exitosas ni llama contratos todavía no acordados.
+Frontend único del marketplace. La célula A mantiene la estructura común y la pantalla de catálogo; las células B–E montan su sección en ranuras propias ([guía](docs/COMO-AGREGAR-TU-SECCION.md)).
 
-Node.js 24: `npm ci`, `npm run dev`. Verificar: `npm run lint`, `npm test`, `npm run build`.
+## Ejecutar
 
-A mantiene estructura y navegación; cada célula implementa su aporte según el enunciado en marketplace-integracion. Las variables VITE_ son públicas y se incorporan al construir: cambiar `.env` después de construir no cambia las URLs del navegador. Para acceso remoto, configurar URLs accesibles desde ese navegador antes del build. Acordar CORS por servicio.
+| Paso | Comando |
+|---|---|
+| Instalar | `npm ci` |
+| Desarrollo (Vite) | `npm run dev` → http://localhost:5173 (lee `public/config.json`) |
+| Verificar | `npm run lint` · `npm test` · `npm run build` |
+| Servidor de producción | `npm run build && cp -R dist/. server/dist/ && go run ./server` |
+| Pruebas del servidor | `go test ./server` (después de copiar `dist`) |
+
+## Configuración
+
+| Variable | Defecto | Uso |
+|---|---|---|
+| `PORT` | `8080` | Puerto del servidor Go |
+| `CONFIG_PATH` | `/config/config.json` | `config.json` montado con las URL de las seis API. Se lee en cada solicitud: cambiar una URL **no** exige reconstruir la imagen ([ADR A-0001](../marketplace-integracion/decisiones/A-0001-servidor-del-frontend.md)) |
+
+No hay variables `VITE_*`: las URL son públicas y viven en `config.json`, que nunca lleva secretos.
+
+## Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `src/comun/` | Estructura común (A): rutas, `config.json`, cliente HTTP de 5 s, estados de pantalla, ranuras |
+| `src/secciones/a-catalogo/` | Catálogo, detalle de producto y estructura de seguimiento (A) |
+| `src/secciones/{b,c,d,e}-*/` | Espacios de cada célula |
+| `server/main.go` | Servidor estático: respaldo de rutas a `index.html`, `config.json` desde disco y CSP |
+
+Rutas: `/`, `/producto/:id`, `/seguimiento/:pedidoId` y 404 ([ADR A-0002](../marketplace-integracion/decisiones/A-0002-estrategia-de-rutas.md)).
 
 ## Pipeline
 
-Seguridad de secretos y dependencias, lint/pruebas, SAST con Semgrep Community Edition, build Docker, scan de la misma imagen con Grype y DAST con OWASP ZAP Baseline en contenedor temporal. Requiere aprobar seguridad, lint y SAST antes de construir. No requiere cuenta ni token para análisis. No publica imágenes ni realiza un despliegue permanente.
-
-[Política, alcance y reportes de seguridad](docs/SEGURIDAD.md). Las capacidades de negocio y su cobertura de pruebas siguen a cargo de las células.
-
-La imagen sirve los archivos React mediante un servidor Go mínimo con recursos incrustados; no agrega un BFF ni reglas de negocio. El runtime final no necesita nginx ni paquetes del sistema operativo.
+Seguridad de secretos y dependencias, lint y pruebas, SAST con Semgrep, build Docker, escaneo de la imagen con Grype y DAST con ZAP. Ver [docs/SEGURIDAD.md](docs/SEGURIDAD.md).
