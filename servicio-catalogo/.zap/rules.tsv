@@ -1,0 +1,7 @@
+# Reglas bloqueantes; las demás advertencias permanecen en los reportes.
+10010	FAIL	Cookie sin HttpOnly
+10011	FAIL	Cookie sin Secure
+10021	FAIL	Falta X-Content-Type-Options
+10023	FAIL	Mensajes de depuración expuestos
+10024	FAIL	Información sensible en URL
+10098	FAIL	Configuración entre dominios insegura
