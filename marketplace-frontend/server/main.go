@@ -21,6 +21,10 @@ import (
 var assets embed.FS
 
 func main() {
+	// "frontend salud" lo usa el healthcheck de Compose (la imagen scratch no tiene curl).
+	if len(os.Args) > 1 && os.Args[1] == "salud" {
+		os.Exit(salud(os.Getenv("PORT")))
+	}
 	files, err := fs.Sub(assets, "dist")
 	if err != nil {
 		slog.Error("dist", "error", err.Error())
@@ -41,6 +45,21 @@ func main() {
 		slog.Error("server", "error", err.Error())
 		os.Exit(1)
 	}
+}
+
+func salud(port string) int {
+	if port == "" {
+		port = "8080"
+	}
+	res, err := (&http.Client{Timeout: 3 * time.Second}).Get("http://127.0.0.1:" + port + "/config.json")
+	if err != nil {
+		return 1
+	}
+	res.Body.Close()
+	if res.StatusCode != http.StatusOK {
+		return 1
+	}
+	return 0
 }
 
 // leerConfig prefiere el archivo montado; si no existe usa el config.json del build.

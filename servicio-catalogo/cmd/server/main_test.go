@@ -7,6 +7,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -102,5 +103,28 @@ func TestEjecutarErrores(t *testing.T) {
 	vars = map[string]string{"PORT": "-1"}
 	if err := ejecutar(context.Background(), func(k string) string { return vars[k] }, log); err == nil {
 		t.Fatal("puerto inválido debió fallar")
+	}
+}
+
+func TestLatenciaExtraYSalud(t *testing.T) {
+	base, cancel, fin := arrancar(t, map[string]string{"PGHOST": "", "CATALOGO_LATENCIA_EXTRA": "2500ms"})
+	inicio := time.Now()
+	res, err := http.Get(base + "/api/v1/productos/p-001")
+	if err != nil || res.StatusCode != 503 || time.Since(inicio) > 2900*time.Millisecond {
+		t.Fatalf("%v %v %v", res, err, time.Since(inicio))
+	}
+	res.Body.Close()
+	port := base[strings.LastIndex(base, ":")+1:]
+	if salud(port) != 0 {
+		t.Fatal("salud debió ser 0 con el servicio arriba")
+	}
+	cancel()
+	<-fin
+	if salud(port) != 1 {
+		t.Fatal("salud debió ser 1 con el servicio abajo")
+	}
+	vars := map[string]string{"CATALOGO_LATENCIA_EXTRA": "nada"}
+	if err := ejecutar(context.Background(), func(k string) string { return vars[k] }, slog.New(slog.NewTextHandler(io.Discard, nil))); err == nil {
+		t.Fatal("latencia inválida debió fallar")
 	}
 }

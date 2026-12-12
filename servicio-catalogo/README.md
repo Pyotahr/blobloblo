@@ -1,18 +1,77 @@
-# Catálogo y precios · Célula A
+# servicio-catalogo · Célula A
 
-Base docente Go. Implementa únicamente `GET /health`; no implementa las reglas del marketplace ni demuestra todavía arquitectura hexagonal completa.
+API de productos y precio vigente del marketplace Mercado Común. Implementa el contrato **v4 `1.0.0-rc.2`** (`marketplace-integracion/contratos/A-catalogo/openapi.yaml`). La consumen el frontend (listado y detalle) y la célula B (precio al crear un pedido).
 
-## Uso
+## Endpoints
 
-Go 1.27.5: `go run ./cmd/server`. Pruebas: `go test -race ./...`; lint: `go vet ./...` y `gofmt -l .`.
-Docker: `docker build -t servicio-catalogo:local .` y `docker run --rm -p 8081:8080 servicio-catalogo:local`.
+| Ruta | Respuestas | Notas |
+|---|---|---|
+| `GET /api/v1/productos` | 200, 503 | Lista completa, sin paginación |
+| `GET /api/v1/productos/{id}` | 200, 400 `ID_INVALIDO`, 404 `NO_ENCONTRADO`, 503 `CATALOGO_NO_DISPONIBLE` | `id`: `^[A-Za-z0-9-]{1,40}$` |
+| `GET /health` | 200 `{"estado":"ok"}` | No revisa la base |
+| `GET /ready` | 200 `listo` / 503 `no_listo` | Hace ping a la base; lo usa el healthcheck de Compose |
 
-## Trabajo del equipo
+Todas las respuestas llevan `X-Correlation-ID` (el recibido, o un UUID nuevo). Los errores siguen el formato común `{codigo, mensaje, correlationId}`, con mensajes fijos que no filtran detalles internos.
 
-Implementar contratos y criterios del [enunciado](https://github.com/utem-arquitectura-software-2026/marketplace-integracion/blob/main/ENUNCIADO.md). Aportar la sección correspondiente al frontend React y conectar su servicio al Compose común. El endpoint de salud no comprueba persistencia ni mensajería.
+## Arquitectura hexagonal
 
-## Pipeline
+```
+transport (HTTP) ──► application (casos de uso, plazo 2 s) ──► ports.RepositorioProductos
+                                 │                                   ▲         ▲          ▲
+                                 ▼                              postgres   memoria   latencia (decorador)
+                              domain (Producto, reglas, errores)
+```
 
-Seguridad de secretos y dependencias, lint/pruebas, SAST con Semgrep Community Edition, build Docker, scan de la misma imagen con Grype y DAST con OWASP ZAP Baseline en contenedor temporal. Requiere aprobar seguridad, lint y SAST antes de construir. No requiere cuenta ni token para análisis. No publica imágenes ni realiza un despliegue permanente.
+- `internal/domain`, `internal/application` e `internal/ports` no importan `net/http` ni `pgx`; se comprueba con `grep -rn 'net/http\|pgx' internal/domain internal/application internal/ports`.
+- Cadena de plazos: núcleo **2 s** → servidor **3 s** (`TimeoutHandler`, con 503 en formato común) → B espera 3,5 s y el frontend 5 s.
+- Un producto con precio < 1 o moneda ≠ CLP nunca se publica: el servicio responde 503 antes que un precio dudoso.
 
-[Política, alcance y reportes de seguridad](docs/SEGURIDAD.md). Las capacidades de negocio y su cobertura de pruebas siguen a cargo de las células.
+## Ejecutar
+
+| Modo | Comando |
+|---|---|
+| Sin base (memoria) | `go run ./cmd/server` |
+| Con PostgreSQL | `cp .env.example .env`, completar los valores y luego `set -a; . ./.env; set +a; go run ./cmd/server` |
+| Compose (todo el sistema) | En `marketplace-integracion`: `docker compose up --build -d servicio-catalogo frontend` |
+| Healthcheck | `/server salud` (la imagen es `scratch` y no tiene curl) |
+
+## Variables
+
+| Variable | Defecto | Uso |
+|---|---|---|
+| `PORT` | `8080` | Puerto HTTP |
+| `CORS_ORIGEN` | vacío (sin CORS) | Origen del frontend: `http://localhost:8080` |
+| `PGHOST` | vacío → repositorio en memoria | Host PostgreSQL. En PROD: Supabase |
+| `PGPORT`, `PGDATABASE`, `PGUSER` | libpq | Conexión estándar |
+| `PGPASSWORD` | — | **Solo en `.env` local**, nunca en Git ni en `VITE_*` |
+| `PGSSLMODE`, `PGSSLROOTCERT` | — | Supabase: `verify-full` y `/certs/supabase-ca.crt` |
+| `CATALOGO_ESQUEMA` | `catalogo` | Esquema propio de A |
+| `MIGRAR_AL_INICIAR` | `false` | `true` aplica las migraciones pendientes (idempotentes, con advisory lock) |
+| `CATALOGO_LATENCIA_EXTRA` | vacío | Falla simulada: `2500ms` provoca 503 por plazo en ~2 s |
+
+## Datos
+
+Las migraciones están incrustadas en el binario (`internal/adapters/postgres/migraciones/`):
+
+| Versión | Contenido |
+|---|---|
+| `001_esquema` | `catalogo.productos` con `CHECK` de id, `precio >= 1` y `moneda = 'CLP'` |
+| `002_datos_iniciales` | p-001 Botella deportiva 9990 · p-002 Polera técnica 14990 · p-003 Gorro de lana 5990 (idénticos a C), con `ON CONFLICT DO NOTHING` |
+
+La tabla `catalogo.migraciones` registra qué versiones ya se aplicaron. El pool usa `MaxConns = 4`, porque Supabase comparte su límite de conexiones entre las cinco células.
+
+## Pruebas y mediciones
+
+| Qué | Comando | Resultado (12-dic-2026, local) |
+|---|---|---|
+| Unitarias | `go test ./...` | Todas pasan |
+| Integración PostgreSQL | `CATALOGO_PG_PRUEBA=1 go test ./...` (con `PG*`; usa esquemas `prueba_*` temporales) | Todas pasan |
+| Cobertura | `CATALOGO_PG_PRUEBA=1 go test -coverpkg=./cmd/...,./internal/... -coverprofile=cobertura.out ./cmd/... ./internal/... && go tool cover -func=cobertura.out` | **91,0 %** (cmd + internal) |
+| Latencia | `go run ./herramientas/medir-latencia -n 2000 -c 10` | **p95 = 2 ms** (p99 3 ms) |
+| Consumidor B (simulado) | `go run ./herramientas/simular-pedido-b` | 8/8 OK: el pedido conserva 9990 |
+
+Las evidencias están en `marketplace-integracion/evidencias/celula-a/`.
+
+## Decisiones
+
+En `marketplace-integracion/decisiones/`: [A-0001 servidor del frontend](../marketplace-integracion/decisiones/A-0001-servidor-del-frontend.md) y [A-0002 rutas](../marketplace-integracion/decisiones/A-0002-estrategia-de-rutas.md). Las decisiones del catálogo (SQL en vez de NoSQL, plazo de 2 s, lecturas sin caché) vienen del informe del Hito 1.

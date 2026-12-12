@@ -1,0 +1,1 @@
+# Fase 6 · go test -coverpkg=./cmd/...,./internal/... con CATALOGO_PG_PRUEBA=1 contra PostgreSQL 17.12 local · 2026-12-12T00:51:18-03:00

@@ -30,6 +30,33 @@ services:
     build:
       context: ../servicio-catalogo
     image: servicio-catalogo:local
+    restart: unless-stopped
+    environment:
+      CORS_ORIGEN: http://localhost:8080
+      # Desarrollo: postgres de este Compose. PROD académico: Supabase (ver .env.example).
+      PGHOST: ${CATALOGO_PGHOST:-postgres}
+      PGPORT: ${CATALOGO_PGPORT:-5432}
+      PGDATABASE: ${CATALOGO_PGDATABASE:-postgres}
+      PGUSER: ${CATALOGO_PGUSER:-${POSTGRES_USER}}
+      PGPASSWORD: ${CATALOGO_PGPASSWORD:-${POSTGRES_PASSWORD}}
+      PGSSLMODE: ${CATALOGO_PGSSLMODE:-disable}
+      PGSSLROOTCERT: ${CATALOGO_PGSSLROOTCERT:-}
+      CATALOGO_ESQUEMA: catalogo
+      MIGRAR_AL_INICIAR: ${CATALOGO_MIGRAR:-true}
+      # Falla simulada: p. ej. 2500ms hace que el catálogo responda 503 por plazo.
+      CATALOGO_LATENCIA_EXTRA: ${CATALOGO_LATENCIA_EXTRA:-}
+    volumes:
+      - ./certs:/certs:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
+    healthcheck:
+      test: ["CMD", "/server", "salud"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+      start_period: 10s
     ports:
       - "127.0.0.1:8081:8080"
   servicio-pedidos:
@@ -60,6 +87,17 @@ services:
     build:
       context: ../marketplace-frontend
     image: marketplace-frontend:local
+    restart: unless-stopped
+    environment:
+      CONFIG_PATH: /config/config.json
+    # Cambiar una URL: editar frontend/config.json y recargar el navegador (sin rebuild).
+    volumes:
+      - ./frontend/config.json:/config/config.json:ro
+    healthcheck:
+      test: ["CMD", "/frontend", "salud"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
     ports:
       - "127.0.0.1:8080:8080"
 volumes:
