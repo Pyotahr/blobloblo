@@ -12,7 +12,9 @@ import (
 	"time"
 
 	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/adapters/memoria"
+	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/adapters/postgres"
 	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/application"
+	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/ports"
 	"github.com/utem-arquitectura-software-2026/servicio-catalogo/internal/transport"
 )
 
@@ -62,9 +64,30 @@ func ejecutar(ctx context.Context, env func(string) string, log *slog.Logger) er
 	return nil
 }
 
-// armarRepositorio usa memoria si no hay PGHOST (desarrollo sin base).
-func armarRepositorio(_ context.Context, env func(string) string, log *slog.Logger) (*memoria.Repositorio, func(context.Context) error, func(), error) {
-	log.Warn("PGHOST vacío: se usa el repositorio en memoria (solo desarrollo)")
-	_ = env
-	return memoria.Nuevo(memoria.DatosIniciales()), nil, func() {}, nil
+// armarRepositorio usa PostgreSQL si hay PGHOST; si no, memoria (solo desarrollo).
+func armarRepositorio(ctx context.Context, env func(string) string, log *slog.Logger) (ports.RepositorioProductos, func(context.Context) error, func(), error) {
+	if env("PGHOST") == "" {
+		log.Warn("PGHOST vacío: se usa el repositorio en memoria (solo desarrollo)")
+		return memoria.Nuevo(memoria.DatosIniciales()), nil, func() {}, nil
+	}
+	esquema := env("CATALOGO_ESQUEMA")
+	if esquema == "" {
+		esquema = "catalogo"
+	}
+	repo, err := postgres.Conectar(ctx, esquema)
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	if env("MIGRAR_AL_INICIAR") == "true" {
+		mctx, cancel := context.WithTimeout(ctx, 30*time.Second)
+		aplicadas, err := repo.Migrar(mctx)
+		cancel()
+		if err != nil {
+			repo.Cerrar()
+			return nil, nil, nil, err
+		}
+		log.Info("migraciones aplicadas", "esquema", esquema, "nuevas", aplicadas)
+	}
+	log.Info("repositorio PostgreSQL", "host", env("PGHOST"), "esquema", esquema, "sslmode", env("PGSSLMODE"))
+	return repo, repo.Listo, repo.Cerrar, nil
 }

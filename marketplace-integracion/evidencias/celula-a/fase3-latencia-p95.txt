@@ -1,0 +1,8 @@
+# Latencia de GET /api/v1/productos/{id} · PostgreSQL 17.12 local · 2026-12-12T00:41:10-03:00
+# Equipo: Windows 11, binario nativo (sin Docker), base en localhost
+$ go run ./herramientas/medir-latencia -url http://localhost:8081/api/v1/productos/p-001 -n 2000 -c 1
+url=http://localhost:18081/api/v1/productos/p-001 n=2000 c=1 códigos=map[200:2000]
+p50=0.00ms p95=0.50ms p99=0.50ms max=1.00ms rps=4608
+$ go run ./herramientas/medir-latencia -url http://localhost:8081/api/v1/productos/p-001 -n 2000 -c 10
+url=http://localhost:18081/api/v1/productos/p-001 n=2000 c=10 códigos=map[200:2000]
+p50=1.00ms p95=2.00ms p99=3.01ms max=56.54ms rps=10046

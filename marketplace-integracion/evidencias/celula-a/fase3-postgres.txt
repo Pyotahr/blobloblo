@@ -1,0 +1,132 @@
+# Fase 3 · servicio-catalogo contra PostgreSQL 17.12 local (esquema catalogo), 2026-12-12T00:40:59-03:00
+
+$ curl -i http://localhost:8081/ready
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: e8dba30c-a8c4-4d00-a332-c0f41aa0950b
+X-Frame-Options: DENY
+Content-Length: 19
+
+{"estado":"listo"}
+
+
+$ curl -i http://localhost:8081/api/v1/productos/p-001
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: de9b2dd6-e05b-4f6c-b8a2-71e711af48b0
+X-Frame-Options: DENY
+Content-Length: 143
+
+{"id":"p-001","nombre":"Botella deportiva","descripcion":"Botella 750 ml","precio":9990,"moneda":"CLP","actualizadoEn":"2026-12-05T12:00:00Z"}
+
+
+## Base detenida (pg_ctl stop)
+$ curl -i http://localhost:8081/health
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: 8aceba38-80c2-4e1c-991e-34dd51a35a26
+X-Frame-Options: DENY
+Content-Length: 16
+
+{"estado":"ok"}
+
+(tiempo total: 0.000885s)
+
+
+$ curl -i http://localhost:8081/ready
+HTTP/1.1 503 Service Unavailable
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: c55e745c-6c59-460f-85c2-65c4fe92673d
+X-Frame-Options: DENY
+Content-Length: 22
+
+{"estado":"no_listo"}
+
+(tiempo total: 0.001173s)
+
+
+$ curl -i http://localhost:8081/api/v1/productos/p-001
+HTTP/1.1 503 Service Unavailable
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: a13f291e-628d-427e-b042-9d0b559a1289
+X-Frame-Options: DENY
+Content-Length: 147
+
+{"codigo":"CATALOGO_NO_DISPONIBLE","mensaje":"catálogo no disponible, intente más tarde","correlationId":"a13f291e-628d-427e-b042-9d0b559a1289"}
+
+(tiempo total: 0.001710s)
+
+
+$ curl -i http://localhost:8081/api/v1/productos
+HTTP/1.1 503 Service Unavailable
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: e1fe9d3d-8a1b-4134-a467-d48c253701d6
+X-Frame-Options: DENY
+Content-Length: 147
+
+{"codigo":"CATALOGO_NO_DISPONIBLE","mensaje":"catálogo no disponible, intente más tarde","correlationId":"e1fe9d3d-8a1b-4134-a467-d48c253701d6"}
+
+(tiempo total: 0.001736s)
+
+
+## Base reiniciada (recuperación sin reiniciar el servicio)
+$ curl -i http://localhost:8081/ready
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: ca75f1de-ab04-4c8e-90b6-b5742d19880a
+X-Frame-Options: DENY
+Content-Length: 19
+
+{"estado":"listo"}
+
+
+$ curl -i http://localhost:8081/api/v1/productos/p-001
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: 33158203-9309-405d-9f66-5e839579ca6e
+X-Frame-Options: DENY
+Content-Length: 143
+
+{"id":"p-001","nombre":"Botella deportiva","descripcion":"Botella 750 ml","precio":9990,"moneda":"CLP","actualizadoEn":"2026-12-05T12:00:00Z"}
+
+
