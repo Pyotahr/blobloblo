@@ -195,7 +195,8 @@ jobs:
             sleep 2
           done
           curl -fsS http://127.0.0.1:18080/ready || { docker logs dast-target; exit 1; }
-          curl -fsS http://127.0.0.1:18080/api/v1/productos | python3 -c 'import json,sys; n=len(json.load(sys.stdin)); print(f"productos antes del análisis: {n}"); sys.exit(n != 100)'
+          curl -fsS -o /tmp/antes.json http://127.0.0.1:18080/api/v1/productos
+          python3 -c 'import json,sys; n=len(json.load(open("/tmp/antes.json"))); print(f"productos antes del análisis: {n}"); sys.exit(n != 100)'
       - name: Análisis base (pasivo) del contenedor
         run: |
           mkdir -p reports/zap
@@ -236,7 +237,8 @@ jobs:
       - name: Comprobar que el servicio sigue sano y sin cambios tras el análisis
         run: |
           curl -fsS http://127.0.0.1:18080/ready
-          curl -fsS http://127.0.0.1:18080/api/v1/productos | python3 -c 'import json,sys; l=json.load(sys.stdin); p={x["id"]: x["precio"] for x in l}; print("productos después del análisis:", len(l), "· p-001 =", p.get("p-001")); sys.exit(len(l) != 100 or p.get("p-001") != 9990)'
+          curl -fsS -o /tmp/despues.json http://127.0.0.1:18080/api/v1/productos
+          python3 -c 'import json,sys; l=json.load(open("/tmp/despues.json")); p={x["id"]: x["precio"] for x in l}; print("productos después del análisis:", len(l), "· p-001 =", p.get("p-001")); sys.exit(len(l) != 100 or p.get("p-001") != 9990)'
           docker logs dast-target 2>/dev/null | python3 -c 'import json,sys,collections; c=collections.Counter(json.loads(l).get("estado") for l in sys.stdin if l.startswith("{")); print("respuestas del servicio por estado:", dict(sorted((k, v) for k, v in c.items() if k)))'
       - name: Guardar reporte DAST
         if: always()
