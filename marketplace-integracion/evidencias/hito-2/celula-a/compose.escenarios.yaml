@@ -1,0 +1,13 @@
+# Ajustes solo para escenarios.sh (célula A). Se combina con compose.yaml:
+#   docker compose -f compose.yaml -f evidencias/hito-2/celula-a/compose.escenarios.yaml ...
+# - Publica PostgreSQL en 127.0.0.1:55432 para que simular-pedido-b cambie un precio.
+# - Monta una copia de config.json en un directorio, para editarla sin reconstruir la imagen.
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:55432:5432"
+  frontend:
+    environment:
+      CONFIG_PATH: /config-escenarios/config.json
+    volumes:
+      - ${ESCENARIOS_CONFIG_DIR:?Lo define escenarios.sh}:/config-escenarios:ro
