@@ -84,7 +84,9 @@ navegador() {
 
 {
   echo "Ejecución de escenarios · célula A · $(ahora)"
-  echo "Commit: $(git -C "$RAIZ" rev-parse HEAD 2>/dev/null || echo desconocido)"
+  for repo in "$INTEG" "$RAIZ/servicio-catalogo" "$RAIZ/marketplace-frontend"; do
+    echo "Revisión de $(basename "$repo"): $(git -C "$repo" rev-parse HEAD 2>/dev/null || echo desconocida)"
+  done
   docker version --format 'Docker {{.Server.Version}}'
   docker compose version
   echo "Chrome: ${CHROME:-no disponible} · Go: $(go version 2>/dev/null || echo no) · Node: $(node --version 2>/dev/null || echo no)"
