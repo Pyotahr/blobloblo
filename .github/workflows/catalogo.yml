@@ -156,10 +156,13 @@ jobs:
           severity-cutoff: high
           output-format: table
   dast:
-    name: DAST · OWASP ZAP Baseline
+    name: DAST · OWASP ZAP (base y API de productos)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     needs: [build_docker]
+    env:
+      # Credenciales de prueba de un PostgreSQL efímero del CI, igual que el trabajo de pruebas.
+      PG_PRUEBA: prueba
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -169,20 +172,31 @@ jobs:
         with:
           name: image
           path: /tmp
-      - name: Iniciar aplicación aislada
+      - name: Iniciar aplicación aislada con PostgreSQL efímero
         run: |
           docker load --input /tmp/image.tar
           docker network create dast-network
-          docker run -d --name dast-target --network dast-network -p 127.0.0.1:18080:8080 app:ci
-      - name: Esperar disponibilidad
-        run: |
+          docker run -d --name dast-db --network dast-network \
+            -e POSTGRES_USER="$PG_PRUEBA" -e POSTGRES_PASSWORD="$PG_PRUEBA" -e POSTGRES_DB=postgres \
+            postgres:17-alpine
           for attempt in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:18080/health >/dev/null; then exit 0; fi
+            if docker exec dast-db pg_isready -U "$PG_PRUEBA" -d postgres >/dev/null; then break; fi
             sleep 2
           done
-          docker logs dast-target
-          exit 1
-      - name: Análisis dinámico del contenedor construido
+          docker run -d --name dast-target --network dast-network -p 127.0.0.1:18080:8080 \
+            -e PGHOST=dast-db -e PGPORT=5432 -e PGDATABASE=postgres \
+            -e PGUSER="$PG_PRUEBA" -e PGPASSWORD="$PG_PRUEBA" -e PGSSLMODE=disable \
+            -e MIGRAR_AL_INICIAR=true \
+            app:ci
+      - name: Esperar preparación y comprobar los 100 productos
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/ready >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:18080/ready || { docker logs dast-target; exit 1; }
+          curl -fsS http://127.0.0.1:18080/api/v1/productos | python3 -c 'import json,sys; n=len(json.load(sys.stdin)); print(f"productos antes del análisis: {n}"); sys.exit(n != 100)'
+      - name: Análisis base (pasivo) del contenedor
         run: |
           mkdir -p reports/zap
           chmod 777 reports/zap
@@ -192,6 +206,38 @@ jobs:
             ghcr.io/zaproxy/zaproxy:stable@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af \
             zap-baseline.py -t http://dast-target:8080/health \
             -c rules.tsv -m 1 -T 5 -I -r report.html -J report.json
+      - name: Análisis activo de la API según contrato/openapi.yaml
+        run: |
+          cp .zap/rules-api.tsv reports/zap/rules-api.tsv
+          cp contrato/openapi.yaml reports/zap/openapi.yaml
+          docker run --rm --network dast-network \
+            -v "$PWD/reports/zap:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy:stable@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af \
+            zap-api-scan.py -t /zap/wrk/openapi.yaml -f openapi -O http://dast-target:8080 \
+            -c rules-api.tsv -T 10 -I -r api-report.html -J api-report.json \
+            -z "-config scanner.maxScanDurationInMins=8"
+      - name: Resumen del análisis de la API
+        if: always()
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          ruta = pathlib.Path("reports/zap/api-report.json")
+          if not ruta.exists():
+              print("Sin reporte de la API"); raise SystemExit
+          datos = json.loads(ruta.read_text())
+          urls = set()
+          print("### ZAP · API de productos\n\n| Alerta | Riesgo | Instancias |\n|---|---|---|")
+          for sitio in datos.get("site", []):
+              for a in sitio.get("alerts", []):
+                  print(f"| {a['pluginid']} {a['name']} | {a['riskdesc']} | {a['count']} |")
+                  urls.update(i["uri"] for i in a.get("instances", []))
+          print("\nURL con alertas:", ", ".join(sorted(urls)) or "ninguna")
+          PY
+      - name: Comprobar que el servicio sigue sano y sin cambios tras el análisis
+        run: |
+          curl -fsS http://127.0.0.1:18080/ready
+          curl -fsS http://127.0.0.1:18080/api/v1/productos | python3 -c 'import json,sys; l=json.load(sys.stdin); p={x["id"]: x["precio"] for x in l}; print("productos después del análisis:", len(l), "· p-001 =", p.get("p-001")); sys.exit(len(l) != 100 or p.get("p-001") != 9990)'
+          docker logs dast-target 2>/dev/null | python3 -c 'import json,sys,collections; c=collections.Counter(json.loads(l).get("estado") for l in sys.stdin if l.startswith("{")); print("respuestas del servicio por estado:", dict(sorted((k, v) for k, v in c.items() if k)))'
       - name: Guardar reporte DAST
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -200,8 +246,8 @@ jobs:
           path: servicio-catalogo/reports/zap/
           if-no-files-found: warn
           retention-days: 7
-      - name: Detener contenedor de prueba
+      - name: Detener contenedores de prueba
         if: always()
         run: |
-          docker rm -f dast-target || true
+          docker rm -f dast-target dast-db || true
           docker network rm dast-network || true
