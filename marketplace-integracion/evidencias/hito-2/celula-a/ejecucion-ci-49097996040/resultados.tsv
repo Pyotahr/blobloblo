@@ -1,0 +1,11 @@
+1	Catálogo de 100 productos	200, p-001..p-100 ordenados por id	200 en 0.002802 s; 100 productos; orden p-001..p-100: sí; p-001 = 9990 CLP	cumple
+2	Id inexistente	404 NO_ENCONTRADO con correlationId	404 NO_ENCONTRADO, correlationId=fb884f57-f836-449b-a5a5-2d319ac2bf49	cumple
+3	Id inválido	400 ID_INVALIDO	400 ID_INVALIDO	cumple
+4	Correlación	Mismo id en respuesta, error y log; valor malicioso saneado	id propio: cabecera=escenario-a-correlacion-001, cuerpo=escenario-a-correlacion-001, líneas de log=1; '<script>alert(1)</script>' -> 714c8762-3bfc-4433-82ff-56da873408b3, líneas de log con <script>=0	cumple
+5	Recarga de ruta profunda	200 con index.html	200; cuerpo idéntico a /: sí	cumple
+6	URL configurable	Nueva URL sin reconstruir la imagen	catalogo: http://localhost:8081 -> http://127.0.0.1:8081; misma imagen y mismo arranque del contenedor: sí	cumple
+7	Precio copiado	El pedido conserva 9990 tras el cambio de precio	simular-pedido-b: 8 comprobaciones OK, 0 con error; 4. El pedido ya creado conserva 9990 (no consulta de nuevo a A)	cumple
+8	Base caída	/ready 503; API 503 CATALOGO_NO_DISPONIBLE en unos 2 s; recuperación al volver la base	/ready 503 en 0.006342 s; API 503 CATALOGO_NO_DISPONIBLE en 0.018432 s; /ready 200 a los 0.29 s de iniciar postgres; API 200; catálogo sin reinicio: sí	cumple
+9	Base lenta	503 en menos de 2,9 s; el frontend muestra «no disponible»	503 CATALOGO_NO_DISPONIBLE en 2.002503 s (< 2,9 s: sí); navegador con «Servicio no disponible»: 1; cliente común: estado=no_disponible codigo=CATALOGO_NO_DISPONIBLE t=2.048 s	cumple
+10	Catálogo caído	El frontend muestra «no disponible»; las ranuras B–E no se rompen	con el catálogo arriba se ve «Botella deportiva»: sí; caído: «Servicio no disponible» visible, precio mostrado: no; ranuras visibles: BDE; B simulado: catálogo no disponible -> sin respuesta del catálogo: B responde 503 y NO crea el pedido (	cumple
+11	Pruebas comunes del enunciado que tocan a A	A entrega el precio o 503; nunca un precio inventado	No ejecutado: servicio-pedidos (B) y servicio-inventario (C) no existen en la org; el lado de A está en las filas 7 a 9	no ejecutado

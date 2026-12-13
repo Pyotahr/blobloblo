@@ -1,0 +1,38 @@
+ Container escenarios-celula-a-postgres-1 Running 
+ Container escenarios-celula-a-servicio-catalogo-1 Recreate 
+ Container escenarios-celula-a-servicio-catalogo-1 Recreated 
+ Container escenarios-celula-a-postgres-1 Waiting 
+ Container escenarios-celula-a-postgres-1 Healthy 
+ Container escenarios-celula-a-servicio-catalogo-1 Starting 
+ Container escenarios-celula-a-servicio-catalogo-1 Started 
+ Container escenarios-celula-a-postgres-1 Waiting 
+ Container escenarios-celula-a-servicio-catalogo-1 Waiting 
+ Container escenarios-celula-a-postgres-1 Healthy 
+ Container escenarios-celula-a-servicio-catalogo-1 Healthy 
+# 2026-12-13T10:25:53.649Z  GET http://localhost:8081/api/v1/productos/p-001
+HTTP/1.1 503 Service Unavailable
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: a1520a44-9f4f-462f-83f0-3b5bbce709ed
+X-Frame-Options: DENY
+Date: Sun, 13 Dec 2026 10:25:53 GMT
+Content-Length: 147
+
+{"codigo":"CATALOGO_NO_DISPONIBLE","mensaje":"catálogo no disponible, intente más tarde","correlationId":"a1520a44-9f4f-462f-83f0-3b5bbce709ed"}
+
+
+ Container escenarios-celula-a-postgres-1 Running 
+ Container escenarios-celula-a-servicio-catalogo-1 Recreate 
+ Container escenarios-celula-a-servicio-catalogo-1 Recreated 
+ Container escenarios-celula-a-postgres-1 Waiting 
+ Container escenarios-celula-a-postgres-1 Healthy 
+ Container escenarios-celula-a-servicio-catalogo-1 Starting 
+ Container escenarios-celula-a-servicio-catalogo-1 Started 
+ Container escenarios-celula-a-servicio-catalogo-1 Waiting 
+ Container escenarios-celula-a-postgres-1 Waiting 
+ Container escenarios-celula-a-postgres-1 Healthy 
+ Container escenarios-celula-a-servicio-catalogo-1 Healthy 

@@ -1,0 +1,45 @@
+# 2026-12-13T10:25:19.772Z  GET http://localhost:8080/config.json
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Cache-Control: no-store
+Content-Length: 241
+Content-Security-Policy: default-src 'self'; connect-src 'self' http://localhost:8081 http://localhost:8082 http://localhost:8083 http://localhost:8084 http://localhost:8085 http://localhost:8086; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Date: Sun, 13 Dec 2026 10:25:19 GMT
+
+{
+  "catalogo": "http://localhost:8081",
+  "pedidos": "http://localhost:8082",
+  "inventario": "http://localhost:8083",
+  "pagos": "http://localhost:8084",
+  "despacho": "http://localhost:8085",
+  "notificaciones": "http://localhost:8086"
+}
+
+
+# 2026-12-13T10:25:19.820Z  GET http://localhost:8080/config.json
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Cache-Control: no-store
+Content-Length: 241
+Content-Security-Policy: default-src 'self'; connect-src 'self' http://127.0.0.1:8081 http://localhost:8082 http://localhost:8083 http://localhost:8084 http://localhost:8085 http://localhost:8086; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Date: Sun, 13 Dec 2026 10:25:19 GMT
+
+{
+  "catalogo": "http://127.0.0.1:8081",
+  "pedidos": "http://localhost:8082",
+  "inventario": "http://localhost:8083",
+  "pagos": "http://localhost:8084",
+  "despacho": "http://localhost:8085",
+  "notificaciones": "http://localhost:8086"
+}
+
+
+Imagen: sha256:3d0bdb05f697ad4a60c50927aac7b63ab54a6188c00dbefbf4699a96f0cf632a -> sha256:3d0bdb05f697ad4a60c50927aac7b63ab54a6188c00dbefbf4699a96f0cf632a · contenedor: 2026-12-13T10:25:00.717551793Z reinicios=0 -> 2026-12-13T10:25:00.717551793Z reinicios=0

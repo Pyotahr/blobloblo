@@ -1,0 +1,2 @@
+# Salida local de escenarios.sh (la del CI se copia a ejecucion-ci-<run>/)
+ejecucion/

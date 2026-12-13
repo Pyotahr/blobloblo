@@ -1,0 +1,3 @@
+API apagada (conexión rechazada)   estado=no_disponible codigo=SIN_CONEXION           t=0.180 s
+API colgada (sin respuesta)        estado=no_disponible codigo=PLAZO_AGOTADO          t=5.002 s
+Catálogo con base caída (503)      estado=no_disponible codigo=CATALOGO_NO_DISPONIBLE t=2.048 s
