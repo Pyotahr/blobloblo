@@ -36,7 +36,6 @@ Usar los parámetros de la sección «Conexión SQL provista por el profesor» d
 | Cambiar una URL del frontend | Editar `frontend/config.json` y recargar el navegador (sin rebuild, ADR A-0001) |
 | Falla simulada | `CATALOGO_LATENCIA_EXTRA=2500ms docker compose up -d servicio-catalogo`: el catálogo responde 503 en ~2 s |
 | Detener y recuperar | `docker compose stop servicio-catalogo` / `docker compose start servicio-catalogo`. Las migraciones son idempotentes |
-
 | Escenarios de la matriz | `bash evidencias/hito-2/celula-a/escenarios.sh` (levanta su propio Compose con una contraseña temporal y no usa Supabase) |
 
 Contrato: [`contratos/A-catalogo/`](contratos/A-catalogo/) (v4 `1.0.0-rc.2`). Decisiones: [A-0001](decisiones/A-0001-servidor-del-frontend.md) servidor del frontend, [A-0002](decisiones/A-0002-estrategia-de-rutas.md) rutas y [A-0003](decisiones/A-0003-sql-escalamiento-y-disponibilidad-del-catalogo.md) SQL, escalamiento y disponibilidad. Evidencias del Hito 2: [matriz de pruebas](evidencias/hito-2/celula-a/matriz.md) y [reportes de seguridad](evidencias/hito-2/celula-a/seguridad.md); las del Hito 1 siguen en `evidencias/celula-a/`.
