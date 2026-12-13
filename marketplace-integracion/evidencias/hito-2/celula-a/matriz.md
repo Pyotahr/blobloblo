@@ -2,7 +2,7 @@
 
 Ejecución de referencia: job «Escenarios de la célula A con Compose» del run [49097996040](https://github.com/Pyotahr/blobloblo/actions/runs/49097996040), commit `c7546c2`, 13-dic-2026 entre 10:24 y 10:26 UTC. Entorno: `ubuntu-latest`, Docker 29.4.2, Compose 5.1.3, Go 1.27.5, Node 24.22.3 y Google Chrome sin interfaz. Las salidas completas están copiadas en [`ejecucion-ci-49097996040/`](ejecucion-ci-49097996040/), porque el artefacto del run vence el 12-ene-2027.
 
-Para reproducirla en otro equipo con Docker: `bash marketplace-integracion/evidencias/hito-2/celula-a/escenarios.sh`. El script levanta PostgreSQL, `servicio-catalogo` y `frontend` con `compose.yaml` y [`compose.escenarios.yaml`](compose.escenarios.yaml), genera una contraseña temporal, no lee el `.env` local ni se conecta a Supabase, y deja las salidas en `ejecucion/`. En GitHub: `gh workflow run integracion.yml --ref <rama>`.
+Para reproducirla en otro equipo con Docker: `bash marketplace-integracion/evidencias/hito-2/celula-a/escenarios.sh`. El script levanta PostgreSQL, `servicio-catalogo` y `frontend` con `compose.yaml` y [`compose.escenarios.yaml`](compose.escenarios.yaml), genera una contraseña temporal, no lee el `.env` local ni se conecta a Supabase, y deja las salidas en `ejecucion/`. En el repositorio de trabajo: `gh workflow run integracion.yml -R Pyotahr/blobloblo --ref <rama>`.
 
 | Escenario | Resultado esperado | Resultado obtenido | Enlace |
 |---|---|---|---|
