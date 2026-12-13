@@ -11,6 +11,8 @@ API de productos y precio vigente del marketplace Mercado Común. Implementa el 
 | `GET /health` | 200 `{"estado":"ok"}` | No revisa la base |
 | `GET /ready` | 200 `listo` / 503 `no_listo` | Hace ping a la base; lo usa el healthcheck de Compose |
 
+`contrato/openapi.yaml` es una copia sin cambios de `A-catalogo/openapi.yaml` de los contratos v4 (sha256 `5a1fb689…d41666`). `TestContratoOpenAPI` valida cada respuesta real del servidor contra ese archivo con [kin-openapi](https://github.com/getkin/kin-openapi) (solo en pruebas; no entra al binario). Si el contrato cambia, se reemplaza la copia y se actualiza `versionContrato` en la prueba.
+
 Todas las respuestas llevan `X-Correlation-ID` (el recibido, o un UUID nuevo). Los errores siguen el formato común `{codigo, mensaje, correlationId}`, con mensajes fijos que no filtran detalles internos.
 
 ## Arquitectura hexagonal
@@ -67,6 +69,7 @@ La tabla `catalogo.migraciones` registra qué versiones ya se aplicaron. El pool
 | Qué | Comando | Resultado (12-dic-2026, local) |
 |---|---|---|
 | Unitarias | `go test ./...` | Todas pasan |
+| Contrato OpenAPI | `go test ./internal/transport -run Contrato -v` | 16 casos validados contra `contrato/openapi.yaml` (las 9 respuestas declaradas, cada una producida al menos una vez) y 11 respuestas que rompen el contrato, todas rechazadas |
 | Integración PostgreSQL | `CATALOGO_PG_PRUEBA=1 go test ./...` (con `PG*`; usa esquemas `prueba_*` temporales) | Todas pasan |
 | Cobertura | `CATALOGO_PG_PRUEBA=1 go test -coverpkg=./cmd/...,./internal/... -coverprofile=cobertura.out ./cmd/... ./internal/... && go tool cover -func=cobertura.out` | **91,0 %** (cmd + internal) |
 | Latencia | `go run ./herramientas/medir-latencia -n 2000 -c 10` | **p95 = 2 ms** (p99 3 ms) |
