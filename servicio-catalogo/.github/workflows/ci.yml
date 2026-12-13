@@ -223,8 +223,9 @@ jobs:
           for sitio in datos.get("site", []):
               for a in sitio.get("alerts", []):
                   print(f"| {a['pluginid']} {a['name']} | {a['riskdesc']} | {a['count']} |")
-                  urls.update(i["uri"] for i in a.get("instances", []))
-          print("\nURL con alertas:", ", ".join(sorted(urls)) or "ninguna")
+                  if int(a["riskcode"]) >= 1:
+                      urls.update(i["uri"] for i in a.get("instances", []))
+          print("\nURL con alertas de riesgo bajo o mayor:", ", ".join(sorted(urls)) or "ninguna")
           PY
       - name: Comprobar que el servicio sigue sano y sin cambios tras el análisis
         run: |
