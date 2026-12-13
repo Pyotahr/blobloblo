@@ -40,6 +40,18 @@ jobs:
     name: Lint y pruebas Go
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # PostgreSQL desechable solo para las pruebas de integración (esquemas prueba_*).
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: prueba
+          POSTGRES_PASSWORD: prueba
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U prueba" --health-interval 5s
+          --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -52,7 +64,31 @@ jobs:
       - name: Formato
         run: test -z "$(gofmt -l .)"
       - run: go vet ./...
-      - run: go test -race -coverprofile=coverage.out ./...
+      - name: Pruebas con integración PostgreSQL y cobertura
+        env:
+          CATALOGO_PG_PRUEBA: "1"
+          PGHOST: 127.0.0.1
+          PGPORT: "5432"
+          PGUSER: prueba
+          PGPASSWORD: prueba
+          PGDATABASE: postgres
+          PGSSLMODE: disable
+        # Cobertura del servicio (cmd + internal), sin herramientas/ de demostración.
+        # -p 1: los paquetes comparten la base; se ejecutan de a uno.
+        run: go test -race -p 1 -coverpkg=./cmd/...,./internal/... -coverprofile=coverage.out ./cmd/... ./internal/...
+      - name: Exigir cobertura mínima de 85 %
+        run: |
+          total=$(go tool cover -func=coverage.out | awk '/^total:/ {sub("%", "", $3); print $3}')
+          echo "Cobertura servicio-catalogo: ${total}%" >> "$GITHUB_STEP_SUMMARY"
+          awk -v t="$total" 'BEGIN { exit (t + 0 < 85) }' || { echo "::error::Cobertura ${total}% menor que 85%"; exit 1; }
+      - name: Guardar reporte de cobertura
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cobertura
+          path: servicio-catalogo/coverage.out
+          if-no-files-found: warn
+          retention-days: 7
   sast:
     name: SAST · Semgrep Community Edition
     runs-on: ubuntu-latest

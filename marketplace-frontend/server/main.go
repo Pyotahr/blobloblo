@@ -4,17 +4,21 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"embed"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io/fs"
 	"log/slog"
 	"net/http"
 	"net/url"
 	"os"
+	"os/signal"
 	"path"
 	"sort"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -26,26 +30,44 @@ func main() {
 	if len(os.Args) > 1 && os.Args[1] == "salud" {
 		os.Exit(salud(os.Getenv("PORT")))
 	}
-	files, err := fs.Sub(assets, "dist")
-	if err != nil {
-		slog.Error("dist", "error", err.Error())
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	if err := ejecutar(ctx, os.Getenv, assets); err != nil {
+		slog.Error("server", "error", err.Error())
 		os.Exit(1)
 	}
-	port := os.Getenv("PORT")
+}
+
+// ejecutar sirve el build según el entorno hasta que ctx se cancele (así se puede probar).
+func ejecutar(ctx context.Context, env func(string) string, embebidos fs.FS) error {
+	files, err := fs.Sub(embebidos, "dist")
+	if err != nil {
+		return fmt.Errorf("dist: %w", err)
+	}
+	port := env("PORT")
 	if port == "" {
 		port = "8080"
 	}
-	configPath := os.Getenv("CONFIG_PATH")
+	configPath := env("CONFIG_PATH")
 	if configPath == "" {
 		configPath = "/config/config.json"
 	}
 	server := &http.Server{Addr: ":" + port, Handler: nuevoHandler(files, configPath), ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout: 10 * time.Second, WriteTimeout: 10 * time.Second, IdleTimeout: 60 * time.Second}
+	errs := make(chan error, 1)
+	go func() { errs <- server.ListenAndServe() }()
 	slog.Info("frontend iniciado", "port", port, "config", configPath)
-	if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
-		slog.Error("server", "error", err.Error())
-		os.Exit(1)
+	select {
+	case err := <-errs:
+		return err
+	case <-ctx.Done():
 	}
+	apagar, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := server.Shutdown(apagar); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+	return nil
 }
 
 func salud(port string) int {

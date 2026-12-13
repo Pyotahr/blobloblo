@@ -7,6 +7,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"sync"
 	"testing"
@@ -33,9 +34,14 @@ func repoPrueba(t *testing.T) *Repositorio {
 		}
 		r.Cerrar()
 	})
+	// Se esperan todas las migraciones incrustadas: agregar una nueva no rompe la prueba.
+	archivos, err := fs.Glob(migraciones, "migraciones/*.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
 	aplicadas, err := r.Migrar(ctx)
-	if err != nil || len(aplicadas) != 2 {
-		t.Fatalf("migrar: %v %v", aplicadas, err)
+	if err != nil || len(aplicadas) != len(archivos) {
+		t.Fatalf("migrar: %v de %d, %v", aplicadas, len(archivos), err)
 	}
 	return r
 }
