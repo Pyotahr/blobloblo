@@ -3,8 +3,9 @@ import { ESTADOS } from './http.js'
 
 // Estado muestra de forma uniforme los cinco estados de toda llamada:
 // cargando, éxito (children), vacío, error y no disponible. Nunca inventa un dato.
-export function Estado({ resultado, vacio = 'No hay datos para mostrar.', mensajesError = {}, reintentar, children }) {
-  if (!resultado) return <p className="aviso" aria-busy="true">Cargando…</p>
+// `cargando` es opcional: permite mostrar tarjetas fantasma con la forma del contenido en vez del texto.
+export function Estado({ resultado, vacio = 'No hay datos para mostrar.', mensajesError = {}, reintentar, cargando, children }) {
+  if (!resultado) return cargando ?? <p className="aviso" aria-busy="true">Cargando…</p>
   switch (resultado.estado) {
     case ESTADOS.EXITO:
       return children(resultado.datos)

@@ -43,6 +43,7 @@ const r = await pedir(config.pedidos, '/api/v1/pedidos', {
 - Para mostrar el resultado usa `<Estado resultado={r} mensajesError={{ TU_CODIGO: 'texto' }} reintentar={fn}>` de `src/comun/estado.jsx`.
 - Para un GET al montar, el hook `usePedido(baseUrl, ruta)` devuelve `[resultado, reintentar]`.
 - Para consultar cada 3 s (seguimiento), llama a `pedir` en un `setInterval` y detente al llegar a un estado final.
+- **Célula B, al crear un pedido:** después del `202`, llama a `recordar(pedidoId)` de `src/comun/misPedidos.js` y navega a `construir('seguimiento', { pedidoId })`. Así el código queda en «Mis pedidos» (solo en el navegador del cliente; no hay sesión ni listado de pedidos en el contrato). El seguimiento solo acepta un `pedidoId` con formato UUID.
 
 ## 4. Reglas
 

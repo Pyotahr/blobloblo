@@ -5,6 +5,10 @@ export const rutas = [
   { id: 'catalogo', patron: '/', titulo: 'Catálogo' },
   { id: 'producto', patron: '/producto/:id', titulo: 'Producto' },
   { id: 'seguimiento', patron: '/seguimiento/:pedidoId', titulo: 'Seguimiento' },
+  { id: 'mis-pedidos', patron: '/mis-pedidos', titulo: 'Mis pedidos' },
+  // Páginas informativas de la barra lateral (célula A), sin llamadas a APIs.
+  { id: 'como-comprar', patron: '/como-comprar', titulo: 'Cómo comprar' },
+  { id: 'acerca', patron: '/acerca', titulo: 'Sobre este sitio' },
 ]
 
 const segmentoSeguro = /^[A-Za-z0-9._~-]{1,64}$/

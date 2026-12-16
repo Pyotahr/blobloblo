@@ -23,3 +23,11 @@ test('construir codifica parámetros y rechaza ids desconocidos', () => {
   assert.equal(construir('catalogo'), '/')
   assert.throws(() => construir('x'))
 })
+
+test('páginas informativas de la barra lateral', () => {
+  assert.deepEqual(resolver('/como-comprar'), { id: 'como-comprar', params: {} })
+  assert.deepEqual(resolver('/acerca'), { id: 'acerca', params: {} })
+  assert.deepEqual(resolver('/mis-pedidos'), { id: 'mis-pedidos', params: {} })
+  assert.equal(construir('como-comprar'), '/como-comprar')
+  assert.equal(resolver('/como-comprar/x').id, 'no-encontrada')
+})
