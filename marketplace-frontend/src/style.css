@@ -619,3 +619,27 @@ main{max-width:none;margin:0;padding:0;min-width:0}
 .buscar-pedido .aviso{margin-top:10px}
 /* Fotos reales de public/productos/{id}/: se muestran completas sobre blanco */
 .imagen-foto{background:#fff}.imagen-foto img{position:absolute;inset:0;object-fit:contain}
+
+/* ===== Formatos móviles (célula A). Se comprueba con `npm run test:moviles` ===== */
+/* Sin min-width:0 el campo conserva su ancho propio y ensancha toda la página en teléfonos. */
+.buscador,.buscador input{min-width:0}
+/* Tableta, teléfono o cualquier pantalla táctil: letra de 16px en los campos (con menos, iOS hace zoom
+   al tocarlos) y enlaces sueltos con alto suficiente para el dedo. */
+@media (max-width:860px),(pointer:coarse){
+  .buscador input,.orden select,.lateral .precio-caja input,.codigo-pedido-fila input,.buscar-pedido-fila input{font-size:16px}
+  .barra-accesos a,.migas a,.pie a,.pie-boton,.anuncios-texto a,.tarjeta-categoria a{min-height:32px;align-items:center}
+  .barra-accesos a,.migas a,.pie a,.pie-boton,.anuncios-texto a,.tarjeta-categoria a{display:inline-flex}
+  .migas{align-items:center}
+}
+@media (max-width:560px){
+  .buscar-pedido-fila input{min-width:0;flex-basis:100%}
+  .codigo-pedido{flex-basis:100%;min-width:0}
+  .codigo-pedido-ayuda{overflow-wrap:anywhere}
+  .anuncios-texto{padding:4px 0}
+}
+/* Teléfono horizontal: la cabecera fija taparía un tercio de la pantalla (relative conserva el z-index
+   de sus menús) y la foto grande no cabría completa. */
+@media (max-height:480px){
+  .cabecera{position:relative}
+  .galeria-principal .imagen-grande{width:100%;max-height:calc(100vh - 32px)}
+}

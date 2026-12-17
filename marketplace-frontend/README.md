@@ -9,6 +9,7 @@ Frontend único del marketplace. La célula A mantiene la estructura común y la
 | Instalar | `npm ci` |
 | Desarrollo (Vite) | `npm run dev` → http://localhost:5173 (lee `public/config.json`) |
 | Verificar | `npm run lint` · `npm test` · `npm run build` |
+| Formatos móviles | `npm run test:moviles` con el sitio en :8080 y el catálogo en marcha (requiere Chrome): 7 tamaños, 10 rutas y 9 acciones táctiles. No reemplaza probar en un teléfono real |
 | Servidor de producción | `npm run build && cp -R dist/. server/dist/ && go run ./server` |
 | Pruebas del servidor | `go test ./server` (después de copiar `dist`) |
 
