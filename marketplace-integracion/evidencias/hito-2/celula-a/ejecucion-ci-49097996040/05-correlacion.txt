@@ -1,0 +1,35 @@
+# 2026-12-13T10:25:17.348Z  GET http://localhost:8081/api/v1/productos/p-999
+HTTP/1.1 404 Not Found
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: escenario-a-correlacion-001
+X-Frame-Options: DENY
+Date: Sun, 13 Dec 2026 10:25:17 GMT
+Content-Length: 116
+
+{"codigo":"NO_ENCONTRADO","mensaje":"no existe el producto indicado","correlationId":"escenario-a-correlacion-001"}
+
+
+# 2026-12-13T10:25:18.450Z  GET http://localhost:8081/api/v1/productos/p-999
+HTTP/1.1 404 Not Found
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: 714c8762-3bfc-4433-82ff-56da873408b3
+X-Frame-Options: DENY
+Date: Sun, 13 Dec 2026 10:25:18 GMT
+Content-Length: 125
+
+{"codigo":"NO_ENCONTRADO","mensaje":"no existe el producto indicado","correlationId":"714c8762-3bfc-4433-82ff-56da873408b3"}
+
+
+Registros con escenario-a-correlacion-001: 1 · registros con <script>: 0
+servicio-catalogo-1  | {"time":"2026-12-13T10:25:17.34493541Z","level":"INFO","msg":"solicitud","service":"servicio-catalogo","correlationId":"escenario-a-correlacion-001","metodo":"GET","ruta":"/api/v1/productos/p-999","estado":404,"duracionMs":0}
+servicio-catalogo-1  | {"time":"2026-12-13T10:25:18.446809443Z","level":"INFO","msg":"solicitud","service":"servicio-catalogo","correlationId":"714c8762-3bfc-4433-82ff-56da873408b3","metodo":"GET","ruta":"/api/v1/productos/p-999","estado":404,"duracionMs":0}

@@ -1,0 +1,16 @@
+# 2026-12-13T10:25:17.316Z  GET http://localhost:8081/api/v1/productos/@@
+HTTP/1.1 400 Bad Request
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: c002ed8a-29d7-411f-9e62-ebba95f3aaaf
+X-Frame-Options: DENY
+Date: Sun, 13 Dec 2026 10:25:17 GMT
+Content-Length: 117
+
+{"codigo":"ID_INVALIDO","mensaje":"id con formato inválido","correlationId":"c002ed8a-29d7-411f-9e62-ebba95f3aaaf"}
+
+

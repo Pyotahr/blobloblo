@@ -1,0 +1,291 @@
+ Image postgres:17-alpine Pulling 
+ 9e1bad0720cc Pulling fs layer 0B
+ 3df561f1dda2 Pulling fs layer 0B
+ 171522d3f39a Pulling fs layer 0B
+ f2de117a268f Pulling fs layer 0B
+ 916b0eb93fde Pulling fs layer 0B
+ fe535386b763 Pulling fs layer 0B
+ 6ebf3eb55fed Pulling fs layer 0B
+ 91a38d14e48c Pulling fs layer 0B
+ 24ffd0f373df Pulling fs layer 0B
+ 9e1bad0720cc Download complete 0B
+ 916b0eb93fde Downloading 3.87MB
+ fe535386b763 Downloading 4.194MB
+ 91a38d14e48c Download complete 0B
+ 171522d3f39a Download complete 0B
+ f2de117a268f Download complete 0B
+ 6ebf3eb55fed Download complete 0B
+ 24ffd0f373df Download complete 0B
+ 3df561f1dda2 Download complete 0B
+ fe535386b763 Downloading 10.49MB
+ 85e7aefb2297 Download complete 0B
+ 51d2abc4df16 Download complete 0B
+ 916b0eb93fde Download complete 0B
+ f2de117a268f Pull complete 0B
+ 916b0eb93fde Pull complete 0B
+ fe535386b763 Downloading 28.31MB
+ 91a38d14e48c Pull complete 0B
+ 24ffd0f373df Pull complete 0B
+ fe535386b763 Downloading 68.16MB
+ fe535386b763 Downloading 108MB
+ fe535386b763 Downloading 115.3MB
+ fe535386b763 Downloading 115.3MB
+ fe535386b763 Downloading 115.3MB
+ fe535386b763 Downloading 115.3MB
+ fe535386b763 Downloading 115.3MB
+ fe535386b763 Downloading 115.3MB
+ fe535386b763 Downloading 115.3MB
+ fe535386b763 Downloading 115.3MB
+ fe535386b763 Download complete 0B
+ fe535386b763 Extracting 1B
+ fe535386b763 Extracting 1B
+ fe535386b763 Extracting 1B
+ fe535386b763 Extracting 1B
+ fe535386b763 Extracting 1B
+ fe535386b763 Extracting 1B
+ fe535386b763 Extracting 1B
+ fe535386b763 Extracting 1B
+ fe535386b763 Extracting 1B
+ fe535386b763 Extracting 1B
+ fe535386b763 Extracting 1B
+ fe535386b763 Extracting 2B
+ fe535386b763 Extracting 2B
+ 9e1bad0720cc Pull complete 0B
+ 171522d3f39a Pull complete 0B
+ 6ebf3eb55fed Pull complete 0B
+ 3df561f1dda2 Pull complete 0B
+ fe535386b763 Pull complete 0B
+ Image postgres:17-alpine Pulled 
+ Image marketplace-frontend:local Building 
+ Image servicio-catalogo:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.13kB done
+#1 DONE 0.0s
+
+#2 [servicio-catalogo internal] load build definition from Dockerfile
+#2 transferring dockerfile: 411B 0.0s done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 474B 0.0s done
+#3 DONE 0.0s
+
+#4 [auth] library/golang:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [auth] library/node:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [frontend internal] load metadata for docker.io/library/golang:1.27.5-alpine
+#6 ...
+
+#7 [frontend internal] load metadata for docker.io/library/node:24-alpine
+#7 DONE 0.4s
+
+#6 [servicio-catalogo internal] load metadata for docker.io/library/golang:1.27.5-alpine
+#6 DONE 0.4s
+
+#8 [frontend internal] load .dockerignore
+#8 transferring context: 133B done
+#8 DONE 0.0s
+
+#9 [servicio-catalogo internal] load .dockerignore
+#9 transferring context: 133B done
+#9 DONE 0.0s
+
+#10 [servicio-catalogo server 1/6] FROM docker.io/library/golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1
+#10 resolve docker.io/library/golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 0.0s done
+#10 ...
+
+#11 [servicio-catalogo internal] load build context
+#11 transferring context: 117.72kB 0.1s done
+#11 DONE 0.1s
+
+#12 [frontend internal] load build context
+#12 transferring context: 144.65kB 0.1s done
+#12 DONE 0.1s
+
+#10 [frontend server 1/6] FROM docker.io/library/golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1
+#10 sha256:9f10564d7b5af813e35c4b7ea12180480621460979b20509dc23b01736155338 126B / 126B 0.0s done
+#10 sha256:a1743733fc93823aed3f6bf5efa997d9e90724e4e1fb6d246de4e12bc9a1d610 244.45kB / 244.45kB 0.1s done
+#10 sha256:a1743733fc93823aed3f6bf5efa997d9e90724e4e1fb6d246de4e12bc9a1d610 244.45kB / 244.45kB 0.1s done
+#10 extracting sha256:a1743733fc93823aed3f6bf5efa997d9e90724e4e1fb6d246de4e12bc9a1d610 0.0s done
+#10 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 28.31MB / 71.31MB 0.2s
+#10 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 71.31MB / 71.31MB 0.3s
+#10 sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 71.31MB / 71.31MB 0.9s done
+#10 extracting sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19
+#10 ...
+
+#13 [frontend react 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#13 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 0.0s done
+#13 sha256:7b62b8e38beab85244cc1306cc9aeacc9909777a56116a30f2ca2618e58d1c90 443B / 443B 0.0s done
+#13 sha256:487164e95a662de394cc9bd2a8b1a331e06801976f93a82797634478c9800b58 1.26MB / 1.26MB 0.1s done
+#13 sha256:3657a7aaa0e0d001cdb443efe10f07ebbba8eb7256415a36b07541b1c13b1051 57.67MB / 57.67MB 0.9s done
+#13 extracting sha256:3657a7aaa0e0d001cdb443efe10f07ebbba8eb7256415a36b07541b1c13b1051 1.1s done
+#13 DONE 2.1s
+
+#13 [frontend react 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#13 extracting sha256:487164e95a662de394cc9bd2a8b1a331e06801976f93a82797634478c9800b58 0.0s done
+#13 extracting sha256:7b62b8e38beab85244cc1306cc9aeacc9909777a56116a30f2ca2618e58d1c90 done
+#13 DONE 2.1s
+
+#14 [frontend react 2/6] WORKDIR /app
+#14 ...
+
+#10 [frontend server 1/6] FROM docker.io/library/golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1
+#10 extracting sha256:690722e8f1df5048295007d73ea58a54f9aa14d3b57620d0c399b4aea0e5ad19 3.3s done
+#10 extracting sha256:9f10564d7b5af813e35c4b7ea12180480621460979b20509dc23b01736155338 0.2s done
+#10 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0.0s done
+#10 DONE 4.5s
+
+#15 [frontend server 2/6] WORKDIR /src
+#15 ...
+
+#14 [frontend react 2/6] WORKDIR /app
+#14 DONE 7.0s
+
+#15 [frontend server 2/6] WORKDIR /src
+#15 DONE 4.6s
+
+#16 [frontend react 3/6] COPY package*.json ./
+#16 DONE 0.0s
+
+#17 [servicio-catalogo build 3/6] COPY go.mod go.sum ./
+#17 DONE 0.0s
+
+#18 [frontend server 3/6] COPY go.mod ./
+#18 DONE 0.0s
+
+#19 [frontend server 4/6] COPY server/main.go ./server/main.go
+#19 DONE 0.0s
+
+#20 [servicio-catalogo build 4/6] RUN go mod download
+#20 DONE 1.4s
+
+#21 [frontend react 4/6] RUN npm ci
+#21 ...
+
+#22 [servicio-catalogo build 5/6] COPY . .
+#22 DONE 0.1s
+
+#23 [servicio-catalogo build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+#23 ...
+
+#21 [frontend react 4/6] RUN npm ci
+#21 2.498 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#21 2.816 
+#21 2.816 added 147 packages, and audited 148 packages in 3s
+#21 2.816 
+#21 2.817 37 packages are looking for funding
+#21 2.817   run `npm fund` for details
+#21 2.818 
+#21 2.818 found 0 vulnerabilities
+#21 2.819 npm notice
+#21 2.819 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#21 2.819 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#21 2.819 npm notice To update run: npm install -g npm@12.2.3
+#21 2.819 npm notice
+#21 DONE 3.7s
+
+#24 [frontend react 5/6] COPY . .
+#24 DONE 0.1s
+
+#25 [frontend react 6/6] RUN npm run build
+#25 0.457 
+#25 0.457 > marketplace-frontend@0.1.0 build
+#25 0.457 > vite build
+#25 0.457 
+#25 0.866 vite v8.4.0 building client environment for production...
+#25 0.916 transforming...
+#25 0.981 ✓ 35 modules transformed.
+#25 1.003 rendering chunks...
+#25 1.032 computing gzip size...
+#25 1.035 dist/index.html                   0.36 kB │ gzip:  0.27 kB
+#25 1.035 dist/assets/index-BoLeu3Os.css    2.23 kB │ gzip:  0.91 kB
+#25 1.035 dist/assets/index-zkyKqmp2.js   230.97 kB │ gzip: 72.60 kB
+#25 1.035 
+#25 1.036 ✓ built in 169ms
+#25 DONE 1.2s
+
+#23 [servicio-catalogo build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+#23 ...
+
+#26 [frontend server 5/6] COPY --from=react /app/dist ./server/dist
+#26 DONE 0.1s
+
+#27 [frontend server 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/frontend ./server
+#27 DONE 21.7s
+
+#23 [servicio-catalogo build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+#23 DONE 25.3s
+
+#28 [servicio-catalogo stage-1 1/2] COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+#28 DONE 0.0s
+
+#29 [frontend stage-2 1/1] COPY --from=server /out/frontend /frontend
+#29 DONE 0.0s
+
+#30 [servicio-catalogo stage-1 2/2] COPY --from=build /out/server /server
+#30 DONE 0.1s
+
+#31 [frontend] exporting to image
+#31 exporting layers
+#31 exporting layers 0.3s done
+#31 exporting manifest sha256:7e1880486237ab41261c2e7af22b7e1b06c192d832e80cc9e18cc6a116c8ab10 0.0s done
+#31 exporting config sha256:d33560677b567d56d3ae08009679890a4f84cd8e03171a978e11719dbd9d1213 done
+#31 exporting attestation manifest sha256:792a731adbc7f318b244d03e4aa80465ac95ba905ae83d4ed20fcec37e0ab8e4 done
+#31 exporting manifest list sha256:3d0bdb05f697ad4a60c50927aac7b63ab54a6188c00dbefbf4699a96f0cf632a done
+#31 naming to docker.io/library/marketplace-frontend:local done
+#31 unpacking to docker.io/library/marketplace-frontend:local 0.0s done
+#31 DONE 0.4s
+
+#32 [servicio-catalogo] exporting to image
+#32 ...
+
+#33 [frontend] resolving provenance for metadata file
+#33 DONE 0.0s
+
+#32 [servicio-catalogo] exporting to image
+#32 exporting layers 0.5s done
+#32 exporting manifest sha256:ac9cae1f959d16e63e6c9b4af169a5dbda0ea0b37dfcea87327904b724590c83 done
+#32 exporting config sha256:2d6e9862a550cc5e3d1c709b098960d0f5f9ddbeae8ee7c441e57e4e9793d5b7 done
+#32 exporting attestation manifest sha256:d08cd71ac7b4e50ac4500ee500cf9a8f6102c3b634c6f3f0fd5d0b27227cf781 0.0s done
+#32 exporting manifest list sha256:93c7b39e45e60e1ba5a26c614d3b2c26bed90b5d18448c84f888e592d701fde4 done
+#32 naming to docker.io/library/servicio-catalogo:local done
+#32 unpacking to docker.io/library/servicio-catalogo:local 0.1s done
+#32 DONE 0.6s
+
+#34 [servicio-catalogo] resolving provenance for metadata file
+#34 DONE 0.0s
+ Image marketplace-frontend:local Built 
+ Image servicio-catalogo:local Built 
+ Network escenarios-celula-a_default Creating 
+ Network escenarios-celula-a_default Created 
+ Volume escenarios-celula-a_postgres-data Creating 
+ Volume escenarios-celula-a_postgres-data Created 
+ Container escenarios-celula-a-postgres-1 Creating 
+ Container escenarios-celula-a-frontend-1 Creating 
+ Container escenarios-celula-a-frontend-1 Created 
+ Container escenarios-celula-a-postgres-1 Created 
+ Container escenarios-celula-a-servicio-catalogo-1 Creating 
+ Container escenarios-celula-a-servicio-catalogo-1 Created 
+ Container escenarios-celula-a-postgres-1 Starting 
+ Container escenarios-celula-a-frontend-1 Starting 
+ Container escenarios-celula-a-frontend-1 Started 
+ Container escenarios-celula-a-postgres-1 Started 
+ Container escenarios-celula-a-postgres-1 Waiting 
+ Container escenarios-celula-a-postgres-1 Healthy 
+ Container escenarios-celula-a-servicio-catalogo-1 Starting 
+ Container escenarios-celula-a-servicio-catalogo-1 Started 
+ Container escenarios-celula-a-frontend-1 Waiting 
+ Container escenarios-celula-a-servicio-catalogo-1 Waiting 
+ Container escenarios-celula-a-postgres-1 Waiting 
+ Container escenarios-celula-a-frontend-1 Healthy 
+ Container escenarios-celula-a-postgres-1 Healthy 
+ Container escenarios-celula-a-servicio-catalogo-1 Healthy 
+NAME                                      IMAGE                        COMMAND                  SERVICE             CREATED          STATUS                    PORTS
+escenarios-celula-a-frontend-1            marketplace-frontend:local   "/frontend"              frontend            17 seconds ago   Up 16 seconds (healthy)   127.0.0.1:8080->8080/tcp
+escenarios-celula-a-postgres-1            postgres:17-alpine           "docker-entrypoint.s…"   postgres            17 seconds ago   Up 16 seconds (healthy)   127.0.0.1:55432->5432/tcp
+escenarios-celula-a-servicio-catalogo-1   servicio-catalogo:local      "/server"                servicio-catalogo   17 seconds ago   Up 5 seconds (healthy)    127.0.0.1:8081->8080/tcp
+[servicio-catalogo:local] sha256:93c7b39e45e60e1ba5a26c614d3b2c26bed90b5d18448c84f888e592d701fde4
+[marketplace-frontend:local] sha256:3d0bdb05f697ad4a60c50927aac7b63ab54a6188c00dbefbf4699a96f0cf632a

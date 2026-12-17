@@ -4,7 +4,7 @@ Punto de entrada del sistema. Revisar [enunciado y rúbricas](ENUNCIADO.md).
 
 ## Arranque local
 
-Clonar los siete repositorios en carpetas hermanas conservando sus nombres. Instalar Docker y Compose. En esta carpeta copiar `.env.example` a `.env`, reemplazar los valores ficticios y ejecutar `docker compose up --build -d`. Frontend: http://localhost:8080. Salud de servicios: http://localhost:8081/healthz a http://localhost:8085/healthz. Administración RabbitMQ solo local: http://localhost:15672.
+Clonar los siete repositorios en carpetas hermanas conservando sus nombres. Instalar Docker y Compose. En esta carpeta copiar `.env.example` a `.env`, reemplazar los valores ficticios y ejecutar `docker compose up --build -d`. Frontend: http://localhost:8080. Salud de servicios: http://localhost:8081/health a http://localhost:8085/health (acuerdos v4: `/health` reemplaza a `/healthz`; `/ready` comprueba además las dependencias). Administración RabbitMQ solo local: http://localhost:15672.
 
 Estado: base técnica, sin compra integrada ni conexiones de negocio. PostgreSQL y RabbitMQ tienen volúmenes; los servicios aún no los utilizan. El profesor definió PostgreSQL administrado en Supabase para el componente SQL; los parámetros sin contraseña y la separación por responsabilidad se documentan en el enunciado. El PostgreSQL local de este Compose es una referencia de arranque: aún se debe adaptar la configuración de los servicios a Supabase para la entrega. El componente NoSQL y los esquemas/roles finales se acuerdan y preparan; no están provisionados por esta documentación. Los puertos publicados se limitan al computador local; no es un alojamiento público.
 
@@ -36,5 +36,8 @@ Usar los parámetros de la sección «Conexión SQL provista por el profesor» d
 | Cambiar una URL del frontend | Editar `frontend/config.json` y recargar el navegador (sin rebuild, ADR A-0001) |
 | Falla simulada | `CATALOGO_LATENCIA_EXTRA=2500ms docker compose up -d servicio-catalogo`: el catálogo responde 503 en ~2 s |
 | Detener y recuperar | `docker compose stop servicio-catalogo` / `docker compose start servicio-catalogo`. Las migraciones son idempotentes |
+| Escenarios de la matriz | `bash evidencias/hito-2/celula-a/escenarios.sh` (levanta su propio Compose con una contraseña temporal y no usa Supabase) |
 
-Decisiones: `decisiones/A-0001-*`, `decisiones/A-0002-*`. Evidencias: `evidencias/celula-a/`.
+Contrato: [`contratos/A-catalogo/`](contratos/A-catalogo/) (v4 `1.0.0-rc.2`). Decisiones: [A-0001](decisiones/A-0001-servidor-del-frontend.md) servidor del frontend, [A-0002](decisiones/A-0002-estrategia-de-rutas.md) rutas y [A-0003](decisiones/A-0003-sql-escalamiento-y-disponibilidad-del-catalogo.md) SQL, escalamiento y disponibilidad. Evidencias del Hito 2: [matriz de pruebas](evidencias/hito-2/celula-a/matriz.md) y [reportes de seguridad](evidencias/hito-2/celula-a/seguridad.md); las del Hito 1 siguen en `evidencias/celula-a/`.
+
+Estado de la integración de A: catálogo y frontend operan con el PostgreSQL de este Compose. El intercambio con B y C no se ejecutó porque sus servicios no tienen código; el lado de A se comprobó con `servicio-catalogo/herramientas/simular-pedido-b`. La conexión a Supabase no se ejecutó porque falta la credencial.

@@ -1,7 +1,12 @@
 name: marketplace-prod
 services:
   rabbitmq:
-    image: rabbitmq:4-management-alpine
+    # Imagen oficial con busybox corregido (infra/Dockerfile).
+    build:
+      context: ./infra
+      args:
+        BASE: rabbitmq:4-management-alpine
+    image: marketplace-rabbitmq:local
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?Definir RABBITMQ_USER}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Definir RABBITMQ_PASSWORD}
@@ -15,7 +20,11 @@ services:
       timeout: 5s
       retries: 10
   postgres:
-    image: postgres:17-alpine
+    build:
+      context: ./infra
+      args:
+        BASE: postgres:17-alpine
+    image: marketplace-postgres:local
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?Definir POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD}

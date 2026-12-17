@@ -1,0 +1,164 @@
+Scan imagen de infraestructura (rabbitmq:4-management-alpine)	Analizar imagen externa con Grype	﻿2026-12-13T10:24:22.6546609Z ##[group]Run anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6
+with:
+  image: rabbitmq:4-management-alpine
+  fail-build: true
+  severity-cutoff: high
+  output-format: table
+  only-fixed: false
+  add-cpes-if-none: false
+  by-cve: false
+##[endgroup]
+Installing grype v0.122.1
+Downloading grype v0.122.1 via https://raw.githubusercontent.com/anchore/grype/v0.122.1/install.sh
+##[group]sh /home/runner/work/_temp/e490ab30-cade-446d-abcb-b989622dd975 -d -b /tmp/grype-download-hM6xLz v0.122.1
+##[endgroup]
+##[group]/opt/hostedtoolcache/grype/0.122.1/x64/grype -v -o table --file /tmp/grype-aECpSs/output --fail-on high rabbitmq:4-management-alpine
+[0000]  INFO grype version: 0.122.1
+[0000]  INFO docker pulling image from=stereoscope image=rabbitmq:4-management-alpine
+[0000]  INFO downloading new vulnerability DB
+[0002]  INFO docker pulled image from=stereoscope image=rabbitmq:4-management-alpine time=2.465285535s
+[0004]  INFO docker saved image from=stereoscope image=rabbitmq:4-management-alpine path=/tmp/stereoscope-4010742758/docker-daemon-image-1534746514/image.tar time=1.666425492s
+[0004]  INFO downloaded vulnerability DB time=4.265402498s url=https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-13T00:25:47Z_1797142944.tar.zst?checksum=sha256%3A310ac765ff213df4ecf3cdde5c5faf52cd177e960e939fd4c8612323b791e419
+[0004]  INFO completed image read digest=sha256:240d51451a21b3688dc7e3b11b53c94093c293130b23666b30f2929d360db746 from=stereoscope mediaType=application/vnd.docker.distribution.manifest.v2+json tags=[rabbitmq:4-management-alpine] time=708.153518ms
+[0005]  INFO task completed elapsed=85.982µs from=syft task=environment-cataloger
+[0005]  INFO task completed elapsed=67.289µs from=syft task=dpkg-db-cataloger
+[0005]  INFO task completed elapsed=102.243µs from=syft task=r-package-cataloger
+[0005]  INFO task completed elapsed=79.574µs from=syft task=python-installed-package-cataloger
+[0005]  INFO task completed elapsed=1.99091ms from=syft task=portage-cataloger
+[0005]  INFO task completed elapsed=14.813µs from=syft task=lua-rock-cataloger
+[0005]  INFO task completed elapsed=18.406µs from=syft task=perl-cpan-installed-cataloger
+[0005]  INFO task completed elapsed=2.19259ms from=syft task=go-module-binary-cataloger
+[0005]  INFO task completed elapsed=2.404616ms from=syft task=elf-binary-package-cataloger
+[0005]  INFO task completed elapsed=4.827987ms from=syft task=nix-cataloger
+[0005]  INFO task completed elapsed=504.282µs from=syft task=pe-binary-package-cataloger
+[0005]  INFO task completed elapsed=5.178903ms from=syft task=rpm-db-cataloger
+[0005]  INFO task completed elapsed=5.194798ms from=syft task=conan-info-cataloger
+[0005]  INFO task completed elapsed=5.220269ms from=syft task=javascript-package-cataloger
+[0005]  INFO task completed elapsed=5.24186ms from=syft task=php-composer-installed-cataloger
+[0005]  INFO task completed elapsed=5.262731ms from=syft task=php-pear-serialized-cataloger
+[0005]  INFO task completed elapsed=5.301528ms from=syft task=ruby-installed-gemspec-cataloger
+[0005]  INFO task completed elapsed=6.616061ms from=syft task=alpm-db-cataloger
+[0005]  INFO task completed elapsed=6.728285ms from=syft task=java-archive-cataloger
+[0005]  INFO task completed elapsed=6.778085ms from=syft task=dotnet-packages-lock-cataloger
+[0005]  INFO task completed elapsed=11.999428ms from=syft task=java-jvm-cataloger
+[0005]  INFO task completed elapsed=17.621533ms from=syft task=cargo-auditable-binary-cataloger
+[0005]  INFO task completed elapsed=13.872626ms from=syft task=php-interpreter-cataloger
+[0005]  INFO task completed elapsed=14.201427ms from=syft task=bitnami-cataloger
+[0005]  INFO task completed elapsed=14.234959ms from=syft task=wordpress-plugins-cataloger
+[0005]  INFO task completed elapsed=14.284003ms from=syft task=homebrew-cataloger
+[0005]  INFO task completed elapsed=14.304946ms from=syft task=apple-app-bundle-cataloger
+[0005]  INFO task completed elapsed=14.305512ms from=syft task=snap-cataloger
+[0005]  INFO task completed elapsed=12.340365ms from=syft task=safetensors-cataloger
+[0005]  INFO task completed elapsed=13.014143ms from=syft task=gguf-cataloger
+[0005]  INFO task completed elapsed=18.542795ms from=syft task=linux-kernel-cataloger
+[0005]  INFO task completed elapsed=23.839688ms from=syft task=graalvm-native-image-cataloger
+[0005]  INFO task completed elapsed=30.081825ms from=syft task=binary-classifier-cataloger
+[0005]  INFO task completed elapsed=33.242901ms from=syft task=apk-db-cataloger
+[0005]  INFO task completed elapsed=42.338891ms from=syft task=dotnet-deps-binary-cataloger
+[0005]  INFO task completed elapsed=480ns from=syft task=file-content-cataloger
+[0005]  INFO task completed elapsed=8.898718ms from=syft task=file-metadata-cataloger
+[0005]  INFO task completed elapsed=23.025365ms from=syft task=file-executable-cataloger
+[0005]  INFO task completed elapsed=57.21763ms from=syft task=file-digest-cataloger
+[0005]  INFO task completed elapsed=8.263605ms from=syft task=relationships-cataloger
+[0005]  INFO task completed elapsed=1.443113ms from=syft task=unknowns-labeler
+[0005]  INFO task completed elapsed=2.375µs from=syft task=os-feature-detection
+[0005]  INFO using distro: alpine 3.25.0
+[0005]  INFO gathered packages packages=32 time=5.777673437s
+[0043]  INFO installed new vulnerability DB built=2026-12-13T06:22:24Z version=v6.1.10
+[0045]  INFO loaded DB status=valid time=45.125485488s
+[0045]  INFO found vulnerability matches time=711.908922ms
+[0045] ERROR discovered vulnerabilities at or above the severity threshold
+##[endgroup]
+NAME           INSTALLED  TYPE  VULNERABILITY   SEVERITY  EPSS         RISK   
+busybox        1.38.0-r9  apk   CVE-2026-38754  High      0.2% (15th)  0.2    
+busybox-binsh  1.38.0-r9  apk   CVE-2026-38754  High      0.2% (15th)  0.2    
+ssl_client     1.38.0-r9  apk   CVE-2026-38754  High      0.2% (15th)  0.2    
+busybox        1.38.0-r9  apk   CVE-2026-38755  High      0.2% (11th)  0.1    
+busybox-binsh  1.38.0-r9  apk   CVE-2026-38755  High      0.2% (11th)  0.1    
+ssl_client     1.38.0-r9  apk   CVE-2026-38755  High      0.2% (11th)  0.1    
+busybox        1.38.0-r9  apk   CVE-2026-38753  High      0.1% (3rd)   < 0.1  
+busybox-binsh  1.38.0-r9  apk   CVE-2026-38753  High      0.1% (3rd)   < 0.1  
+ssl_client     1.38.0-r9  apk   CVE-2026-38753  High      0.1% (3rd)   < 0.1  
+##[error]Failed minimum severity level. Found vulnerabilities with level 'high' or higher
+Scan imagen de infraestructura (postgres:17-alpine)	Analizar imagen externa con Grype	﻿2026-12-13T10:24:22.6118594Z ##[group]Run anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6
+with:
+  image: postgres:17-alpine
+  fail-build: true
+  severity-cutoff: high
+  output-format: table
+  only-fixed: false
+  add-cpes-if-none: false
+  by-cve: false
+##[endgroup]
+Installing grype v0.122.1
+Downloading grype v0.122.1 via https://raw.githubusercontent.com/anchore/grype/v0.122.1/install.sh
+##[group]sh /home/runner/work/_temp/53cfbaa1-c9bc-4ff3-9854-4bf7069f387f -d -b /tmp/grype-download-WUXuan v0.122.1
+##[endgroup]
+##[group]/opt/hostedtoolcache/grype/0.122.1/x64/grype -v -o table --file /tmp/grype-66i0vN/output --fail-on high postgres:17-alpine
+[0000]  INFO grype version: 0.122.1
+[0000]  INFO docker pulling image from=stereoscope image=postgres:17-alpine
+[0000]  INFO downloading new vulnerability DB
+[0004]  INFO docker pulled image from=stereoscope image=postgres:17-alpine time=4.258793311s
+[0005]  INFO downloaded vulnerability DB time=5.169802235s url=https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-13T00:25:47Z_1797142944.tar.zst?checksum=sha256%3A310ac765ff213df4ecf3cdde5c5faf52cd177e960e939fd4c8612323b791e419
+[0006]  INFO docker saved image from=stereoscope image=postgres:17-alpine path=/tmp/stereoscope-2998229385/docker-daemon-image-2100022173/image.tar time=1.808643074s
+[0008]  INFO completed image read digest=sha256:7ca836c067afa3803fd1bdfe759372265d0b1918a1cae475a16f4490034b3408 from=stereoscope mediaType=application/vnd.docker.distribution.manifest.v2+json tags=[postgres:17-alpine] time=2.386202294s
+[0009]  INFO task completed elapsed=71.045µs from=syft task=environment-cataloger
+[0009]  INFO task completed elapsed=58.676µs from=syft task=alpm-db-cataloger
+[0009]  INFO task completed elapsed=49.702µs from=syft task=java-archive-cataloger
+[0009]  INFO task completed elapsed=3.690056ms from=syft task=portage-cataloger
+[0009]  INFO task completed elapsed=66.183µs from=syft task=php-pear-serialized-cataloger
+[0009]  INFO task completed elapsed=4.388746ms from=syft task=dpkg-db-cataloger
+[0009]  INFO task completed elapsed=11.809991ms from=syft task=r-package-cataloger
+[0009]  INFO task completed elapsed=28.461614ms from=syft task=go-module-binary-cataloger
+[0009]  INFO task completed elapsed=32.59241ms from=syft task=javascript-package-cataloger
+[0009]  INFO task completed elapsed=35.355µs from=syft task=pe-binary-package-cataloger
+[0009]  INFO task completed elapsed=25.829µs from=syft task=java-jvm-cataloger
+[0009]  INFO task completed elapsed=32.790952ms from=syft task=php-composer-installed-cataloger
+[0009]  INFO task completed elapsed=4.835602ms from=syft task=elf-binary-package-cataloger
+[0009]  INFO task completed elapsed=31.028329ms from=syft task=lua-rock-cataloger
+[0009]  INFO task completed elapsed=32.843689ms from=syft task=nix-cataloger
+[0009]  INFO task completed elapsed=32.864595ms from=syft task=ruby-installed-gemspec-cataloger
+[0009]  INFO task completed elapsed=32.800434ms from=syft task=python-installed-package-cataloger
+[0009]  INFO task completed elapsed=32.286198ms from=syft task=perl-cpan-installed-cataloger
+[0009]  INFO task completed elapsed=36.893875ms from=syft task=dotnet-packages-lock-cataloger
+[0009]  INFO task completed elapsed=44.601354ms from=syft task=rpm-db-cataloger
+[0009]  INFO task completed elapsed=44.784972ms from=syft task=conan-info-cataloger
+[0009]  INFO task completed elapsed=47.662791ms from=syft task=cargo-auditable-binary-cataloger
+[0009]  INFO task completed elapsed=20.846071ms from=syft task=linux-kernel-cataloger
+[0009]  INFO task completed elapsed=22.150611ms from=syft task=php-interpreter-cataloger
+[0009]  INFO task completed elapsed=56.598449ms from=syft task=apk-db-cataloger
+[0009]  INFO task completed elapsed=33.151118ms from=syft task=bitnami-cataloger
+[0009]  INFO task completed elapsed=31.439607ms from=syft task=wordpress-plugins-cataloger
+[0009]  INFO task completed elapsed=29.874308ms from=syft task=homebrew-cataloger
+[0009]  INFO task completed elapsed=29.855326ms from=syft task=apple-app-bundle-cataloger
+[0009]  INFO task completed elapsed=14.920575ms from=syft task=safetensors-cataloger
+[0009]  INFO task completed elapsed=29.859692ms from=syft task=snap-cataloger
+[0009]  INFO task completed elapsed=29.859437ms from=syft task=gguf-cataloger
+[0009]  INFO task completed elapsed=70.675286ms from=syft task=graalvm-native-image-cataloger
+[0009]  INFO task completed elapsed=150.916292ms from=syft task=dotnet-deps-binary-cataloger
+[0009]  INFO task completed elapsed=398.751284ms from=syft task=binary-classifier-cataloger
+[0009]  INFO task completed elapsed=889ns from=syft task=file-content-cataloger
+[0009]  INFO task completed elapsed=3.149302ms from=syft task=file-metadata-cataloger
+[0009]  INFO task completed elapsed=82.956873ms from=syft task=file-executable-cataloger
+[0009]  INFO task completed elapsed=190.317702ms from=syft task=file-digest-cataloger
+[0009]  INFO task completed elapsed=19.263395ms from=syft task=relationships-cataloger
+[0009]  INFO task completed elapsed=2.866036ms from=syft task=unknowns-labeler
+[0009]  INFO task completed elapsed=2.556µs from=syft task=os-feature-detection
+[0009]  INFO using distro: alpine 3.25.0
+[0009]  INFO gathered packages packages=50 time=9.781371579s
+[0044]  INFO installed new vulnerability DB built=2026-12-13T06:22:24Z version=v6.1.10
+[0045]  INFO loaded DB status=valid time=45.936252882s
+[0046]  INFO found vulnerability matches time=932.405486ms
+[0046] ERROR discovered vulnerabilities at or above the severity threshold
+##[endgroup]
+NAME           INSTALLED  TYPE  VULNERABILITY   SEVERITY  EPSS         RISK   
+busybox        1.38.0-r9  apk   CVE-2026-38754  High      0.2% (15th)  0.2    
+busybox-binsh  1.38.0-r9  apk   CVE-2026-38754  High      0.2% (15th)  0.2    
+ssl_client     1.38.0-r9  apk   CVE-2026-38754  High      0.2% (15th)  0.2    
+busybox        1.38.0-r9  apk   CVE-2026-38755  High      0.2% (11th)  0.1    
+busybox-binsh  1.38.0-r9  apk   CVE-2026-38755  High      0.2% (11th)  0.1    
+ssl_client     1.38.0-r9  apk   CVE-2026-38755  High      0.2% (11th)  0.1    
+busybox        1.38.0-r9  apk   CVE-2026-38753  High      0.1% (3rd)   < 0.1  
+busybox-binsh  1.38.0-r9  apk   CVE-2026-38753  High      0.1% (3rd)   < 0.1  
+ssl_client     1.38.0-r9  apk   CVE-2026-38753  High      0.1% (3rd)   < 0.1  
+##[error]Failed minimum severity level. Found vulnerabilities with level 'high' or higher

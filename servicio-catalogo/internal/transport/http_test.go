@@ -54,7 +54,7 @@ func TestObtenerContrato(t *testing.T) {
 	}
 	p := decodificar[map[string]any](t, res)
 	esperado := map[string]any{"id": "p-001", "nombre": "Botella deportiva", "descripcion": "Botella 750 ml",
-		"precio": float64(9990), "moneda": "CLP", "actualizadoEn": "2026-12-05T12:00:00Z"}
+		"precio": float64(9990), "moneda": "CLP", "actualizadoEn": "2026-12-05T12:00:00Z", "categoria": "Deportes y outdoor"}
 	if len(p) != len(esperado) {
 		t.Fatalf("campos: %v", p)
 	}

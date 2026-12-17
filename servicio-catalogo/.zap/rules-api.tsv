@@ -1,0 +1,20 @@
+# Reglas bloqueantes del análisis activo de la API; las demás alertas quedan en el reporte.
+# Pasivas (mismas que el análisis base)
+10010	FAIL	Cookie sin HttpOnly
+10011	FAIL	Cookie sin Secure
+10021	FAIL	Falta X-Content-Type-Options
+10023	FAIL	Mensajes de depuración expuestos
+10024	FAIL	Información sensible en URL
+10098	FAIL	Configuración entre dominios insegura
+# Activas: inyecciones y lectura de archivos
+6	FAIL	Path traversal
+7	FAIL	Inclusión remota de archivos
+40012	FAIL	XSS reflejado
+40014	FAIL	XSS persistente
+40018	FAIL	Inyección SQL
+40022	FAIL	Inyección SQL (PostgreSQL)
+90019	FAIL	Server Side Include
+90020	FAIL	Inyección de comandos del sistema
+90035	FAIL	Inyección de plantillas del servidor
+# Un 5xx no es por sí solo una falla: 503 es la respuesta acordada ante base caída o lenta.
+100001	WARN	Respuesta 5xx

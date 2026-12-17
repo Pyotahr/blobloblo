@@ -1,0 +1,36 @@
+# 2026-12-13T10:25:19.593Z  GET http://localhost:8080/seguimiento/x
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Cache-Control: no-cache
+Content-Length: 366
+Content-Security-Policy: default-src 'self'; connect-src 'self' http://localhost:8081 http://localhost:8082 http://localhost:8083 http://localhost:8084 http://localhost:8085 http://localhost:8086; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+Content-Type: text/html; charset=utf-8
+Referrer-Policy: no-referrer
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Date: Sun, 13 Dec 2026 10:25:19 GMT
+
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mercado Común · UTEM</title>  <script type="module" crossorigin src="/assets/index-zkyKqmp2.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BoLeu3Os.css">
+</head><body><div id="root"></div></body></html>
+
+
+# 2026-12-13T10:25:19.609Z  GET http://localhost:8080/
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Cache-Control: no-cache
+Content-Length: 366
+Content-Security-Policy: default-src 'self'; connect-src 'self' http://localhost:8081 http://localhost:8082 http://localhost:8083 http://localhost:8084 http://localhost:8085 http://localhost:8086; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+Content-Type: text/html; charset=utf-8
+Referrer-Policy: no-referrer
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Date: Sun, 13 Dec 2026 10:25:19 GMT
+
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mercado Común · UTEM</title>  <script type="module" crossorigin src="/assets/index-zkyKqmp2.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BoLeu3Os.css">
+</head><body><div id="root"></div></body></html>
+
+

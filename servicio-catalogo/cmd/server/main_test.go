@@ -96,6 +96,10 @@ func TestEjecutarErrores(t *testing.T) {
 	if err := ejecutar(context.Background(), func(k string) string { return vars[k] }, log); err == nil {
 		t.Fatal("esquema inválido debió fallar")
 	}
+	// pgx lee PG* del entorno del proceso, no de env: sin esto, con CATALOGO_PG_PRUEBA=1 la
+	// prueba conectaría a la base real, migraría y quedaría escuchando en :8080.
+	t.Setenv("PGHOST", "127.0.0.1")
+	t.Setenv("PGPORT", "1")
 	vars = map[string]string{"PGHOST": "127.0.0.1", "PGPORT": "1", "MIGRAR_AL_INICIAR": "true"}
 	if err := ejecutar(context.Background(), func(k string) string { return vars[k] }, log); err == nil {
 		t.Fatal("migración sin base debió fallar")

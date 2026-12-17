@@ -1,0 +1,128 @@
+Lint y pruebas Go · Exigir cobertura mínima de 85 % | total=$(go tool cover -func=coverage.out | awk '/^total:/ {sub("%", "", $3); print $3}')
+Lint y pruebas Go · Exigir cobertura mínima de 85 % | echo "Cobertura servicio-catalogo: ${total}%" >> "$GITHUB_STEP_SUMMARY"
+Lint y pruebas Go · Exigir cobertura mínima de 85 % | awk -v t="$total" 'BEGIN { exit (t + 0 < 85) }' || { echo "::error::Cobertura ${total}% menor que 85%"; exit 1; }
+Lint y pruebas Go · Exigir cobertura mínima de 85 % | shell: /usr/bin/bash -e {0}
+Lint y pruebas Go · Exigir cobertura mínima de 85 % | env:
+Lint y pruebas Go · Exigir cobertura mínima de 85 % |   GOTOOLCHAIN: local
+Seguridad de código y dependencias · Buscar secretos en el historial | gitleaks git --redact --exit-code 1
+Seguridad de código y dependencias · Buscar secretos en el historial | shell: /usr/bin/bash -e {0}
+Seguridad de código y dependencias · Buscar secretos en el historial | env:
+Seguridad de código y dependencias · Buscar secretos en el historial |   GOTOOLCHAIN: local
+Seguridad de código y dependencias · Buscar secretos en el historial | 
+Seguridad de código y dependencias · Buscar secretos en el historial |     ○
+Seguridad de código y dependencias · Buscar secretos en el historial |     │╲
+Seguridad de código y dependencias · Buscar secretos en el historial |     │ ○
+Seguridad de código y dependencias · Buscar secretos en el historial |     ○ ░
+Seguridad de código y dependencias · Buscar secretos en el historial |     ░    gitleaks
+Seguridad de código y dependencias · Buscar secretos en el historial | 
+Seguridad de código y dependencias · Buscar secretos en el historial | 10:10AM INF 37 commits scanned.
+Seguridad de código y dependencias · Buscar secretos en el historial | 10:10AM INF scanned ~465011 bytes (465.01 KB) in 185ms
+Seguridad de código y dependencias · Buscar secretos en el historial | 10:10AM INF no leaks found
+Seguridad de código y dependencias · Revisar vulnerabilidades Go | go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+Seguridad de código y dependencias · Revisar vulnerabilidades Go | govulncheck ./...
+Seguridad de código y dependencias · Revisar vulnerabilidades Go | shell: /usr/bin/bash -e {0}
+Seguridad de código y dependencias · Revisar vulnerabilidades Go | env:
+Seguridad de código y dependencias · Revisar vulnerabilidades Go |   GOTOOLCHAIN: local
+Seguridad de código y dependencias · Revisar vulnerabilidades Go | go: downloading golang.org/x/vuln v1.10.0
+Seguridad de código y dependencias · Revisar vulnerabilidades Go | go: downloading golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb
+Seguridad de código y dependencias · Revisar vulnerabilidades Go | go: downloading golang.org/x/mod v0.43.0
+Seguridad de código y dependencias · Revisar vulnerabilidades Go | go: downloading golang.org/x/tools v0.53.0
+Seguridad de código y dependencias · Revisar vulnerabilidades Go | go: downloading golang.org/x/sync v0.25.0
+Seguridad de código y dependencias · Revisar vulnerabilidades Go | No vulnerabilities found.
+Scan image · Analizar imagen con Grype | with:
+Scan image · Analizar imagen con Grype |   image: app:ci
+Scan image · Analizar imagen con Grype |   fail-build: true
+Scan image · Analizar imagen con Grype |   severity-cutoff: high
+Scan image · Analizar imagen con Grype |   output-format: table
+Scan image · Analizar imagen con Grype |   only-fixed: false
+Scan image · Analizar imagen con Grype |   add-cpes-if-none: false
+Scan image · Analizar imagen con Grype |   by-cve: false
+Scan image · Analizar imagen con Grype | Installing grype v0.122.1
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0000]  INFO grype version: 0.122.1
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0000]  INFO docker pulling image from=stereoscope image=app:ci
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0000]  INFO docker pulled image from=stereoscope image=app:ci time=17.547156ms
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0000]  INFO docker saved image from=stereoscope image=app:ci path=/tmp/stereoscope-3074924299/docker-daemon-image-285502220/image.tar time=111.518309ms
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0000]  INFO completed image read digest=sha256:39333c60c56a6896b5f31027ab73c58124de277804b47639e40fc2507633cd48 from=stereoscope mediaType=application/vnd.docker.distribution.manifest.v2+json tags=[app:ci] time=78.973653ms
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0000]  INFO downloading new vulnerability DB
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=32.32µs from=syft task=environment-cataloger
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=104.725µs from=syft task=php-composer-installed-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=41.046µs from=syft task=dotnet-packages-lock-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=238.51µs from=syft task=r-package-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=65.412µs from=syft task=graalvm-native-image-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=54.222µs from=syft task=nix-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=25.467µs from=syft task=lua-rock-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=33.673µs from=syft task=perl-cpan-installed-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=52.518µs from=syft task=elf-binary-package-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=70.071µs from=syft task=pe-binary-package-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=36.388µs from=syft task=java-jvm-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=112.901µs from=syft task=linux-kernel-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=30.207µs from=syft task=php-interpreter-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=41.077µs from=syft task=bitnami-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=490.728µs from=syft task=binary-classifier-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=20.208µs from=syft task=wordpress-plugins-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=24.546µs from=syft task=homebrew-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=21.821µs from=syft task=apple-app-bundle-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=34.224µs from=syft task=snap-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=25.689µs from=syft task=gguf-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=885.539µs from=syft task=portage-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=27.692µs from=syft task=safetensors-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=908.011µs from=syft task=alpm-db-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=969.481µs from=syft task=java-archive-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=1.007104ms from=syft task=apk-db-cataloger
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=1.089991ms from=syft task=ruby-installed-gemspec-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=1.174001ms from=syft task=rpm-db-cataloger
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=1.324425ms from=syft task=dpkg-db-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=1.321749ms from=syft task=cargo-auditable-binary-cataloger
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=1.394634ms from=syft task=conan-info-cataloger
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=1.472106ms from=syft task=php-pear-serialized-cataloger
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=1.690529ms from=syft task=python-installed-package-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=1.745011ms from=syft task=javascript-package-cataloger
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=7.320635ms from=syft task=dotnet-deps-binary-cataloger
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=41.679842ms from=syft task=go-module-binary-cataloger
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=481ns from=syft task=file-content-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=140.403µs from=syft task=file-metadata-cataloger
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=110.477µs from=syft task=file-executable-cataloger
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=11.44001ms from=syft task=file-digest-cataloger
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=658.677µs from=syft task=relationships-cataloger
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=225.421µs from=syft task=unknowns-labeler
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO task completed elapsed=1.763µs from=syft task=os-feature-detection
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0001]  INFO gathered packages packages=7 time=1.189110916s
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0005]  INFO downloaded vulnerability DB time=5.673480568s url=https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-13T00:25:47Z_1797142944.tar.zst?checksum=sha256%3A310ac765ff213df4ecf3cdde5c5faf52cd177e960e939fd4c8612323b791e419
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0068]  INFO installed new vulnerability DB built=2026-12-13T06:22:24Z version=v6.1.10
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0070]  INFO loaded DB status=valid time=1m10.357843525s
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | [0070]  INFO found 0 vulnerability matches across 7 packages
+Scan image · Analizar imagen con Grype | [0070]  INFO found vulnerability matches time=58.16029ms
+Scan image · Analizar imagen con Grype | 
+Scan image · Analizar imagen con Grype | No vulnerabilities found
+Scan image · Analizar imagen con Grype | 

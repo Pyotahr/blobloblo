@@ -1,0 +1,85 @@
+frontend-1  | 2026-12-13T10:25:00.902094084Z 2026/12/13 10:25:00 INFO frontend iniciado port=8080 config=/config-escenarios/config.json
+servicio-catalogo-1  | 2026-12-13T10:26:05.423969254Z {"time":"2026-12-13T10:26:05.423799628Z","level":"INFO","msg":"migraciones aplicadas","service":"servicio-catalogo","esquema":"catalogo","nuevas":[]}
+servicio-catalogo-1  | 2026-12-13T10:26:05.423993300Z {"time":"2026-12-13T10:26:05.423883234Z","level":"INFO","msg":"repositorio PostgreSQL","service":"servicio-catalogo","host":"postgres","esquema":"catalogo","sslmode":"disable"}
+servicio-catalogo-1  | 2026-12-13T10:26:05.424064152Z {"time":"2026-12-13T10:26:05.423994542Z","level":"INFO","msg":"servidor iniciado","service":"servicio-catalogo","port":"8080"}
+servicio-catalogo-1  | 2026-12-13T10:26:10.447807446Z {"time":"2026-12-13T10:26:10.447727761Z","level":"INFO","msg":"solicitud","service":"servicio-catalogo","correlationId":"04c3bc12-c172-4313-a563-5d0f46232305","metodo":"GET","ruta":"/ready","estado":200,"duracionMs":0}
+servicio-catalogo-1  | 2026-12-13T10:26:11.400032029Z {"time":"2026-12-13T10:26:11.399677514Z","level":"INFO","msg":"solicitud","service":"servicio-catalogo","correlationId":"00601e5c-4c9e-4c43-8fe2-427edf9d1ff2","metodo":"OPTIONS","ruta":"/api/v1/productos/p-001","estado":204,"duracionMs":0}
+servicio-catalogo-1  | 2026-12-13T10:26:11.401871913Z {"time":"2026-12-13T10:26:11.401755333Z","level":"INFO","msg":"solicitud","service":"servicio-catalogo","correlationId":"2f52e856-fd17-469b-90be-f7547304b0b9","metodo":"GET","ruta":"/api/v1/productos/p-001","estado":200,"duracionMs":1}
+servicio-catalogo-1  | 2026-12-13T10:26:13.626397806Z {"time":"2026-12-13T10:26:13.626212672Z","level":"INFO","msg":"migraciones aplicadas","service":"servicio-catalogo","esquema":"catalogo","nuevas":[]}
+servicio-catalogo-1  | 2026-12-13T10:26:13.626417976Z {"time":"2026-12-13T10:26:13.626290289Z","level":"INFO","msg":"repositorio PostgreSQL","service":"servicio-catalogo","host":"postgres","esquema":"catalogo","sslmode":"disable"}
+servicio-catalogo-1  | 2026-12-13T10:26:13.626484577Z {"time":"2026-12-13T10:26:13.626364741Z","level":"INFO","msg":"servidor iniciado","service":"servicio-catalogo","port":"8080"}
+postgres-1           | 2026-12-13T10:25:00.962975603Z The files belonging to this database system will be owned by user "postgres".
+postgres-1           | 2026-12-13T10:25:00.963011918Z This user must also own the server process.
+postgres-1           | 2026-12-13T10:25:00.963015513Z 
+postgres-1           | 2026-12-13T10:25:00.963341214Z The database cluster will be initialized with locale "en_US.utf8".
+postgres-1           | 2026-12-13T10:25:00.963348295Z The default database encoding has accordingly been set to "UTF8".
+postgres-1           | 2026-12-13T10:25:00.963351489Z The default text search configuration will be set to "english".
+postgres-1           | 2026-12-13T10:25:00.963354484Z 
+postgres-1           | 2026-12-13T10:25:00.963356918Z Data page checksums are disabled.
+postgres-1           | 2026-12-13T10:25:00.963459382Z 
+postgres-1           | 2026-12-13T10:25:00.963536308Z fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1           | 2026-12-13T10:25:00.964443986Z creating subdirectories ... ok
+postgres-1           | 2026-12-13T10:25:00.964633972Z selecting dynamic shared memory implementation ... posix
+postgres-1           | 2026-12-13T10:25:00.982567196Z selecting default "max_connections" ... 100
+postgres-1           | 2026-12-13T10:25:01.008353555Z selecting default "shared_buffers" ... 128MB
+postgres-1           | 2026-12-13T10:25:01.046119389Z selecting default time zone ... UTC
+postgres-1           | 2026-12-13T10:25:01.046864172Z creating configuration files ... ok
+postgres-1           | 2026-12-13T10:25:01.157959671Z running bootstrap script ... ok
+postgres-1           | 2026-12-13T10:25:01.320004400Z sh: line 0: locale: not found
+postgres-1           | 2026-12-13T10:25:01.320061501Z 2026-12-13 10:25:01.320 UTC [36] WARNING:  no usable system locales were found
+postgres-1           | 2026-12-13T10:25:01.681860333Z performing post-bootstrap initialization ... ok
+postgres-1           | 2026-12-13T10:25:02.058399080Z initdb: warning: enabling "trust" authentication for local connections
+postgres-1           | 2026-12-13T10:25:02.058420041Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1           | 2026-12-13T10:25:02.058399069Z syncing data to disk ... ok
+postgres-1           | 2026-12-13T10:25:02.058426421Z 
+postgres-1           | 2026-12-13T10:25:02.058428574Z 
+postgres-1           | 2026-12-13T10:25:02.058430367Z Success. You can now start the database server using:
+postgres-1           | 2026-12-13T10:25:02.058432230Z 
+postgres-1           | 2026-12-13T10:25:02.058434002Z     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1           | 2026-12-13T10:25:02.058435925Z 
+postgres-1           | 2026-12-13T10:25:02.094799681Z waiting for server to start....2026-12-13 10:25:02.094 UTC [42] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1           | 2026-12-13T10:25:02.095240425Z 2026-12-13 10:25:02.095 UTC [42] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1           | 2026-12-13T10:25:02.097374056Z 2026-12-13 10:25:02.097 UTC [45] LOG:  database system was shut down at 2026-12-13 10:25:01 UTC
+postgres-1           | 2026-12-13T10:25:02.100924157Z 2026-12-13 10:25:02.100 UTC [42] LOG:  database system is ready to accept connections
+postgres-1           | 2026-12-13T10:25:02.178366781Z  done
+postgres-1           | 2026-12-13T10:25:02.178386741Z server started
+postgres-1           | 2026-12-13T10:25:02.244880028Z CREATE DATABASE
+postgres-1           | 2026-12-13T10:25:02.245445239Z 
+postgres-1           | 2026-12-13T10:25:02.245962208Z 
+postgres-1           | 2026-12-13T10:25:02.245970220Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1           | 2026-12-13T10:25:02.245973275Z 
+postgres-1           | 2026-12-13T10:25:02.246412648Z waiting for server to shut down....2026-12-13 10:25:02.246 UTC [42] LOG:  received fast shutdown request
+postgres-1           | 2026-12-13T10:25:02.246859050Z 2026-12-13 10:25:02.246 UTC [42] LOG:  aborting any active transactions
+postgres-1           | 2026-12-13T10:25:02.249240514Z 2026-12-13 10:25:02.249 UTC [42] LOG:  background worker "logical replication launcher" (PID 48) exited with exit code 1
+postgres-1           | 2026-12-13T10:25:02.250678291Z 2026-12-13 10:25:02.250 UTC [43] LOG:  shutting down
+postgres-1           | 2026-12-13T10:25:02.251054869Z 2026-12-13 10:25:02.251 UTC [43] LOG:  checkpoint starting: shutdown immediate
+postgres-1           | 2026-12-13T10:25:02.337378223Z 2026-12-13 10:25:02.337 UTC [43] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.083 s, sync=0.003 s, total=0.087 s; sync files=301, longest=0.002 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942C00, redo lsn=0/1942C00
+postgres-1           | 2026-12-13T10:25:02.344254266Z 2026-12-13 10:25:02.344 UTC [42] LOG:  database system is shut down
+postgres-1           | 2026-12-13T10:25:02.346499555Z  done
+postgres-1           | 2026-12-13T10:25:02.346510361Z server stopped
+postgres-1           | 2026-12-13T10:25:02.347348289Z 
+postgres-1           | 2026-12-13T10:25:02.347357583Z PostgreSQL init process complete; ready for start up.
+postgres-1           | 2026-12-13T10:25:02.347360267Z 
+postgres-1           | 2026-12-13T10:25:02.371423991Z 2026-12-13 10:25:02.371 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1           | 2026-12-13T10:25:02.371480736Z 2026-12-13 10:25:02.371 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1           | 2026-12-13T10:25:02.371485243Z 2026-12-13 10:25:02.371 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1           | 2026-12-13T10:25:02.372193906Z 2026-12-13 10:25:02.372 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1           | 2026-12-13T10:25:02.374398198Z 2026-12-13 10:25:02.374 UTC [58] LOG:  database system was shut down at 2026-12-13 10:25:02 UTC
+postgres-1           | 2026-12-13T10:25:02.377993747Z 2026-12-13 10:25:02.377 UTC [1] LOG:  database system is ready to accept connections
+postgres-1           | 2026-12-13T10:25:34.298798430Z 2026-12-13 10:25:34.298 UTC [1] LOG:  received fast shutdown request
+postgres-1           | 2026-12-13T10:25:34.299216961Z 2026-12-13 10:25:34.299 UTC [1] LOG:  aborting any active transactions
+postgres-1           | 2026-12-13T10:25:34.299437254Z 2026-12-13 10:25:34.299 UTC [69] FATAL:  terminating connection due to administrator command
+postgres-1           | 2026-12-13T10:25:34.302818053Z 2026-12-13 10:25:34.302 UTC [1] LOG:  background worker "logical replication launcher" (PID 61) exited with exit code 1
+postgres-1           | 2026-12-13T10:25:34.303836589Z 2026-12-13 10:25:34.303 UTC [56] LOG:  shutting down
+postgres-1           | 2026-12-13T10:25:34.304146717Z 2026-12-13 10:25:34.304 UTC [56] LOG:  checkpoint starting: shutdown immediate
+postgres-1           | 2026-12-13T10:25:34.309368888Z 2026-12-13 10:25:34.309 UTC [56] LOG:  checkpoint complete: wrote 69 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.003 s, total=0.006 s; sync files=53, longest=0.002 s, average=0.001 s; distance=293 kB, estimate=293 kB; lsn=0/198C058, redo lsn=0/198C058
+postgres-1           | 2026-12-13T10:25:34.314150270Z 2026-12-13 10:25:34.314 UTC [1] LOG:  database system is shut down
+postgres-1           | 2026-12-13T10:25:35.815500452Z 
+postgres-1           | 2026-12-13T10:25:35.815513612Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+postgres-1           | 2026-12-13T10:25:35.815517167Z 
+postgres-1           | 2026-12-13T10:25:35.834347180Z 2026-12-13 10:25:35.834 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1           | 2026-12-13T10:25:35.834369163Z 2026-12-13 10:25:35.834 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1           | 2026-12-13T10:25:35.834385468Z 2026-12-13 10:25:35.834 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1           | 2026-12-13T10:25:35.855369274Z 2026-12-13 10:25:35.855 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1           | 2026-12-13T10:25:35.866751495Z 2026-12-13 10:25:35.866 UTC [29] LOG:  database system was shut down at 2026-12-13 10:25:34 UTC
+postgres-1           | 2026-12-13T10:25:35.871184926Z 2026-12-13 10:25:35.871 UTC [1] LOG:  database system is ready to accept connections

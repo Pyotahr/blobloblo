@@ -1,0 +1,2 @@
+# 2026-12-13T10:26:11.711Z servicio-catalogo detenido
+[OK ] catálogo no disponible -> sin respuesta del catálogo: B responde 503 y NO crea el pedido (Get "http://localhost:8081/api/v1/productos/p-001": dial tcp [::1]:8081: connect: connection refused) (0.00 s)
