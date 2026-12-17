@@ -1,5 +1,11 @@
 # Matriz de pruebas de la célula A · Hito 2
 
+> **Vigente: catálogo de 120 productos.** La matriz se repitió el 17-dic-2026 en local (Docker 29.10.1, Compose 5.8.1, Windows) sobre `933249d` más la corrección del escenario «Catálogo caído»: 10 escenarios cumplen y 1 no se ejecutó. Resultados en [`ejecucion-local-20261217/resultados.tsv`](ejecucion-local-20261217/resultados.tsv). Se usaron los puertos 18080 y 18081 porque 8080 y 8081 estaban ocupados. Falta repetirla en GitHub Actions.
+>
+> Diferencias con la ejecución del 13-dic, que se detalla abajo y usó 100 productos:
+> - Con la base caída, en este equipo la API respondió 503 en 1,68 s y `/ready` en 2,01 s (en el runner, 0,018 s y 0,006 s): aquí el nombre `postgres` tarda más en dejar de resolver y corta el plazo de 2 s.
+> - `/seguimiento/x` ya no muestra las ranuras, porque el seguimiento rechaza códigos sin formato de pedido. El escenario usa ahora un UUID y exige ver las ranuras de B, D y E.
+
 Ejecución de referencia: job «Escenarios de la célula A con Compose» del run [49097996040](https://github.com/Pyotahr/blobloblo/actions/runs/49097996040), commit `c7546c2`, 13-dic-2026 entre 10:24 y 10:26 UTC. Entorno: `ubuntu-latest`, Docker 29.4.2, Compose 5.1.3, Go 1.27.5, Node 24.22.3 y Google Chrome sin interfaz. Las salidas completas están copiadas en [`ejecucion-ci-49097996040/`](ejecucion-ci-49097996040/), porque el artefacto del run vence el 12-ene-2027.
 
 Para reproducirla en otro equipo con Docker: `bash marketplace-integracion/evidencias/hito-2/celula-a/escenarios.sh`. El script levanta PostgreSQL, `servicio-catalogo` y `frontend` con `compose.yaml` y [`compose.escenarios.yaml`](compose.escenarios.yaml), genera una contraseña temporal, no lee el `.env` local ni se conecta a Supabase, y deja las salidas en `ejecucion/`. En el repositorio de trabajo: `gh workflow run integracion.yml -R Pyotahr/blobloblo --ref <rama>`.

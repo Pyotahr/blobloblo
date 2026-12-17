@@ -25,6 +25,17 @@ El commit posterior del catálogo (`7157ef5`) solo cambia `docs/SEGURIDAD.md`.
 | OWASP ZAP 2.17.0, base (pasivo) | Catálogo: `http://dast-target:8080/health`. Frontend: la aplicación servida | Sin fallas de las reglas bloqueantes (`.zap/rules.tsv`). Alertas de riesgo bajo: catálogo 90004 (falta `Cross-Origin-Resource-Policy`, 1 instancia); frontend 90004 (faltan `Cross-Origin-Embedder-Policy`, `Cross-Origin-Opener-Policy` y `Cross-Origin-Resource-Policy`) y 10063 (falta `Permissions-Policy`, 2 instancias). Informativas: 10049 y 10109 | Se aceptan para el Hito 2: no hay cookies ni sesión, y las respuestas ya llevan `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Cache-Control: no-store` y CSP. Agregar esas cabeceras es deuda de la fase 8 | [catálogo](reportes/catalogo/zap-base.json) · [frontend](reportes/frontend/zap-base.json) |
 | OWASP ZAP 2.17.0, análisis activo de la API | `zap-api-scan.py` con `contrato/openapi.yaml`: 7 URL importadas y 136 probadas en el catálogo, con PostgreSQL efímero y migraciones 001 a 003 | `FAIL-NEW: 0`, `PASS: 118`. Abiertas: 90004 (riesgo bajo, 4 instancias) y las informativas 100000 (118 respuestas 4xx esperadas, como 404 y 400) y 10049. El servicio respondió `{200: 79, 400: 3, 404: 287, 405: 12}`, sin 5xx, y tras el análisis seguía con 100 productos y p-001 = 9990 | 90004 se acepta con el mismo fundamento que en el análisis base. Las reglas activas de inyección SQL, XSS, path traversal y ejecución de comandos están marcadas como bloqueantes en `.zap/rules-api.tsv` y ninguna se activó | [zap-api.json](reportes/catalogo/zap-api.json) |
 
+## Actualización del 17-dic-2026: busybox en PostgreSQL y RabbitMQ
+
+| Tema | Detalle |
+|---|---|
+| Qué cambió | Compose y el CI usan [`infra/Dockerfile`](../../../infra/Dockerfile): la misma imagen oficial, con `busybox`, `busybox-binsh` y `ssl_client` actualizados a 1.38.0-r13 |
+| Corregidas | CVE-2026-38753 y CVE-2026-38755, según la [base de seguridad de Alpine 3.25](https://secdb.alpinelinux.org/v3.25/main.json) |
+| Excepción temporal | Grype (base del 17-dic) todavía informa CVE-2026-38755 en r13. [`.grype.yaml`](../../../.grype.yaml) la omite solo en esa versión exacta |
+| Relación con la política | `docs/SEGURIDAD.md` pide no silenciar hallazgos para obtener un estado verde. Aquí el paquete ya está corregido y el umbral `high` no cambia, pero la excepción debe contar con el visto bueno del profesor antes de llevarla al repositorio común |
+| Comprobación | Con Grype 0.122.1, ambas imágenes corregidas pasan y `postgres:17-alpine` sin corregir sigue fallando con la misma configuración. Las pruebas del catálogo pasan contra el PostgreSQL corregido y RabbitMQ responde `ping` |
+| Cuándo quitarla | Cuando Grype deje de informar el CVE en r13. Si las imágenes oficiales ya traen r13 o posterior, también se elimina `infra/` |
+
 ## Fuera del alcance
 
 - Supabase: no se analiza, porque es un servicio administrado y compartido. Las pruebas automáticas no escriben en él.

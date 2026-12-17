@@ -16,7 +16,7 @@ Profesor: base y permisos. Cada célula: servicio, aporte React, incorporación 
 
 ## Pipeline de integración
 
-Seguridad de secretos, lint YAML, validación Compose y SAST con Semgrep Community Edition. Grype analiza las imágenes externas de PostgreSQL y RabbitMQ. No existe una imagen de aplicación propia ni un endpoint para ejecutar DAST en este repositorio: los seis repositorios de aplicaciones hacen build, scan image y DAST sobre sus imágenes.
+Seguridad de secretos, lint YAML, validación Compose y SAST con Semgrep Community Edition. Grype analiza las imágenes de PostgreSQL y RabbitMQ que usa Compose (las oficiales con `busybox` corregido en `infra/Dockerfile`). No existe una imagen de aplicación propia ni un endpoint para ejecutar DAST en este repositorio: los seis repositorios de aplicaciones hacen build, scan image y DAST sobre sus imágenes.
 
 [Política y reportes de seguridad](docs/SEGURIDAD.md). No requiere cuenta ni token de un servicio de análisis. Las ejecuciones privadas consumen la cuota de GitHub Actions. Los hallazgos reales bloquean el control correspondiente.
 

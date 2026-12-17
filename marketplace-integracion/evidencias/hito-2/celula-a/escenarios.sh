@@ -234,12 +234,12 @@ navegador 11-catalogo-arriba-navegador.html /producto/p-001
 "${DC[@]}" stop servicio-catalogo > /dev/null 2>&1
 echo "# $(ahora) servicio-catalogo detenido" > "$SALIDA/11-catalogo-caido.txt"
 if navegador 11-catalogo-caido-navegador.html /producto/p-001; then
-  navegador 11-catalogo-caido-seguimiento.html /seguimiento/x
+  navegador 11-catalogo-caido-seguimiento.html /seguimiento/3f2b8c1e-5a4d-4c6b-9e7f-1a2b3c4d5e6f  # con formato de pedido: el seguimiento rechaza otros códigos
   no_disp=$(grep -c 'Servicio no disponible' "$SALIDA/11-catalogo-caido-navegador.html")
   precio=$(grep -c '9990\|9\.990' "$SALIDA/11-catalogo-caido-navegador.html")
   ranuras=$(cat "$SALIDA"/11-catalogo-caido-*.html | grep -o 'pendiente de implementar por la célula [BCDE]' | sort -u | awk '{print $NF}' | tr -d '\n')
   arriba=$(grep -c 'Botella deportiva' "$SALIDA/11-catalogo-arriba-navegador.html")
-  [ "$arriba" -ge 1 ] && [ "$no_disp" -ge 1 ] && [ "$precio" = 0 ] && [ -n "$ranuras" ] && r=cumple || r="no cumple"
+  [ "$arriba" -ge 1 ] && [ "$no_disp" -ge 1 ] && [ "$precio" = 0 ] && [ "$ranuras" = BDE ] && r=cumple || r="no cumple"
   obtenido="con el catálogo arriba se ve «Botella deportiva»: $([ "$arriba" -ge 1 ] && echo sí || echo no); caído: «Servicio no disponible» visible, precio mostrado: $([ "$precio" = 0 ] && echo no || echo sí); ranuras visibles: $ranuras"
 else
   r="no ejecutado"; obtenido="No ejecutado: falta Chrome o Chromium en este equipo"
@@ -252,7 +252,7 @@ registrar 10 "Catálogo caído" "El frontend muestra «no disponible»; las ranu
 "${DC[@]}" start servicio-catalogo > /dev/null 2>&1
 
 registrar 11 "Pruebas comunes del enunciado que tocan a A" "A entrega el precio o 503; nunca un precio inventado" \
-  "No ejecutado: servicio-pedidos (B) y servicio-inventario (C) no existen en la org; el lado de A está en las filas 7 a 9" "no ejecutado"
+  "No ejecutado: servicio-pedidos (B) está en una rama sin fusionar y servicio-inventario (C) no tiene código en la org; el lado de A está en las filas 7 a 9" "no ejecutado"
 
 echo "Fin: $(ahora)" >> "$SALIDA/00-entorno.txt"
 echo
