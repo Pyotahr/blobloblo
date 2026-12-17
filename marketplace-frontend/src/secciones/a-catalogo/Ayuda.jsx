@@ -15,7 +15,7 @@ const GRUPOS = [
   ] },
   { titulo: 'Seguimiento', preguntas: [
     // Figura 3 («Consultar compra»), §1.2 y §3.2.1 caso 7
-    ['¿Cómo consulto mi compra?', 'Usa «Consultar compra» en la barra lateral: ingresa el código del pedido y verás su estado, el pago, el despacho y los avisos.'],
+    ['¿Cómo consulto mi compra?', 'Usa «Seguimiento» en la barra lateral: ingresa el código del pedido y verás su estado, el pago, el despacho y los avisos.'],
   ] },
 ]
 

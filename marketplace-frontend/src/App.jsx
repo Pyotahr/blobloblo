@@ -11,14 +11,13 @@ import { NoEncontrada } from './secciones/a-catalogo/NoEncontrada.jsx'
 import { ProveedorCatalogo } from './secciones/a-catalogo/datos.jsx'
 import { Producto } from './secciones/a-catalogo/Producto.jsx'
 import { Seguimiento } from './secciones/a-catalogo/Seguimiento.jsx'
-import { BuscarPedido } from './secciones/a-catalogo/BuscarPedido.jsx'
 
 function Pagina() {
   const { ruta } = useRuta()
   switch (ruta.id) {
     case 'catalogo': return <Catalogo />
     case 'producto': return <Producto key={ruta.params.id} id={ruta.params.id} />
-    case 'buscar-pedido': return <BuscarPedido />
+    case 'buscar-pedido': return <Seguimiento />
     case 'seguimiento': return <Seguimiento pedidoId={ruta.params.pedidoId} />
     case 'como-comprar': return <ComoComprar />
     case 'ayuda': return <Ayuda />
@@ -26,7 +25,7 @@ function Pagina() {
   }
 }
 
-const titulos = { catalogo: 'Catálogo', producto: 'Producto', seguimiento: 'Seguimiento', 'buscar-pedido': 'Consultar compra', 'como-comprar': 'Cómo comprar', ayuda: 'Preguntas frecuentes', 'no-encontrada': 'Página no encontrada' }
+const titulos = { catalogo: 'Catálogo', producto: 'Producto', seguimiento: 'Seguimiento', 'buscar-pedido': 'Seguimiento', 'como-comprar': 'Cómo comprar', ayuda: 'Preguntas frecuentes', 'no-encontrada': 'Página no encontrada' }
 
 // Estructura: anuncios · cabecera fija (categorías + buscador) · barra lateral fija de precio + contenido · pie.
 export default function App() {

@@ -62,7 +62,7 @@ export function Lateral() {
 
       <nav className="lateral-bloque" aria-label="Mis compras">
         <h2 className="lateral-grupo">Mis compras</h2>
-        <EnlacePedidos className="lateral-enlace" aria-current={ruta.id === 'buscar-pedido' || ruta.id === 'seguimiento' ? 'page' : undefined}>Consultar compra</EnlacePedidos>
+        <EnlacePedidos className="lateral-enlace" aria-current={ruta.id === 'buscar-pedido' || ruta.id === 'seguimiento' ? 'page' : undefined}>Seguimiento</EnlacePedidos>
       </nav>
 
       <nav className="lateral-bloque" aria-label="Información">

@@ -4,7 +4,7 @@
 // Compra Protegida, devoluciones, garantía, horarios de atención).
 
 // Frases del carrusel superior. `a` (opcional) lleva a la página que respalda la frase;
-// `pedidos` lleva a «Consultar compra» (/seguimiento).
+// `pedidos` lleva a «Seguimiento» (/seguimiento).
 export const ANUNCIOS = Object.freeze([
   // Hito 1, figura 3 y §3.2.1 caso 7: «Consultar compra» y el seguimiento por pedidoId.
   { texto: 'Consulta tu compra con el código de tu pedido', pedidos: true, icono: 'lupa' },

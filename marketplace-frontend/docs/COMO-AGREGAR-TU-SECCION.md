@@ -37,7 +37,7 @@ La fuente de verdad es `src/secciones/ranuras.js`, y `tests/secciones.test.js` c
 
 - `config.<servicio>` es la URL base de tu API (`pedidos`, `inventario`, `pagos`, `despacho`, `notificaciones`). **No uses `VITE_*` ni escribas URL a mano.**
 - `navegar('/seguimiento/' + id)` cambia de página sin recargar. Para construir rutas usa `construir('seguimiento', { pedidoId })` de `src/comun/rutas.js`.
-- «Consultar compra» del menú (Hito 1, figura 3) abre `/seguimiento` (célula A): pide el código y lleva a `/seguimiento/:pedidoId`, donde se montan las ranuras de B, D y E.
+- «Seguimiento» del menú («Consultar compra» en el Hito 1, figura 3) abre `/seguimiento` (célula A): la misma página con los cuatro espacios a la vista, pero sin montar las ranuras. Al ingresar un código pasa a `/seguimiento/:pedidoId` y ahí se montan las de B, D y E: tu componente nunca recibe un `pedidoId` vacío.
 - La ranura `producto.compra` solo se muestra cuando el catálogo entregó un precio válido. Tu sección nunca recibe un precio inventado.
 
 ## 3. Cómo llamar a tu API

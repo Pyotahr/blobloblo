@@ -15,7 +15,7 @@ export function NoEncontrada() {
     <p className="pagina-info-intro">Puede que el enlace esté incompleto o que la dirección se haya escrito mal.</p>
     <div className="no-encontrada-acciones">
       <Enlace a="/" className="boton-enlace">Ir al catálogo</Enlace>
-      <EnlacePedidos className="boton-enlace boton-enlace-suave">Consultar compra</EnlacePedidos>
+      <EnlacePedidos className="boton-enlace boton-enlace-suave">Seguimiento</EnlacePedidos>
     </div>
   </section>
 }

@@ -4,7 +4,7 @@
 export const rutas = [
   { id: 'catalogo', patron: '/', titulo: 'Catálogo' },
   { id: 'producto', patron: '/producto/:id', titulo: 'Producto' },
-  { id: 'buscar-pedido', patron: '/seguimiento', titulo: 'Consultar compra' },
+  { id: 'buscar-pedido', patron: '/seguimiento', titulo: 'Seguimiento' },
   { id: 'seguimiento', patron: '/seguimiento/:pedidoId', titulo: 'Seguimiento' },
   // Páginas informativas de la barra lateral (célula A), sin llamadas a APIs.
   { id: 'como-comprar', patron: '/como-comprar', titulo: 'Cómo comprar' },

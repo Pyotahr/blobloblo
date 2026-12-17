@@ -56,7 +56,7 @@ export function Anuncios() {
   </div>
 }
 
-// El anuncio de «Consultar compra» va a /seguimiento (pide el código); el otro, al catálogo.
+// El anuncio de «Seguimiento» va a /seguimiento (pide el código); el otro, al catálogo.
 function Destino({ anuncio, oculto }) {
   const tab = oculto ? -1 : undefined
   if (anuncio.pedidos) return <EnlacePedidos tabIndex={tab}>{anuncio.texto}</EnlacePedidos>

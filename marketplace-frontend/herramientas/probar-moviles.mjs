@@ -151,12 +151,12 @@ try {
       await exigir(`document.querySelector('.galeria-principal img').src !== ${JSON.stringify(antes)}`, 'la galería no avanza')
     })
     await paso('campana', async () => { await ir('/'); await tocar('.campana-boton'); await exigir(`!!document.querySelector('#panel-compras')`, 'el panel no abre') })
-    await paso('consultar compra', async () => {
+    await paso('seguimiento', async () => {
       await ir('/seguimiento')
-      await tocar('.buscar-pedido input')
+      await exigir(`document.querySelectorAll('.paso').length === 4`, 'faltan las cuatro secciones sin código')
+      await tocar('.codigo-pedido input')
       await cdp('Input.insertText', { text: PEDIDO })
-      await tocar('.buscar-pedido button')
-      await exigir(`location.pathname === '/seguimiento/${PEDIDO}'`, 'el formulario no abre el seguimiento')
+      await exigir(`location.pathname === '/seguimiento/${PEDIDO}'`, 'el código no abre el seguimiento')
     })
     await paso('modal del pie', async () => { await ir('/ayuda'); await tocar('footer button', 'Sobre este sitio'); await exigir(`!!document.querySelector('dialog[open]')`, 'el modal no abre') })
     await paso('catalogo caido', async () => {
