@@ -1,0 +1,2626 @@
+{
+  "p-004": {
+    "id": "p-004",
+    "nombre": "Mochila urbana 25 L",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/139478445/Mochila-25-Lt-Outdoor-Urbana-Cochamo-Negra-Atakama-Outdoor",
+    "titulo": "Mochila Outdoor Urbana 25 Lt Cochamó Negra Unisex",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/139478446_01/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-005": {
+    "id": "p-005",
+    "nombre": "Mochila de trekking 45 L",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/146232178/Bolso-Mochila-Viaje-ICON-Discovery-RPET-63L",
+    "titulo": "Bolso Mochila Viaje ICON RPET 63L",
+    "puntaje": 1,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/146232179_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/146232179_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/146232179_03/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-006": {
+    "id": "p-006",
+    "nombre": "Bolso deportivo 40 L",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/80741804/mochila-40-l-nike",
+    "titulo": "Mochila 40 L",
+    "puntaje": 1,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80741811_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80741811_2/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80741811_3/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-007": {
+    "id": "p-007",
+    "nombre": "Riñonera running",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/153967373/banano-running-aonijie-unisex-talla-xl-malla-de-secado-rapido",
+    "titulo": "Banano Running Unisex Talla XL Malla de Secado Rápido",
+    "puntaje": 1,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/153967374_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/153967374_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/153967374_03/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-008": {
+    "id": "p-008",
+    "nombre": "Mochila escolar ergonómica",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/153552949/mochila-escolar-ergonomica-para-ninos-gran-capacidad",
+    "titulo": "Mochila Escolar Unisex Niño Ergonomica Impermeable 20L",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/153552956_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/153552956_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/153552956_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-009": {
+    "id": "p-009",
+    "nombre": "Bolso tote de lona",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/157809721/bolso-tote-de-lona-gran-capacidad",
+    "titulo": "Bolso Tote De Lona Gran Capacidad",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/157809724_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/157809724_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/157809724_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-010": {
+    "id": "p-010",
+    "nombre": "Maletín para notebook 14\"",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/157373285/maletin-bolso-portafolio-de-cuero-para-portatil-notebook-14",
+    "titulo": "Maletín Bolso Portafolio de Cuero para Portátil Notebook 14",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/157373286_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/157373286_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/157373286_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-011": {
+    "id": "p-011",
+    "nombre": "Bolso de mano para viaje",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/121814030/Bolso-De-Mano-Para-Viajes-Negro",
+    "titulo": "Bolso De Mano Para Viajes Negro",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/121814031_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/121814031_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/121814031_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-012": {
+    "id": "p-012",
+    "nombre": "Mochila hidratación 2 L",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/112731797/Mochila-Camelback-y-bolsa-de-hidratacion-2-Lts",
+    "titulo": "Mochila Camelback y bolsa de hidratación 2 Lts",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/112731798_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/112731798_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/112731798_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-013": {
+    "id": "p-013",
+    "nombre": "Neceser de viaje",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/139866501/Neceser-de-viaje-recubrimiento-antimicrobiano-Negro-Victorinox",
+    "titulo": "Neceser de viaje recubrimiento antimicrobiano Negro",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/139866502_02/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/139866502_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-014": {
+    "id": "p-014",
+    "nombre": "Mochila antirrobo",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/150228989/mochila-antirrobo-impermeable-para-mujer-1909",
+    "titulo": "Mochila Mujer Antirrobo Impermeable",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/150228990_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/150228990_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/150228990_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-015": {
+    "id": "p-015",
+    "nombre": "Bolsa reutilizable plegable",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/157376085/bolsa-plegable-ecologica-y-reutilizable-para-compras-y-organizacion",
+    "titulo": "Bolsa Plegable Ecológica y Reutilizable para Compras y Organización",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/157376086_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/157376086_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/157376086_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-016": {
+    "id": "p-016",
+    "nombre": "Polera algodón orgánico",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/882893269/polera-basica-algodon-organico-mujer-basement",
+    "titulo": "Polera Básica Algodón Orgánico Mujer",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/882893275_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/882893275_2/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/882893275_3/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-017": {
+    "id": "p-017",
+    "nombre": "Polerón con capucha",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/113963994/Poleron-Con-Capucha-TRUVAL",
+    "titulo": "Poleron Con Capucha",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/113968389_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/113968389_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/113968389_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-018": {
+    "id": "p-018",
+    "nombre": "Chaqueta cortaviento",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/141330125/chaqueta-hombre-gunther-b-dry-hoody-jacket-negro-lippi",
+    "titulo": "Chaqueta Hombre B-Dry Deportiva",
+    "puntaje": 1,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/141330130_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/141330130_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/141330130_03/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-019": {
+    "id": "p-019",
+    "nombre": "Parka térmica",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/152882360/parka-termica-hombre-kano-villarrica-taupe",
+    "titulo": "Parka Deportiva Térmica Hombre",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/152882364_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/152882364_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/152882364_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-020": {
+    "id": "p-020",
+    "nombre": "Camisa oxford manga larga",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/143774000/camisa-oxford-manga-larga",
+    "titulo": "Camisa Oxford Manga Larga",
+    "puntaje": 4,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/150185223_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/150185223_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/150185223_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-021": {
+    "id": "p-021",
+    "nombre": "Jeans corte recto",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/155074091/jeans-de-corte-recto",
+    "titulo": "Jeans de corte recto Azul",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/155074094_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/155074094_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/155074094_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-022": {
+    "id": "p-022",
+    "nombre": "Calza deportiva",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/883458141/calza-deportiva-mujer-diadora",
+    "titulo": "Calza Deportiva Mujer",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883458144_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883458144_2/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883458144_3/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-023": {
+    "id": "p-023",
+    "nombre": "Short de running",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/139909240/Shorts-Running-Hombre-New-Balance-Gris",
+    "titulo": "Shorts Hombre Deportivo Running",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/139963009_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/139963009_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/139963009_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-024": {
+    "id": "p-024",
+    "nombre": "Cortavientos impermeable",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/882677185/cortaviento-impermeable-mujer-outdoor-mountain-gear",
+    "titulo": "Cortaviento Impermeable Mujer Outdoor",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883728293_1/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/883728293_2/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/883728293_3/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-025": {
+    "id": "p-025",
+    "nombre": "Bufanda tejida",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/158283037/bufanda-punto-flecos",
+    "titulo": "BUFANDA TEJIDA FLECOS",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/158283038_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/158283038_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/158283038_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-026": {
+    "id": "p-026",
+    "nombre": "Calcetines técnicos (pack 3)",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/127859487/pack-3-calcetines-tecnicos-mujer",
+    "titulo": "Pack 3 calcetines técnicos Mujer",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/sodimacCL/7472536_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/sodimacCL/7472536_17/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-027": {
+    "id": "p-027",
+    "nombre": "Polera manga larga térmica",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/143695289/Polera-Beatle-Hombre-Termica-Frisada-Manga-Larga-Invierno-2041",
+    "titulo": "Polera Hombre Térmica Frisada Cuello Alto Manga Larga Regular Fit",
+    "puntaje": 4,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/143695292_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/143695292_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/143695292_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-028": {
+    "id": "p-028",
+    "nombre": "Pantalón cargo",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/883037646/pantalon-cargo-tiro-alto-mujer-university-club-algodon",
+    "titulo": "Pantalón Cargo Tiro Alto Mujer Algodón",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883476921_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883476921_2/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883476921_3/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-029": {
+    "id": "p-029",
+    "nombre": "Chaleco polar",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/152624128/chaleco-eco-soft-forro-chiporro-polar-mujer",
+    "titulo": "Chaleco Mujer Polar",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/152624132_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/152624132_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/152624132_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-030": {
+    "id": "p-030",
+    "nombre": "Guantes touch",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/150352680/guantes-de-cuero-para-mujer-moto-touch-talla-m",
+    "titulo": "Guantes Mujer Cuero Moto Touch",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/150352681_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/150352681_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/150352681_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-031": {
+    "id": "p-031",
+    "nombre": "Zapatillas running amortiguadas",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/883305175/Revol-Zapatilla-Running-Mujer-Negro-Fratta",
+    "titulo": "Revol Zapatilla Running Mujer Negro",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883305179_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883305179_10/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883305179_2/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-032": {
+    "id": "p-032",
+    "nombre": "Zapatillas urbanas de lona",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/143952057/Zapatilla-de-Lona-Plataforma-Run-Tendencia-Urbana",
+    "titulo": "Zapatilla de Lona Plataforma Run Tendencia Urbana",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/143952058_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/143952058_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/143952058_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-033": {
+    "id": "p-033",
+    "nombre": "Botines de trekking",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/152411950/botin-mujer-tellus-mid-indigo-oscuro-lippi",
+    "titulo": "Botín Mujer Tellus Mid Indigo Oscuro",
+    "puntaje": 1,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/152411951_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/152411951_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/152411951_03/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-034": {
+    "id": "p-034",
+    "nombre": "Sandalias deportivas",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/149532910/Sandalia-Mujer-Hydro-Slide-2-Negro-MERRELL",
+    "titulo": "Sandalia Mujer Hydro Slide 2 Negro",
+    "puntaje": 1,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/149532969_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/149532969_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/149532969_03/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-035": {
+    "id": "p-035",
+    "nombre": "Pantuflas de felpa",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/143023705/Pantuflas-De-Felpa-Suave-Capibara-Kawaii-Antideslizantes",
+    "titulo": "Pantuflas De Felpa Suave Capibara Kawaii Antideslizantes",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/143023710_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/143023710_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/143023710_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-036": {
+    "id": "p-036",
+    "nombre": "Zapatos de cuero",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/17500883/Zapatos-Casuales-Hombre-Cuero-Negro-Clarks",
+    "titulo": "Zapatos Casuales Hombre Cuero Negro",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/17500887_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/17500887_100/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/17500887_2/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-037": {
+    "id": "p-037",
+    "nombre": "Zapatillas de training",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/80765124/rapidmove-go-trainer-w-zapatilla-training-y-gimnasio-mujer-gris-adidas",
+    "titulo": "Rapidmove Go Trainer W Zapatilla Training Y Gimnasio Mujer Gris",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80765226_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80765226_2/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80765226_3/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-038": {
+    "id": "p-038",
+    "nombre": "Botas de lluvia",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/156906343/botas-para-la-lluvia-mujer-botas-de-agua-mujer-con-chiporro",
+    "titulo": "Botas Para la Lluvia Mujer Botas De Agua Mujer Con Chiporro",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/156906347_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/156906347_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/156906347_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-039": {
+    "id": "p-039",
+    "nombre": "Plantillas de gel",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/110328724/plantilla-con-gel-ubermann",
+    "titulo": "Plantilla con gel",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/sodimacCL/3227529_18/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/sodimacCL/3227529_01/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/sodimacCL/3227529_17/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-040": {
+    "id": "p-040",
+    "nombre": "Zapatillas trail running",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/80734142/410-zapatilla-trail-running-mujer-negro-new-balance",
+    "titulo": "410 Zapatilla Trail Running Mujer Negro",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/80734152_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80734152_2/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80734152_3/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-041": {
+    "id": "p-041",
+    "nombre": "Botella térmica acero 1 L",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/155195226/termo-acero-inoxidable-1l-botella-termica-outdoor",
+    "titulo": "Termo Acero Inoxidable 1l Botella Termica Outdoor",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/155195227_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/155195227_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/155195227_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-042": {
+    "id": "p-042",
+    "nombre": "Mat de yoga 6 mm",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/159225367/mat-de-yoga-antideslizante-6-mm-tpe",
+    "titulo": "Mat de Yoga Antideslizante 6 mm TPE",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/159225368_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/159225368_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/159225368_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-043": {
+    "id": "p-043",
+    "nombre": "Set de mancuernas 10 kg",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/156968093/set-x2-mancuerna-hexagonal-10-kg-c-u-pesas-fitness-gimnasio",
+    "titulo": "Set X2 Mancuerna Hexagonal 10 Kg C/u Pesas Fitness Gimnasio",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/156968094_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/156968094_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/156968094_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-044": {
+    "id": "p-044",
+    "nombre": "Cuerda para saltar",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/115423885/cuerda-saltar-con-contador-digital-fitnics-cardio-crossfit",
+    "titulo": "Cuerda Saltar Con Contador Digital Cardio Crossfit",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/115423886_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/115423886_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/115423886_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-045": {
+    "id": "p-045",
+    "nombre": "Bandas elásticas (set 5)",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/156118839/bandas-elasticas-resistencia-set-5-power-bands-latex",
+    "titulo": "Bandas Elasticas Resistencia Set 5 Power Bands Latex",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/156118857_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/156118857_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/156118857_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-046": {
+    "id": "p-046",
+    "nombre": "Balón de fútbol N° 5",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/157775941/balon-de-futbol-n-5",
+    "titulo": "Balón de Fútbol N.º 5",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/157775942_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/157775942_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/157775942_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-047": {
+    "id": "p-047",
+    "nombre": "Carpa 2 personas",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/883244717/Carpa-2-Personas-Mountain-Gear",
+    "titulo": "Carpa Camping Olympic Para 2 Personas",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/883244718_005/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883244718_1/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883244718_2/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-048": {
+    "id": "p-048",
+    "nombre": "Saco de dormir 5 °C",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/116429051/Saco-De-Dormir-Traveler-5%C2%B0C-Verde-National-Geographic",
+    "titulo": "Saco De Dormir Traveler -5°C Verde",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/116429054_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/116429054_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/116429054_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-049": {
+    "id": "p-049",
+    "nombre": "Linterna frontal LED",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/145789810/Linterna-Frontal-Minero-Led-Roja-Y-Blanca",
+    "titulo": "Linterna Frontal Minero Led Roja Y Blanca",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/145789811_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/145789811_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/145789811_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-050": {
+    "id": "p-050",
+    "nombre": "Bastones de trekking (par)",
+    "estado": "error: HTTP 403",
+    "revisar": true
+  },
+  "p-051": {
+    "id": "p-051",
+    "nombre": "Rodillo de espuma",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/138558745/RODILLO-ESPUMA-11-CMS",
+    "titulo": "RODILLO ESPUMA 11 CMS",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/138558746_01/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-052": {
+    "id": "p-052",
+    "nombre": "Guantes de ciclismo",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/147257244/Guantes-Ciclismo-Northwave%C2%AE-Force",
+    "titulo": "Guantes Ciclismo Northwave® Force",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/147929567_01/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-053": {
+    "id": "p-053",
+    "nombre": "Casco de bicicleta",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/146127646/casco-integral-infantil-bici-2-en-1-slight-verde-lubabycas",
+    "titulo": "Casco Integral Infantil Bicicleta Slight Verde",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/146127647_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/146127647_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/146127647_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-054": {
+    "id": "p-054",
+    "nombre": "Silla plegable de camping",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/883243511/Silla-Camping-Scoop",
+    "titulo": "Silla Camping Plegable con Apoya Brazos y Bolso",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883243512_005/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883243512_1/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883243512_2/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-055": {
+    "id": "p-055",
+    "nombre": "Toalla de microfibra",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/prod66913580/toalla-de-playa-microfibra-160x80-cm-benetton",
+    "titulo": "Toalla de Playa Microfibra 160x80 Cm",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/882557604_005/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/882557604_1/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/882557604_2/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-056": {
+    "id": "p-056",
+    "nombre": "Pelota de pilates 65 cm",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/130688332/Pelota-Pilates-Lisa-65-Cms-1000-Gramos",
+    "titulo": "Pelota Pilates Lisa 65 Cms / 1000 Gramos",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/130688333_01/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-057": {
+    "id": "p-057",
+    "nombre": "Termo para mate 500 ml",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/153326632/termo-para-mate-500-anymate-boquilla-dosificadora-plata",
+    "titulo": "Termo para mate 500 Anymate Boquilla Dosificadora Plata",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/153326633_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/153326633_02/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-058": {
+    "id": "p-058",
+    "nombre": "Audífonos inalámbricos",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/16813218/audifonos-inalambricos-wh-ch520-bz-uc-sony",
+    "titulo": "Audífonos Inalámbricos WH-CH520/BZ UC",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/16813218_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/16813218_2/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/16813218_3/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-059": {
+    "id": "p-059",
+    "nombre": "Audífonos over-ear",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/80149813/AUDIFONO-OVER-EAR-SPACE-ONE-AZ",
+    "titulo": "Audifono Over Ear Space One Soundcore",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80149814_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80149814_2/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80149814_3/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-060": {
+    "id": "p-060",
+    "nombre": "Parlante bluetooth",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/17188061/jbl-parlante-bluetooth-clip-5-negro",
+    "titulo": "Parlante Bluetooth Clip 5",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/17188063_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/17188063_2/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/17188063_3/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-061": {
+    "id": "p-061",
+    "nombre": "Cargador rápido USB-C 30 W",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/113214903/cargador-de-pared-super-rapido-30w-usb-a-tipo-c",
+    "titulo": "Cargador De Pared Super Rápido 30W Usb A Tipo C",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/sodimacCL/7075200_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/sodimacCL/7075200_12/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/sodimacCL/7075200_13/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-062": {
+    "id": "p-062",
+    "nombre": "Batería externa 20.000 mAh",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/159725269/bateria-externa-20000-mah-portatil-carga-rapida-power-bank",
+    "titulo": "Batería Externa 20000 Mah Portátil Carga Rápida Power Bank",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/159725270_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/159725270_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/159725270_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-063": {
+    "id": "p-063",
+    "nombre": "Cable USB-C trenzado 2 m",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/152521981/cable-trenzado-usb-a-usb-c-maxell-2-metros-carga-rapida-blanco",
+    "titulo": "Cable Trenzado USB a USB C 2 Metros Carga Rápida Blanco",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/152521982_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/152521982_02/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-064": {
+    "id": "p-064",
+    "nombre": "Mouse inalámbrico",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/prod12283629/Mouse-Inalambrico-M170-Logitech",
+    "titulo": "Mouse Inalámbrico M170",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/4955898_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/4955898_2/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/4955898_3/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-065": {
+    "id": "p-065",
+    "nombre": "Teclado mecánico compacto",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/143053099/Teclado-Mecanico-Gamer-Compacto-RK-R75-Phantom-Switch-Silver-RGB-Espanol",
+    "titulo": "Teclado Mecánico Gamer Compacto RK R75 Phantom Switch Silver RGB Español",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/143053100_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/143053100_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/143053100_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-066": {
+    "id": "p-066",
+    "nombre": "Webcam Full HD",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/138098884/Webcam-Camara-Web-Full-HD-microfono",
+    "titulo": "Webcam Cámara Web Full HD micrófono",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/138098885_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/138098885_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/138098885_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-067": {
+    "id": "p-067",
+    "nombre": "Reloj inteligente",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/17363752/smartwatch-garmin-forerunner-165",
+    "titulo": "Smartwatch Forerunner 165",
+    "puntaje": 0,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/17363751_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/17363751_2/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/17363751_3/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-068": {
+    "id": "p-068",
+    "nombre": "Soporte para notebook",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/80875788/soporte-metalico-plegable-para-notebook-fiddler",
+    "titulo": "Soporte Metálico Plegable para Notebook",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80875788_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80875788_2/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/80875788_3/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-069": {
+    "id": "p-069",
+    "nombre": "Hub USB-C 6 en 1",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/156376823/hub-tipo-c-6-en-1-usb-hdmi-tf-pd-sd",
+    "titulo": "HUB Tipo-C, 6 en 1 USB, HDMI, TF, PD, SD",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/156376824_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/156376824_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/156376824_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-070": {
+    "id": "p-070",
+    "nombre": "Lámpara LED de escritorio",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/156589816/navlinge-lampara-led-blanco-cl",
+    "titulo": "Lámpara de escritorio LED NÄVLINGE, blanco",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/156589818_1/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/156589818_2/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/156589818_3/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-071": {
+    "id": "p-071",
+    "nombre": "Micrófono USB",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/141331973/Microfono-de-Condensador-Philco-USB-Negro-Tripode",
+    "titulo": "Micrófono de Condensador USB Negro Tripode",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/141331974_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/141331974_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/141331974_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-072": {
+    "id": "p-072",
+    "nombre": "Pendrive 128 GB",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/80812149/pendrive-kingston-dtxs-128-gb",
+    "titulo": "Pendrive Dtxs 128 GB",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/80812149_1/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/80812149_2/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-073": {
+    "id": "p-073",
+    "nombre": "Disco SSD externo 1 TB",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/130188606/Disco-Duro-Solido-Ssd-Maxell-Externo-1TB-3.1-USB-TIPO-C",
+    "titulo": "Disco Duro Solido Ssd Externo 1TB 3.1 USB TIPO C",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/130188607_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/130188607_02/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-074": {
+    "id": "p-074",
+    "nombre": "Funda para notebook 15\"",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/154428847/funda-acolchada-para-notebook-laptop-maletin-con-asas-15-pulgadas-gris",
+    "titulo": "Funda Acolchada Para Notebook & Laptop Maletin Con Asas 15 Pulgadas Gris",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/154428848_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/154428848_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/154428848_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-075": {
+    "id": "p-075",
+    "nombre": "Taza cerámica 350 ml",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/151835885/taza-de-ceramica-350ml",
+    "titulo": "TAZA DE CERÁMICA 350ML",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/151835886_01/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-076": {
+    "id": "p-076",
+    "nombre": "Set de cuchillos (5 piezas)",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/143116673/Set-De-Cuchillos-+-Base-Magnetica-5-Piezas",
+    "titulo": "Set De Cuchillos + Base Magnética 5 Piezas",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/143116674_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/143116674_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/143116674_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-077": {
+    "id": "p-077",
+    "nombre": "Sartén antiadherente 28 cm",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/128148439/Sarten-Antiadherente-28-Cm-Para-Cocina",
+    "titulo": "Sartén Antiadherente 28 Cm Para Cocina.",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/128148440_01/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-078": {
+    "id": "p-078",
+    "nombre": "Prensa francesa 1 L",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/157743834/prensa-francesa-glasso-1-litro",
+    "titulo": "PRENSA FRANCESA 1 LITRO",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/157743835_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/157743835_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/157743835_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-079": {
+    "id": "p-079",
+    "nombre": "Hervidor eléctrico 1,7 L",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/110412191/hervidor-electrico-1-7-litros",
+    "titulo": "Hervidor eléctrico 1.7 litros",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/sodimacCL/6535755_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/sodimacCL/6535755_12/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/sodimacCL/6535755_13/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-080": {
+    "id": "p-080",
+    "nombre": "Juego de sábanas 2 plazas",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/117573855/Juego-de-Sabana-2-plazas;-200-hilos",
+    "titulo": "Juego de Sabana 2 plazas; 200 hilos",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/117573856_01/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-081": {
+    "id": "p-081",
+    "nombre": "Cojín decorativo",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/155111646/cojin-decorativo-diseno-lino-verde-oliva-45x45-relleno",
+    "titulo": "Cojin Decorativo Diseño Lino Verde Oliva 45x45 Relleno",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/155111647_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/155111647_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/155111647_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-082": {
+    "id": "p-082",
+    "nombre": "Lámpara de velador",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/143164715/pack-2-lamparas-mesa-new-lyon-blanco-18x33-cm",
+    "titulo": "Pack 2 lámparas mesa New Lyon 18x33 cm",
+    "puntaje": 1,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/sodimacCL/9130136_400/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/sodimacCL/9130136_01/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/sodimacCL/9130136_02/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-083": {
+    "id": "p-083",
+    "nombre": "Organizador de cajones (set 6)",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/110486334/set-6-organizadores-8-8x31-7x16-2-cm-transparente",
+    "titulo": "Set 6 Organizadores 8.8x31.7x16.2 cm Transparente",
+    "puntaje": 0,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/sodimacCL/873982X_400/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/sodimacCL/873982X_01/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/sodimacCL/873982X_02/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-084": {
+    "id": "p-084",
+    "nombre": "Frazada polar",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/146168672/FRAZADA-DE-POLAR-COLOR-BEIGE",
+    "titulo": "FRAZADA DE POLAR COLOR BEIGE",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/146168674_01/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-085": {
+    "id": "p-085",
+    "nombre": "Contenedores herméticos (set 5)",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/159684231/set-5-contenedores-hermeticos-500-a-1900-ml-cocina",
+    "titulo": "Set 5 Contenedores Hermeticos 500 a 1900 Ml Cocina",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/159684232_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/159684232_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/159684232_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-086": {
+    "id": "p-086",
+    "nombre": "Tabla de picar de bambú",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/143609555/Tabla-Para-Picar-De-Bambu.",
+    "titulo": "Tabla Para Picar De Bambú",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/143609556_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/143609556_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/143609556_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-087": {
+    "id": "p-087",
+    "nombre": "Molinillo de café manual",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/124059172/molinillo-de-cafe-moledor-manual-de-granos-cafe-y-semillas",
+    "titulo": "Molinillo De Café Moledor Manual De Granos Café Y Semillas",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/124059173_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/124059173_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/124059173_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-088": {
+    "id": "p-088",
+    "nombre": "Difusor de aromas",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/883023336/Aromaterapia-Aromas-Basement-Home",
+    "titulo": "Difusor Varitas Ambientador Aroma Verbena & Geranium 150 ml Vidrio Adorno Decorativo",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/883023336_005/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883023336_1/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/883023336_10/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-089": {
+    "id": "p-089",
+    "nombre": "Set de toallas (2 piezas)",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/150645683/toalla-de-bano-2-piezas",
+    "titulo": "Toalla De Baño 2 Piezas",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/150645684_01/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-090": {
+    "id": "p-090",
+    "nombre": "Maceta autorriego",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/110407301/Maceta-Macetero-autorriego-concreto-1,75-lt-OU",
+    "titulo": "Macetero autorriego concreto 1,75 lt",
+    "puntaje": 1,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/110407304_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/110407304_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/110407304_03/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-091": {
+    "id": "p-091",
+    "nombre": "Lentes de sol polarizados",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/112463717/Gafas-Lentes-De-Sol-Polarizado-Rectangular-Uv400-Wild-Travel",
+    "titulo": "Gafas Lentes De Sol Polarizado Rectangular Uv400",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/112463718_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/112463718_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/112463718_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-092": {
+    "id": "p-092",
+    "nombre": "Billetera de cuero",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/881225677/Billetera-Cuero-Hombre-Americanino",
+    "titulo": "Billetera de Cuero Hombre",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/882234175_005/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/882234175_1/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/882234175_2/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-093": {
+    "id": "p-093",
+    "nombre": "Reloj análogo clásico",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/144567485/reloj-casio-mtpv001gl-1b-hombre-analogo-clasico",
+    "titulo": "Reloj Hombre Analogo Clasico",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/144567486_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/144567486_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/144567486_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-094": {
+    "id": "p-094",
+    "nombre": "Cinturón de cuero",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/883822857/cinturon-cuero-hombre-americanino",
+    "titulo": "Cinturón Cuero Hombre",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/883822859_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883822859_10/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/883822859_2/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-095": {
+    "id": "p-095",
+    "nombre": "Jockey de algodón",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/127647945/jockey-algodon-essential-blanco-tommy-hilfiger",
+    "titulo": "Jockey Algodón Essential Blanco",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/127647946_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/127647946_02/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-096": {
+    "id": "p-096",
+    "nombre": "Paraguas compacto",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/152478812/paraguas-adulto-de-cartera-plegable-con-filtro-uv-compacto-liviano-y-resistente",
+    "titulo": "Paraguas Adulto de Cartera Plegable con Filtro UV Compacto, Liviano y Resistente",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/152478813_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/152478813_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/152478813_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-097": {
+    "id": "p-097",
+    "nombre": "Llavero multiherramienta",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/153566931/cuchillo-navaja-mas-llavero-multiherramienta-con-luz-cat-980361n",
+    "titulo": "Cuchillo Navaja mas llavero multiherramienta con luz 980361N",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/153566932_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/153566932_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/153566932_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-098": {
+    "id": "p-098",
+    "nombre": "Tarjetero metálico",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/148469801/tarjetero-daniza-pequena-rosa-metalico",
+    "titulo": "Tarjetero daniza pequeña rosa metalico",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/148469802_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/148469802_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/148469802_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-099": {
+    "id": "p-099",
+    "nombre": "Bandana multiuso",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/150954910/cintillo-deportivo-bandana-multiuso-verano-deportes",
+    "titulo": "Cintillo Deportivo Bandana Multiuso Verano Deportes",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/150954911_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/150954911_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/150954911_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-100": {
+    "id": "p-100",
+    "nombre": "Porta celular para bicicleta",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/120965644/Porta-Celular-De-Bicicleta",
+    "titulo": "Porta Celular De Bicicleta",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/120965645_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/120965645_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/120965645_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-101": {
+    "id": "p-101",
+    "nombre": "Correa para reloj inteligente",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/129699334/Reloj-Inteligente-Smartwatch-S100-Ultra-7-Correas",
+    "titulo": "Reloj Inteligente Smartwatch S100 Ultra - 7 Correas",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/129699336_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/129699336_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/129699336_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-102": {
+    "id": "p-102",
+    "nombre": "Organizador de cables",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/151943022/organizador-cables-escritorio-bandeja-rejilla-largo-extra",
+    "titulo": "Organizador Cables Escritorio Bandeja Rejilla Largo Extra",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/151943023_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/151943023_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/151943023_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-103": {
+    "id": "p-103",
+    "nombre": "Cuaderno universitario 100 hojas",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/127721237/Cuaderno-Universitario-Liso-Croquis-100-Hojas-10-Unid",
+    "titulo": "Cuaderno Universitario Liso Croquis 100 Hojas 10 Unid",
+    "puntaje": 4,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/127721238_01/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-104": {
+    "id": "p-104",
+    "nombre": "Set de destacadores (6)",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/129385795/Set-6-Destacadores-Stabilo-Pasteles",
+    "titulo": "Set 6 Destacadores Pasteles",
+    "puntaje": 1,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/129385796_01/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-105": {
+    "id": "p-105",
+    "nombre": "Agenda 2027",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/158367977/agenda-pascualina-2027-loud-messy-true",
+    "titulo": "Agenda Pascualina 2027 Loud, Messy & True",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/159455456_01/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-106": {
+    "id": "p-106",
+    "nombre": "Calculadora científica",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/17386716/Calculadora-Cientifica-Casio-FX82ES-Rosado",
+    "titulo": "Calculadora Cientifica FX82ES Rosado",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/17386716_1/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/17386716_2/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-107": {
+    "id": "p-107",
+    "nombre": "Lápices de gel (pack 10)",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/156665016/pack-10-parches-gel-efecto-frio-dolor-muscular-y-articular",
+    "titulo": "Pack 10 Parches Gel Efecto Frío Dolor Muscular Y Articular",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/156665017_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/156665017_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/156665017_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-108": {
+    "id": "p-108",
+    "nombre": "Archivador de palanca",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/160932145/archivador-oficio-de-palanca-nuovo-fluor",
+    "titulo": "Archivador Oficio De Palanca Flúor",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/160932146_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/160932146_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/160932146_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-109": {
+    "id": "p-109",
+    "nombre": "Silla ergonómica de escritorio",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/123353540/silla-escritorio-ergonomica-belisa-black",
+    "titulo": "Silla Escritorio Ergonómica Belisa Black",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/sodimacCL/8993416_402/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/sodimacCL/8993416_01/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/sodimacCL/8993416_300/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-110": {
+    "id": "p-110",
+    "nombre": "Pizarra blanca 60 x 90",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/128893737/Pizarra-Blanca-60x90cm",
+    "titulo": "Pizarra Blanca 60x90cm",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/128893738_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/128893738_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/128893738_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-111": {
+    "id": "p-111",
+    "nombre": "Estuche escolar",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/141727909/ESTUCHE-HARRY-POTTER-PREMIUM-UNISEX-ADULTO",
+    "titulo": "ESTUCHE HARRY POTTER PREMIUM UNISEX ADULTO",
+    "puntaje": 1,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/141727917_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/141727917_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/141727917_03/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-112": {
+    "id": "p-112",
+    "nombre": "Mochila para tablet",
+    "estado": "error: HTTP 403",
+    "revisar": true
+  },
+  "p-113": {
+    "id": "p-113",
+    "nombre": "Notas adhesivas (pack 12)",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/146959156/Pack-12-Notas-Adhesivas-38-x-48-mm-Amarillas-100-un",
+    "titulo": "Pack 12 Notas Adhesivas 38 x 48 mm Amarillas 100 un",
+    "puntaje": 4,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/146959160_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/146959160_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/146959160_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-114": {
+    "id": "p-114",
+    "nombre": "Lámpara de pie LED",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/130289558/lampara-de-pie-spiral-negro-22x145-cm",
+    "titulo": "Lámpara Pie Led Spiral Negro",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/sodimacCL/9039899_02/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/sodimacCL/9039899_01/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/sodimacCL/9039899_30/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-115": {
+    "id": "p-115",
+    "nombre": "Escritorio plegable",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/145833356/escritorio-plegable-blanco-roble-80x40x72-cm",
+    "titulo": "Escritorio Plegable Blanco/Roble 80x40x72 cm",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/sodimacCL/9142223_400/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/sodimacCL/9142223_01/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/sodimacCL/9142223_401/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-116": {
+    "id": "p-116",
+    "nombre": "Reposapiés ajustable",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/125837234/Reposapies-Rodillos-De-Masaje-Pedal-Ajustable-Ergonomico-Negro",
+    "titulo": "Reposapiés Rodillos De Masaje Pedal Ajustable Ergonomico Negro",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/125837235_01/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-117": {
+    "id": "p-117",
+    "nombre": "Set de reglas y escuadras",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/139930621/Set-Geometria-Regla-20cms-+-Transportador-Y-2-Escuadras-SC",
+    "titulo": "Set Geometría Regla 20cms + Transportador Y 2 Escuadras - SC",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/139930622_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/139930622_02/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-118": {
+    "id": "p-118",
+    "nombre": "Apoya muñecas con gel",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/128242265/Apoya-Munecas-DuoGel-Kensington-%E2%80%93-Azul",
+    "titulo": "Apoya Muñecas DuoGel – Azul",
+    "puntaje": 2,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/128242266_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/128242266_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/128242266_03/public"
+      }
+    ],
+    "revisar": false
+  },
+  "p-119": {
+    "id": "p-119",
+    "nombre": "Kit de geometría",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/127965798/Set-Geometria-Verde-30-Cm",
+    "titulo": "Set Geometría Verde 30 Cm",
+    "puntaje": 1,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/127965799_01/public"
+      }
+    ],
+    "revisar": true
+  },
+  "p-120": {
+    "id": "p-120",
+    "nombre": "Cafetera italiana 6 tazas",
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/146472184/Cafetera-Italiana-de-Aluminio-6-Tazas",
+    "titulo": "Cafetera Italiana de Aluminio 6 Tazas",
+    "puntaje": 3,
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/146472185_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/146472185_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/146472185_03/public"
+      }
+    ],
+    "revisar": false
+  }
+}

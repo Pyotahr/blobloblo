@@ -10,3 +10,5 @@ bin/
 .DS_Store
 reports/
 server/dist/
+# Generado por `npm run fotos` (predev/prebuild) desde public/productos/{id}/
+public/productos/indice.json

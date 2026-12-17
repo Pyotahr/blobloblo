@@ -1,4 +1,5 @@
 import React from 'react'
+import { useFotos } from '../../comun/fotos.js'
 import { esImagenPropia } from './filtros.js'
 
 // Imagen del producto. Si el catálogo entrega `imagenUrl` (campo opcional) y es del mismo origen,
@@ -27,10 +28,13 @@ const DIBUJOS = {
 const BOLSA = <path d="M30 44h60l-5 52a8 8 0 0 1-8 7H43a8 8 0 0 1-8-7zM46 44v-6a14 14 0 0 1 28 0v6" />
 
 // `variante` cambia el tono y el encuadre: la usa la galería de la ficha para sus miniaturas.
-export function Imagen({ producto, grande = false, variante = 0 }) {
+// Orden de preferencia: `foto` explícita (galería) > public/productos/{id}/01 > imagenUrl del catálogo > ilustración.
+export function Imagen({ producto, grande = false, variante = 0, foto }) {
+  const [portada] = useFotos(producto.id)
   const clase = `imagen${grande ? ' imagen-grande' : ''}`
-  if (esImagenPropia(producto.imagenUrl)) {
-    return <div className={clase}><img src={producto.imagenUrl} alt={producto.nombre} loading="lazy" /></div>
+  const src = foto ?? portada ?? producto.imagenUrl
+  if (esImagenPropia(src)) {
+    return <div className={`${clase} imagen-foto`}><img src={src} alt={producto.nombre} loading="lazy" /></div>
   }
   const dibujo = DIBUJOS[producto.categoria] ?? BOLSA
   return <div className={`${clase} imagen-ilustrada tono-${(tono(producto.id) + variante) % TONOS}`} role="img" aria-label={`Imagen ilustrativa de ${producto.nombre}`}>

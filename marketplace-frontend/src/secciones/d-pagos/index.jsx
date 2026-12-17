@@ -17,6 +17,6 @@ import { Pendiente } from '../Pendiente.jsx'
 //  - Seguimiento: consulta cada 3 s hasta un estado final, timeout 5 s; un resultado incierto
 //    se consulta, nunca se reintenta con otra clave (§4.4).
 //  - Los controles de fallos de D no van en el navegador (§6.1, FALLOS_HABILITADOS).
-export function ResultadoPago() {
-  return <Pendiente celula="D" que="Resultado del pago" />
+export function ResultadoPago(props) {
+  return <Pendiente celula="D" que="Resultado del pago" {...props} />
 }

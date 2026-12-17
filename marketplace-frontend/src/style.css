@@ -202,7 +202,17 @@ button.chip:hover{background:var(--superficie)}
 
 /* Seguimiento */
 .seguimiento-cabecera{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
-.codigo-pedido{margin:0;background:var(--superficie);border:1px solid var(--borde);border-radius:999px;padding:6px 14px;font-size:.9rem}
+.codigo-pedido{margin:0;flex:1 1 420px;max-width:560px;background:var(--superficie);border:1px solid var(--borde);border-radius:14px;padding:10px 14px;box-shadow:var(--sombra)}
+.codigo-pedido label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2);margin-bottom:4px}
+.codigo-pedido-fila{display:flex;gap:8px}
+.codigo-pedido-fila input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--borde);border-radius:9px;background:#fff;font:600 .88rem ui-monospace,"Cascadia Mono",Consolas,monospace}
+.codigo-pedido-fila input:focus{border-color:var(--marca-2);outline:3px solid var(--marca-claro)}
+.codigo-pedido-fila input[aria-invalid=true]{border-color:var(--error)}
+.codigo-pedido-fila button{padding:8px 14px}
+.codigo-pedido-ayuda,.codigo-pedido-error{margin:6px 0 0;font-size:.8rem;color:var(--tinta-2)}
+.codigo-pedido-error{color:var(--error)}
+.pendiente-dato{font-size:.78rem;color:var(--tinta-2);overflow-wrap:anywhere}
+.pendiente-dato code{font-size:.76rem}
 .pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .paso{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:16px;box-shadow:var(--sombra)}
 .paso-titulo{display:flex;align-items:center;gap:10px;font-size:1.02rem;margin:0 0 4px}
@@ -607,3 +617,5 @@ main{max-width:none;margin:0;padding:0;min-width:0}
 .buscar-pedido-fila input{flex:1;min-width:16em;padding:10px 12px;border:1px solid var(--borde);border-radius:9px;background:#fff;font-family:ui-monospace,Consolas,monospace}
 .buscar-pedido-fila input[aria-invalid=true]{border-color:var(--error)}
 .buscar-pedido .aviso{margin-top:10px}
+/* Fotos reales de public/productos/{id}/: se muestran completas sobre blanco */
+.imagen-foto{background:#fff}.imagen-foto img{object-fit:contain}

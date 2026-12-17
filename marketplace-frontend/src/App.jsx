@@ -19,7 +19,7 @@ function Pagina() {
     case 'catalogo': return <Catalogo />
     case 'producto': return <Producto key={ruta.params.id} id={ruta.params.id} />
     case 'buscar-pedido': return <BuscarPedido />
-    case 'seguimiento': return <Seguimiento key={ruta.params.pedidoId} pedidoId={ruta.params.pedidoId} />
+    case 'seguimiento': return <Seguimiento pedidoId={ruta.params.pedidoId} />
     case 'como-comprar': return <ComoComprar />
     case 'ayuda': return <Ayuda />
     default: return <NoEncontrada />

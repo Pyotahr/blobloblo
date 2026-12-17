@@ -16,12 +16,12 @@ import { Pendiente } from '../Pendiente.jsx'
 
 // TODO(célula C) · ranura catalogo.disponibilidad · cada tarjeta de / (catálogo)
 // Recibe: producto, config, navegar.
-export function DisponibilidadTarjeta() {
-  return <Pendiente celula="C" que="Disponibilidad" />
+export function DisponibilidadTarjeta(props) {
+  return <Pendiente celula="C" que="Disponibilidad" {...props} />
 }
 
 // TODO(célula C) · ranura producto.disponibilidad · página /producto/:id
 // Recibe: producto, config, navegar.
-export function Disponibilidad() {
-  return <Pendiente celula="C" que="Disponibilidad" />
+export function Disponibilidad(props) {
+  return <Pendiente celula="C" que="Disponibilidad" {...props} />
 }

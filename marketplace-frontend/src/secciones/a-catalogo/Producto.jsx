@@ -9,6 +9,7 @@ import { usePedido } from '../../comun/usePedido.js'
 import { categoriaDe, SIN_CATEGORIA } from './filtros.js'
 import { FichaFantasma } from './Fantasmas.jsx'
 import { Imagen } from './Imagen.jsx'
+import { useFotos } from '../../comun/fotos.js'
 
 const mensajes = {
   NO_ENCONTRADO: 'Producto no encontrado.',
@@ -61,21 +62,24 @@ export function Producto({ id }) {
   </section>
 }
 
-// Galería con miniaturas y flechas (referencia de diseño). Sin fotos propias, muestra tres ilustraciones.
-const VISTAS = 3
+// Galería con miniaturas y flechas. Usa las fotos de public/productos/{id}/; sin fotos, tres ilustraciones.
+const ILUSTRACIONES = 3
 
 function Galeria({ producto }) {
-  const [actual, setActual] = useState(0)
+  const fotos = useFotos(producto.id)
+  const VISTAS = fotos.length || ILUSTRACIONES
+  const [elegida, setActual] = useState(0)
+  const actual = Math.min(elegida, VISTAS - 1)
   return <div className="galeria">
     <ul className="galeria-miniaturas" aria-label="Vistas del producto">
       {Array.from({ length: VISTAS }, (_, i) => <li key={i}>
         <button type="button" className="galeria-miniatura" aria-pressed={i === actual} aria-label={`Vista ${i + 1} de ${VISTAS}`} onClick={() => setActual(i)}>
-          <Imagen producto={producto} variante={i} />
+          <Imagen producto={producto} variante={i} foto={fotos[i]} />
         </button>
       </li>)}
     </ul>
     <div className="galeria-principal">
-      <Imagen producto={producto} grande variante={actual} />
+      <Imagen producto={producto} grande variante={actual} foto={fotos[actual]} />
       <button type="button" className="flecha-redonda galeria-anterior" aria-label="Vista anterior" onClick={() => setActual((i) => siguiente(i, VISTAS, -1))}>‹</button>
       <button type="button" className="flecha-redonda galeria-siguiente" aria-label="Vista siguiente" onClick={() => setActual((i) => siguiente(i, VISTAS))}>›</button>
     </div>

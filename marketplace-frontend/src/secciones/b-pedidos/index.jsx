@@ -23,8 +23,8 @@ import { Pendiente } from '../Pendiente.jsx'
 //    y luego reintento manual (§6.2, §4.4).
 //  - 422 PRODUCTO_NO_ENCONTRADO → «Producto no existe» y Volver (§3.2.1 caso 3).
 //  - 503 → «No disponible» y Reintentar (§3.2.1 caso 4).
-export function Compra() {
-  return <Pendiente celula="B" que="Crear pedido" />
+export function Compra(props) {
+  return <Pendiente celula="B" que="Crear pedido" {...props} />
 }
 
 // TODO(célula B) · ranura seguimiento.pedido · página /seguimiento/:pedidoId
@@ -33,6 +33,6 @@ export function Compra() {
 //    CONFIRMADO, o CANCELADO con motivo (§3.2.1 caso 7).
 //  - COMPENSACION_PENDIENTE se muestra como «cancelación en proceso» (§6.2).
 //  - 404 → «Pedido no existe»; corte de red → «Estado no disponible». Nunca inferir el resultado (§6.2).
-export function EstadoPedido() {
-  return <Pendiente celula="B" que="Estado del pedido" />
+export function EstadoPedido(props) {
+  return <Pendiente celula="B" que="Estado del pedido" {...props} />
 }
