@@ -618,4 +618,4 @@ main{max-width:none;margin:0;padding:0;min-width:0}
 .buscar-pedido-fila input[aria-invalid=true]{border-color:var(--error)}
 .buscar-pedido .aviso{margin-top:10px}
 /* Fotos reales de public/productos/{id}/: se muestran completas sobre blanco */
-.imagen-foto{background:#fff}.imagen-foto img{object-fit:contain}
+.imagen-foto{background:#fff}.imagen-foto img{position:absolute;inset:0;object-fit:contain}

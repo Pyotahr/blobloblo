@@ -20,24 +20,24 @@
     "nombre": "Mochila de trekking 45 L",
     "estado": "ok",
     "tienda": "Falabella",
-    "ficha": "https://www.falabella.com/falabella-cl/product/146232178/Bolso-Mochila-Viaje-ICON-Discovery-RPET-63L",
-    "titulo": "Bolso Mochila Viaje ICON RPET 63L",
-    "puntaje": 1,
+    "ficha": "https://www.falabella.com/falabella-cl/product/157985448/mochila-cliffside-azul-45-litros-national-geographic",
+    "titulo": "Mochila Cliffside Azul 45 Litros",
+    "seleccion": "manual",
     "fotos": [
       {
         "archivo": "01.jpg",
-        "url": "https://media.falabella.com/falabellaCL/146232179_01/public"
+        "url": "https://media.falabella.com/falabellaCL/157985449_01/public"
       },
       {
         "archivo": "02.webp",
-        "url": "https://media.falabella.com/falabellaCL/146232179_02/public"
+        "url": "https://media.falabella.com/falabellaCL/157985449_02/public"
       },
       {
         "archivo": "03.webp",
-        "url": "https://media.falabella.com/falabellaCL/146232179_03/public"
+        "url": "https://media.falabella.com/falabellaCL/157985449_03/public"
       }
     ],
-    "revisar": true
+    "revisar": false
   },
   "p-006": {
     "id": "p-006",
@@ -1090,21 +1090,47 @@
   "p-050": {
     "id": "p-050",
     "nombre": "Bastones de trekking (par)",
-    "estado": "error: HTTP 403",
-    "revisar": true
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/128351784/bastones-trekking-ajustable-aluminio-pentagon-profesional-x2",
+    "titulo": "Bastones Trekking Ajustable Aluminio Profesional x2",
+    "seleccion": "manual",
+    "fotos": [
+      {
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/128351785_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/128351785_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/128351785_03/public"
+      }
+    ],
+    "revisar": false
   },
   "p-051": {
     "id": "p-051",
     "nombre": "Rodillo de espuma",
     "estado": "ok",
     "tienda": "Falabella",
-    "ficha": "https://www.falabella.com/falabella-cl/product/138558745/RODILLO-ESPUMA-11-CMS",
-    "titulo": "RODILLO ESPUMA 11 CMS",
-    "puntaje": 2,
+    "ficha": "https://www.falabella.com/falabella-cl/product/158000401/rodillo-masaje-muscular-foam-roller-yoga-fitness-30cm-surtido",
+    "titulo": "Rodillo Masaje Muscular Foam Roller Yoga Fitness 30cm Surtido",
+    "seleccion": "manual",
     "fotos": [
       {
-        "archivo": "01.webp",
-        "url": "https://media.falabella.com/falabellaCL/138558746_01/public"
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/158000402_01/public"
+      },
+      {
+        "archivo": "02.webp",
+        "url": "https://media.falabella.com/falabellaCL/158000402_02/public"
+      },
+      {
+        "archivo": "03.webp",
+        "url": "https://media.falabella.com/falabellaCL/158000402_03/public"
       }
     ],
     "revisar": false
@@ -1546,21 +1572,21 @@
     "nombre": "Micrófono USB",
     "estado": "ok",
     "tienda": "Falabella",
-    "ficha": "https://www.falabella.com/falabella-cl/product/141331973/Microfono-de-Condensador-Philco-USB-Negro-Tripode",
-    "titulo": "Micrófono de Condensador USB Negro Tripode",
-    "puntaje": 2,
+    "ficha": "https://www.falabella.com/falabella-cl/product/140452120/microfono-condesador-fifine-negro-usb-k669b",
+    "titulo": "MICROFONO CONDESADOR NEGRO USB K669B",
+    "seleccion": "manual",
     "fotos": [
       {
-        "archivo": "01.jpg",
-        "url": "https://media.falabella.com/falabellaCL/141331974_01/public"
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/140452121_01/public"
       },
       {
-        "archivo": "02.webp",
-        "url": "https://media.falabella.com/falabellaCL/141331974_02/public"
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/140452121_02/public"
       },
       {
-        "archivo": "03.webp",
-        "url": "https://media.falabella.com/falabellaCL/141331974_03/public"
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/140452121_03/public"
       }
     ],
     "revisar": false
@@ -2214,21 +2240,21 @@
     "nombre": "Correa para reloj inteligente",
     "estado": "ok",
     "tienda": "Falabella",
-    "ficha": "https://www.falabella.com/falabella-cl/product/129699334/Reloj-Inteligente-Smartwatch-S100-Ultra-7-Correas",
-    "titulo": "Reloj Inteligente Smartwatch S100 Ultra - 7 Correas",
-    "puntaje": 3,
+    "ficha": "https://www.falabella.com/falabella-cl/product/145829120/Correas-Silicona-Para-Samsung-Huawei-20-22mm",
+    "titulo": "Correa Universal 20/22MM - Silicona",
+    "seleccion": "manual",
     "fotos": [
       {
         "archivo": "01.jpg",
-        "url": "https://media.falabella.com/falabellaCL/129699336_01/public"
+        "url": "https://media.falabella.com/falabellaCL/145829163_01/public"
       },
       {
         "archivo": "02.webp",
-        "url": "https://media.falabella.com/falabellaCL/129699336_02/public"
+        "url": "https://media.falabella.com/falabellaCL/145829163_02/public"
       },
       {
         "archivo": "03.webp",
-        "url": "https://media.falabella.com/falabellaCL/129699336_03/public"
+        "url": "https://media.falabella.com/falabellaCL/145829163_03/public"
       }
     ],
     "revisar": false
@@ -2330,21 +2356,21 @@
     "nombre": "Lápices de gel (pack 10)",
     "estado": "ok",
     "tienda": "Falabella",
-    "ficha": "https://www.falabella.com/falabella-cl/product/156665016/pack-10-parches-gel-efecto-frio-dolor-muscular-y-articular",
-    "titulo": "Pack 10 Parches Gel Efecto Frío Dolor Muscular Y Articular",
-    "puntaje": 3,
+    "ficha": "https://www.falabella.com/falabella-cl/product/152615808/x10-caja-12-lapices-gel-boligrafos-neon-pastel-pluma-1-0mm",
+    "titulo": "X10 Caja 12 Lapices Gel Boligrafos Neon Pastel Pluma 1.0mm",
+    "seleccion": "manual",
     "fotos": [
       {
-        "archivo": "01.jpg",
-        "url": "https://media.falabella.com/falabellaCL/156665017_01/public"
+        "archivo": "01.webp",
+        "url": "https://media.falabella.com/falabellaCL/152615809_01/public"
       },
       {
         "archivo": "02.webp",
-        "url": "https://media.falabella.com/falabellaCL/156665017_02/public"
+        "url": "https://media.falabella.com/falabellaCL/152615809_02/public"
       },
       {
         "archivo": "03.webp",
-        "url": "https://media.falabella.com/falabellaCL/156665017_03/public"
+        "url": "https://media.falabella.com/falabellaCL/152615809_03/public"
       }
     ],
     "revisar": false
@@ -2448,8 +2474,26 @@
   "p-112": {
     "id": "p-112",
     "nombre": "Mochila para tablet",
-    "estado": "error: HTTP 403",
-    "revisar": true
+    "estado": "ok",
+    "tienda": "Falabella",
+    "ficha": "https://www.falabella.com/falabella-cl/product/148200283/Mochila-Universitaria-Suzuka-Azul-Mujer-Totto",
+    "titulo": "Mochila Universitario Porta Tablet 10 Suzuka Azul Mujer",
+    "seleccion": "manual",
+    "fotos": [
+      {
+        "archivo": "01.jpg",
+        "url": "https://media.falabella.com/falabellaCL/148200284_01/public"
+      },
+      {
+        "archivo": "02.jpg",
+        "url": "https://media.falabella.com/falabellaCL/148200284_02/public"
+      },
+      {
+        "archivo": "03.jpg",
+        "url": "https://media.falabella.com/falabellaCL/148200284_03/public"
+      }
+    ],
+    "revisar": false
   },
   "p-113": {
     "id": "p-113",
