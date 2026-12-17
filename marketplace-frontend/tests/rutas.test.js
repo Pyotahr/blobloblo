@@ -26,8 +26,18 @@ test('construir codifica parámetros y rechaza ids desconocidos', () => {
 
 test('páginas informativas de la barra lateral', () => {
   assert.deepEqual(resolver('/como-comprar'), { id: 'como-comprar', params: {} })
-  assert.deepEqual(resolver('/acerca'), { id: 'acerca', params: {} })
-  assert.deepEqual(resolver('/mis-pedidos'), { id: 'mis-pedidos', params: {} })
+  assert.equal(resolver('/acerca').id, 'no-encontrada')
+  assert.equal(resolver('/mis-pedidos').id, 'no-encontrada')
+  assert.deepEqual(resolver('/seguimiento'), { id: 'buscar-pedido', params: {} })
+  assert.deepEqual(resolver('/seguimiento/'), { id: 'buscar-pedido', params: {} })
+  assert.equal(construir('buscar-pedido'), '/seguimiento')
   assert.equal(construir('como-comprar'), '/como-comprar')
   assert.equal(resolver('/como-comprar/x').id, 'no-encontrada')
+})
+
+test('solo existe la ayuda; sin páginas que el Hito 1 no asigna a ninguna célula', () => {
+  assert.deepEqual(resolver('/ayuda'), { id: 'ayuda', params: {} })
+  for (const id of ['medios-de-pago', 'envios', 'compra-protegida', 'devoluciones', 'legal/terminos']) {
+    assert.equal(resolver(`/${id}`).id, 'no-encontrada', id)
+  }
 })

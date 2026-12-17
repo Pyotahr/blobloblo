@@ -36,6 +36,8 @@ type productoJSON struct {
 	Precio        int64  `json:"precio"`
 	Moneda        string `json:"moneda"`
 	ActualizadoEn string `json:"actualizadoEn"`
+	// Categoria es opcional y aditiva: los consumidores que no la conocen la ignoran.
+	Categoria string `json:"categoria,omitempty"`
 }
 
 type errorJSON struct {
@@ -163,7 +165,7 @@ func (h *handler) error(w http.ResponseWriter, r *http.Request, err error) {
 }
 
 func aJSON(p domain.Producto) productoJSON {
-	return productoJSON{p.ID, p.Nombre, p.Descripcion, p.Precio, p.Moneda, p.ActualizadoEn.UTC().Format(time.RFC3339)}
+	return productoJSON{p.ID, p.Nombre, p.Descripcion, p.Precio, p.Moneda, p.ActualizadoEn.UTC().Format(time.RFC3339), p.Categoria}
 }
 
 func (h *handler) listar(w http.ResponseWriter, r *http.Request) {

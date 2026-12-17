@@ -1,97 +1,74 @@
 import React, { useState } from 'react'
 import { useCatalogo } from '../secciones/a-catalogo/datos.jsx'
-import { listarCategorias } from '../secciones/a-catalogo/filtros.js'
+import { limitesValidos, parsePrecio, precioExtremos } from '../secciones/a-catalogo/filtros.js'
+import { conFiltros, RANGOS } from './consulta.js'
+import { EnlacePedidos } from './EnlacePedidos.jsx'
 import { Enlace, useRuta } from './navegacion.jsx'
-import { esPedidoId } from './misPedidos.js'
-import { construir } from './rutas.js'
 
-// Barra lateral común (célula A): marca, secciones de la tienda, categorías y entrada al seguimiento.
-// En pantallas angostas se pliega detrás del botón «Menú».
+// miles muestra 10000 como «10.000» en las casillas de precio.
+const miles = (n) => (n === null ? '' : n.toLocaleString('es-CL'))
+
+// Barra lateral izquierda fija (célula A): margen de precios siempre a mano, mis compras e información.
+// El precio vive en la URL (?min=&max=): desde otra página, usarlo abre el catálogo ya filtrado.
+// En pantallas angostas se pliega detrás del botón «Filtros».
 export function Lateral() {
   const { ruta, navegar } = useRuta()
   const [abierto, setAbierto] = useState(false)
-  const cerrar = () => setAbierto(false)
-  const categoriaActual = ruta.id === 'catalogo' ? ruta.query?.categoria ?? '' : null
-  // En la ficha de un producto seguimos «dentro» del catálogo: se marca la sección, no la página exacta.
-  const enCatalogo = ruta.id === 'catalogo' || ruta.id === 'producto'
+  const [resultado] = useCatalogo()
+  const enCatalogo = ruta.id === 'catalogo'
+  const query = enCatalogo ? ruta.query ?? {} : {}
+  const min = parsePrecio(query.min)
+  const max = parsePrecio(query.max)
+  const validos = limitesValidos({ min, max })
+  const extremos = precioExtremos(resultado?.estado === 'exito' ? resultado.datos : [])
+  const aplicar = (cambios) => navegar(conFiltros(query, cambios), { reemplazar: enCatalogo })
 
-  return <aside className={`lateral${abierto ? ' lateral-abierto' : ''}`}>
-    <div className="lateral-cabeza">
-      <Enlace a="/" className="marca" onClick={cerrar}>
-        <svg viewBox="0 0 32 32" aria-hidden="true" className="marca-icono"><path d="M7 12h18l-2 14H9z" fill="currentColor" opacity=".25" /><path d="M7 12h18l-2 14H9zM12 12V9a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>
-        <span>Mercado <strong>Común</strong></span>
-      </Enlace>
-      <button type="button" className="lateral-menu" aria-expanded={abierto} aria-controls="lateral-contenido" onClick={() => setAbierto((v) => !v)}>
-        {abierto ? 'Cerrar' : 'Menú'}
-      </button>
-    </div>
-
+  return <aside className={`lateral${abierto ? ' lateral-abierto' : ''}`} aria-label="Filtros e información">
+    <button type="button" className="lateral-menu" aria-expanded={abierto} aria-controls="lateral-contenido" onClick={() => setAbierto((v) => !v)}>
+      {abierto ? 'Cerrar filtros' : 'Filtros e información'}
+    </button>
     <div id="lateral-contenido" className="lateral-contenido">
-      <nav aria-label="Navegación principal">
-        <p className="lateral-grupo">Tienda</p>
-        <Enlace a="/" className={`lateral-enlace${enCatalogo && !categoriaActual ? ' lateral-activo' : ''}`} onClick={cerrar} aria-current={categoriaActual === '' ? 'page' : undefined}>
-          <span className="lateral-etiqueta">
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="lateral-icono"><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></svg>
-            Todo el catálogo
-          </span>
-        </Enlace>
-        {ruta.id === 'producto' && <p className="lateral-donde">↳ Estás viendo un producto</p>}
-        <Categorias actual={categoriaActual} alElegir={cerrar} />
+      <section className="lateral-bloque" aria-labelledby="titulo-precio">
+        <h2 id="titulo-precio" className="lateral-grupo">Precio</h2>
+        <div className="precio-manual">
+          <label className="precio-campo">
+            <span>Desde</span>
+            <span className="precio-caja"><span aria-hidden="true">$</span>
+              <input inputMode="numeric" autoComplete="off" value={miles(min)} placeholder={extremos.min !== null ? miles(extremos.min) : 'mínimo'}
+                aria-invalid={!validos} aria-describedby={validos ? undefined : 'precio-error'}
+                onChange={(e) => aplicar({ min: parsePrecio(e.target.value) })} />
+            </span>
+          </label>
+          <label className="precio-campo">
+            <span>Hasta</span>
+            <span className="precio-caja"><span aria-hidden="true">$</span>
+              <input inputMode="numeric" autoComplete="off" value={miles(max)} placeholder={extremos.max !== null ? miles(extremos.max) : 'máximo'}
+                aria-invalid={!validos} aria-describedby={validos ? undefined : 'precio-error'}
+                onChange={(e) => aplicar({ max: parsePrecio(e.target.value) })} />
+            </span>
+          </label>
+        </div>
+        {!validos && <p id="precio-error" className="precio-error" role="alert">«Desde» es mayor que «Hasta». Mientras tanto no se filtra por precio.</p>}
+        <ul className="rangos">
+          {RANGOS.map((r) => {
+            const activo = min === r.min && max === r.max
+            return <li key={r.etiqueta}>
+              <button type="button" className="rango" aria-pressed={activo} onClick={() => aplicar(activo ? { min: null, max: null } : { min: r.min, max: r.max })}>{r.etiqueta}</button>
+            </li>
+          })}
+        </ul>
+        {(min !== null || max !== null) && <button type="button" className="boton-suave precio-limpiar" onClick={() => aplicar({ min: null, max: null })}>Quitar filtro de precio</button>}
+      </section>
+
+      <nav className="lateral-bloque" aria-label="Mis compras">
+        <h2 className="lateral-grupo">Mis compras</h2>
+        <EnlacePedidos className="lateral-enlace" aria-current={ruta.id === 'buscar-pedido' || ruta.id === 'seguimiento' ? 'page' : undefined}>Consultar compra</EnlacePedidos>
       </nav>
 
-      <nav className="lateral-compras" aria-label="Mis compras">
-        <p className="lateral-grupo">Mis compras</p>
-        <Enlace a="/mis-pedidos" className={`lateral-enlace${ruta.id === 'mis-pedidos' ? ' lateral-activo' : ''}`} onClick={cerrar} aria-current={ruta.id === 'mis-pedidos' ? 'page' : undefined}>
-          <span className="lateral-etiqueta">
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="lateral-icono"><path d="M6 4h12v16l-3-2-3 2-3-2-3 2z" /><path d="M9 9h6M9 13h4" /></svg>
-            Mis pedidos
-          </span>
-        </Enlace>
-        <BuscarPedido navegar={(destino) => { cerrar(); navegar(destino) }} actual={ruta.id === 'seguimiento' && esPedidoId(ruta.params.pedidoId) ? ruta.params.pedidoId : ''} />
-      </nav>
-
-      <nav className="lateral-info" aria-label="Información">
-        <p className="lateral-grupo">Información</p>
-        <Enlace a="/como-comprar" className={`lateral-enlace lateral-sub-info${ruta.id === 'como-comprar' ? ' lateral-activo' : ''}`} onClick={cerrar} aria-current={ruta.id === 'como-comprar' ? 'page' : undefined}>Cómo comprar</Enlace>
-        <Enlace a="/acerca" className={`lateral-enlace lateral-sub-info${ruta.id === 'acerca' ? ' lateral-activo' : ''}`} onClick={cerrar} aria-current={ruta.id === 'acerca' ? 'page' : undefined}>Sobre este sitio</Enlace>
-        <p className="lateral-nota">Prototipo universitario · sin pagos reales</p>
+      <nav className="lateral-bloque" aria-label="Información">
+        <h2 className="lateral-grupo">Información</h2>
+        <Enlace a="/ayuda" className="lateral-enlace" aria-current={ruta.id === 'ayuda' ? 'page' : undefined}>Preguntas frecuentes</Enlace>
       </nav>
     </div>
   </aside>
-}
-
-function Categorias({ actual, alElegir }) {
-  const [resultado] = useCatalogo()
-  if (resultado?.estado !== 'exito') return null
-  const categorias = listarCategorias(resultado.datos)
-  if (categorias.length < 2) return null
-  return <ul className="lateral-categorias">
-    {categorias.map((c) => <li key={c.nombre}>
-      <Enlace a={`/?categoria=${encodeURIComponent(c.nombre)}`} className={`lateral-enlace lateral-sub${actual === c.nombre ? ' lateral-activo' : ''}`} onClick={alElegir} aria-current={actual === c.nombre ? 'page' : undefined}>
-        <span>{c.nombre}</span><span className="lateral-cuenta">{c.cantidad}</span>
-      </Enlace>
-    </li>)}
-  </ul>
-}
-
-// BuscarPedido lleva a /seguimiento/:pedidoId. Solo acepta un UUID, el formato de pedidoId en el contrato de B.
-function BuscarPedido({ navegar, actual }) {
-  const [codigo, setCodigo] = useState(actual)
-  const [error, setError] = useState('')
-  const enviar = (e) => {
-    e.preventDefault()
-    const limpio = codigo.trim()
-    if (!esPedidoId(limpio)) { setError('Revisa el código. Tiene la forma xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx y lo recibiste al comprar.'); return }
-    setError('')
-    navegar(construir('seguimiento', { pedidoId: limpio.toLowerCase() }))
-  }
-  return <form className={`lateral-pedido${actual ? ' lateral-pedido-activo' : ''}`} onSubmit={enviar} noValidate aria-current={actual ? 'page' : undefined}>
-    <label htmlFor="codigo-pedido" className="lateral-grupo">Seguir mi pedido</label>
-    {actual && <p className="lateral-donde-pedido">Estás viendo el pedido <strong>{actual}</strong></p>}
-    <div className="lateral-pedido-fila">
-      <input id="codigo-pedido" value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="Código del pedido" autoComplete="off" aria-describedby={error ? 'codigo-error' : undefined} />
-      <button type="submit">Ver</button>
-    </div>
-    {error && <p id="codigo-error" className="lateral-error" role="alert">{error}</p>}
-  </form>
 }

@@ -27,6 +27,8 @@ type Producto struct {
 	Precio        int64
 	Moneda        string
 	ActualizadoEn time.Time
+	// Categoria es opcional (campo aditivo): agrupa el catálogo en la vitrina. Vacío = sin categoría.
+	Categoria string
 }
 
 // ValidarID aplica el patrón del contrato: solo letras, números y guiones, de 1 a 40.

@@ -1,10 +1,13 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useConfig } from '../../comun/configuracion.jsx'
 import { Enlace, useRuta } from '../../comun/navegacion.jsx'
-import { esPedidoId, recordar } from '../../comun/misPedidos.js'
+import { esPedidoId } from '../../comun/pedidoId.js'
 import { Ranura } from '../../comun/Ranura.jsx'
 
 // Página de seguimiento: A solo la estructura; el contenido es de B, D y E.
+// Hito 1: la vista /seguimiento/:pedidoId la ofrece la sección de Pedidos (B, §6.2; estado del pedido §3.2.1 caso 7);
+// D aporta el resultado del pago y E el despacho y los avisos (§1.2, §6.5). A pone la ruta, el respaldo de nginx
+// para recargarla (§6.1) y el acceso «Consultar compra» del menú (figura 3).
 const pasos = [
   { ranura: 'seguimiento.pedido', titulo: 'Estado del pedido' },
   { ranura: 'seguimiento.pago', titulo: 'Pago' },
@@ -16,8 +19,6 @@ export function Seguimiento({ pedidoId }) {
   const config = useConfig()
   const { navegar } = useRuta()
   const valido = esPedidoId(pedidoId)
-  // Un código con formato válido se recuerda en «Mis pedidos» (solo en este navegador).
-  useEffect(() => { if (valido) recordar(pedidoId) }, [valido, pedidoId])
   const comunes = { pedidoId, config, navegar }
   if (!valido) {
     // No se llama a B, D ni E con un código que no puede existir: se avisa aquí mismo.
@@ -26,7 +27,7 @@ export function Seguimiento({ pedidoId }) {
       <h1 id="titulo-seguimiento">Seguimiento del pedido</h1>
       <div role="alert" className="aviso aviso-error">
         <p><strong>Ese código no corresponde a un pedido.</strong> Los códigos tienen la forma <span className="codigo-forma">xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</span> y aparecen al terminar una compra.</p>
-        <p><Enlace a="/mis-pedidos">Ver mis pedidos guardados</Enlace></p>
+        <p><Enlace a="/seguimiento">Consultar otra compra</Enlace></p>
       </div>
     </section>
   }

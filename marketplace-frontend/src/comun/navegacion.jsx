@@ -12,11 +12,13 @@ export function ProveedorRuta({ children }) {
     window.addEventListener('popstate', alVolver)
     return () => window.removeEventListener('popstate', alVolver)
   }, [])
-  const navegar = useCallback((destino) => {
+  // reemplazar: true cambia la URL sin sumar una entrada al historial ni mover el scroll (filtros mientras se escribe).
+  const navegar = useCallback((destino, { reemplazar = false } = {}) => {
     if (destino === actual()) return
-    window.history.pushState({}, '', destino)
+    if (reemplazar) window.history.replaceState({}, '', destino)
+    else window.history.pushState({}, '', destino)
     setCamino(destino)
-    window.scrollTo(0, 0)
+    if (!reemplazar) window.scrollTo(0, 0)
   }, [])
   // ruta.query lleva los filtros del catálogo (?categoria=...&q=...) para que se puedan compartir y volver atrás.
   const valor = useMemo(() => ({ ruta: { ...resolver(camino), query: leerQuery(camino) }, navegar }), [camino, navegar])

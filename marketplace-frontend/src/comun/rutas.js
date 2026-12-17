@@ -4,11 +4,13 @@
 export const rutas = [
   { id: 'catalogo', patron: '/', titulo: 'Catálogo' },
   { id: 'producto', patron: '/producto/:id', titulo: 'Producto' },
+  { id: 'buscar-pedido', patron: '/seguimiento', titulo: 'Consultar compra' },
   { id: 'seguimiento', patron: '/seguimiento/:pedidoId', titulo: 'Seguimiento' },
-  { id: 'mis-pedidos', patron: '/mis-pedidos', titulo: 'Mis pedidos' },
   // Páginas informativas de la barra lateral (célula A), sin llamadas a APIs.
   { id: 'como-comprar', patron: '/como-comprar', titulo: 'Cómo comprar' },
-  { id: 'acerca', patron: '/acerca', titulo: 'Sobre este sitio' },
+  // Preguntas frecuentes (célula A): solo respuestas respaldadas por el Hito 1. «Sobre este sitio» es un modal del pie.
+  // Sin páginas de envíos, medios de pago, Compra Protegida ni devoluciones: el Hito 1 no las asigna a ninguna célula.
+  { id: 'ayuda', patron: '/ayuda', titulo: 'Preguntas frecuentes' },
 ]
 
 const segmentoSeguro = /^[A-Za-z0-9._~-]{1,64}$/

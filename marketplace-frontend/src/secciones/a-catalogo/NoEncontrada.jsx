@@ -1,4 +1,5 @@
 import React from 'react'
+import { EnlacePedidos } from '../../comun/EnlacePedidos.jsx'
 import { Enlace } from '../../comun/navegacion.jsx'
 
 // Página 404 del frontend (célula A): una dirección que no existe en el sitio.
@@ -14,7 +15,7 @@ export function NoEncontrada() {
     <p className="pagina-info-intro">Puede que el enlace esté incompleto o que la dirección se haya escrito mal.</p>
     <div className="no-encontrada-acciones">
       <Enlace a="/" className="boton-enlace">Ir al catálogo</Enlace>
-      <Enlace a="/mis-pedidos" className="boton-enlace boton-enlace-suave">Ver mis pedidos</Enlace>
+      <EnlacePedidos className="boton-enlace boton-enlace-suave">Consultar compra</EnlacePedidos>
     </div>
   </section>
 }
