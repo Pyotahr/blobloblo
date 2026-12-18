@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { ranuras } from '../src/secciones/ranuras.js'
+import { celulas, ranuras } from '../src/secciones/ranuras.js'
 import { formatearPrecio } from '../src/comun/formato.js'
 
 const leer = (ruta) => readFileSync(new URL(ruta, import.meta.url), 'utf8')
@@ -13,14 +13,36 @@ test('cada ranura apunta a una carpeta de célula que existe y exporta su compon
     assert.ok(existsSync(new URL(indice, import.meta.url)), `${nombre}: falta ${indice}`)
     const linea = registro.split('\n').find((l) => l.includes(`'${nombre}'`))
     assert.ok(linea, `${nombre}: no está en registro.jsx`)
-    const exportado = linea.split('.').pop().replace(/[,\s]/g, '')
+    const exportado = linea.match(/\.(\w+),/)[1]
     assert.match(leer(indice), new RegExp(`export function ${exportado}\\b`), `${nombre}: ${def.carpeta} no exporta ${exportado}`)
+    assert.match(linea, new RegExp(`← célula ${def.celula}$`), `${nombre}: registro.jsx no marca la línea como de la célula ${def.celula}`)
   }
 })
 
 test('las cuatro células B–E tienen espacio propio y ninguna ranura es de A', () => {
-  const celulas = new Set(Object.values(ranuras).map((r) => r.celula))
-  assert.deepEqual([...celulas].sort(), ['B', 'C', 'D', 'E'])
+  const duenas = new Set(Object.values(ranuras).map((r) => r.celula))
+  assert.deepEqual([...duenas].sort(), ['B', 'C', 'D', 'E'])
+})
+
+test('las ranuras siguen la tabla §1.2 del Hito 1 (aporte de cada célula al frontend)', () => {
+  const de = (c) => Object.entries(ranuras).filter(([, r]) => r.celula === c).map(([n]) => n).sort()
+  assert.deepEqual(de('B'), ['producto.compra', 'seguimiento.pedido'])
+  assert.deepEqual(de('C'), ['catalogo.disponibilidad', 'producto.disponibilidad'])
+  assert.deepEqual(de('D'), ['seguimiento.pago'])
+  assert.deepEqual(de('E'), ['seguimiento.despacho', 'seguimiento.notificaciones'])
+  for (const r of Object.values(ranuras)) assert.equal(r.carpeta, celulas[r.celula].carpeta)
+})
+
+test('cada carpeta dice en el código qué célula la ingresa', () => {
+  assert.deepEqual(Object.keys(celulas), ['A', 'B', 'C', 'D', 'E'])
+  for (const [letra, { carpeta }] of Object.entries(celulas)) {
+    const readme = leer(`../src/secciones/${carpeta}/README.md`)
+    assert.match(readme, new RegExp(`la ingresa la célula ${letra}`, 'i'), `${carpeta}/README.md`)
+    if (letra === 'A') continue
+    const indice = leer(`../src/secciones/${carpeta}/index.jsx`)
+    assert.match(indice, new RegExp(`ESTE ARCHIVO LO INGRESA LA CÉLULA ${letra}\\.`), `${carpeta}/index.jsx`)
+    for (const m of indice.matchAll(/celula="(\w)"/g)) assert.equal(m[1], letra, `${carpeta}: Pendiente con otra célula`)
+  }
 })
 
 test('formato CLP sin decimales; nunca inventa un precio', () => {

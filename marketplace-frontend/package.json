@@ -4,11 +4,15 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "fotos": "node herramientas/indexar-fotos.mjs",
+    "predev": "npm run fotos",
     "dev": "vite --host 0.0.0.0",
+    "prebuild": "npm run fotos",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "lint": "eslint .",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "test:moviles": "node herramientas/probar-moviles.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

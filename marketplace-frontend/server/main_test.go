@@ -1,6 +1,8 @@
 package main
 
 import (
+	"context"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -8,13 +10,39 @@ import (
 	"strings"
 	"testing"
 	"testing/fstest"
+	"time"
 )
 
 var dist = fstest.MapFS{
-	"index.html":      {Data: []byte("<!doctype html><div id=root></div>")},
-	"config.json":     {Data: []byte(`{"catalogo":"http://localhost:8081","pedidos":"http://localhost:8082"}`)},
-	"assets/app-1.js": {Data: []byte("console.log(1)")},
-	"favicon.svg":     {Data: []byte("<svg/>")},
+	"index.html":               {Data: []byte("<!doctype html><div id=root></div>")},
+	"config.json":              {Data: []byte(`{"catalogo":"http://localhost:8081","pedidos":"http://localhost:8082"}`)},
+	"assets/app-1.js":          {Data: []byte("console.log(1)")},
+	"favicon.svg":              {Data: []byte("<svg/>")},
+	"productos/p-001/foto.jpg": {Data: []byte("jpg")},
+}
+
+// Las carpetas del build nunca se listan: se responden como rutas del cliente (index.html).
+func TestCarpetasNoSeListan(t *testing.T) {
+	h := nuevoHandler(dist, "")
+	for _, ruta := range []string{"/assets", "/assets/", "/productos", "/productos/", "/productos/p-001/"} {
+		res := get(h, ruta)
+		cuerpo := res.Body.String()
+		if strings.Contains(cuerpo, "<a href") || strings.Contains(cuerpo, "foto.jpg") || strings.Contains(cuerpo, "app-1.js") {
+			t.Errorf("%s lista la carpeta: %d %q", ruta, res.Code, cuerpo)
+		}
+		if res.Code >= 300 && res.Code < 400 {
+			t.Errorf("%s redirige (%d): FileServer no debe atender carpetas", ruta, res.Code)
+		}
+	}
+	// Las carpetas se tratan como rutas del cliente: index.html, sin listado.
+	for _, ruta := range []string{"/assets/", "/productos/"} {
+		if res := get(h, ruta); res.Code != 200 || !strings.Contains(res.Body.String(), "id=root") {
+			t.Errorf("%s debe responder index.html: %d", ruta, res.Code)
+		}
+	}
+	if res := get(h, "/productos/p-001/foto.jpg"); res.Code != 200 || res.Body.String() != "jpg" {
+		t.Errorf("foto: %d", res.Code)
+	}
 }
 
 func get(h http.Handler, ruta string) *httptest.ResponseRecorder {
@@ -89,6 +117,51 @@ func TestCabecerasYMetodos(t *testing.T) {
 	}
 	if origenes([]byte("no json")) != "" || origenes([]byte(`{"x":"javascript:alert(1)"}`)) != "" {
 		t.Fatal("origenes debe ignorar valores inválidos")
+	}
+}
+
+func puertoLibre(t *testing.T) string {
+	t.Helper()
+	l, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	_, p, _ := net.SplitHostPort(l.Addr().String())
+	return p
+}
+
+func TestEjecutarSirveYSeApaga(t *testing.T) {
+	port := puertoLibre(t)
+	vars := map[string]string{"PORT": port, "CONFIG_PATH": filepath.Join(t.TempDir(), "no-existe.json")}
+	embebidos := fstest.MapFS{"dist/index.html": dist["index.html"], "dist/config.json": dist["config.json"]}
+	ctx, cancel := context.WithCancel(context.Background())
+	fin := make(chan error, 1)
+	go func() { fin <- ejecutar(ctx, func(k string) string { return vars[k] }, embebidos) }()
+	listo := false
+	for i := 0; i < 50 && !listo; i++ {
+		listo = salud(port) == 0
+		if !listo {
+			time.Sleep(50 * time.Millisecond)
+		}
+	}
+	if !listo {
+		cancel()
+		t.Fatal("no arrancó")
+	}
+	cancel()
+	if err := <-fin; err != nil {
+		t.Fatal(err)
+	}
+	if salud(port) != 1 {
+		t.Fatal("debió apagarse al cancelar el contexto")
+	}
+}
+
+func TestEjecutarErrores(t *testing.T) {
+	ctx := context.Background()
+	if err := ejecutar(ctx, func(k string) string { return map[string]string{"PORT": "-1"}[k] }, dist); err == nil {
+		t.Fatal("puerto inválido debió fallar")
 	}
 }
 

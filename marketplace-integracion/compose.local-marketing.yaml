@@ -1,0 +1,42 @@
+# Solo local: vitrina comercial de la célula A (catálogo de 120 productos + frontend) en 8080/8081 (límite acordado: 8086).
+name: mercado-marketing
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: mercado
+      POSTGRES_PASSWORD: mercado-local
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mercado"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  servicio-catalogo:
+    build:
+      context: ../servicio-catalogo
+    image: servicio-catalogo:marketing
+    environment:
+      CORS_ORIGEN: http://localhost:8080
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: postgres
+      PGUSER: mercado
+      PGPASSWORD: mercado-local
+      PGSSLMODE: disable
+      CATALOGO_ESQUEMA: catalogo
+      MIGRAR_AL_INICIAR: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8081:8080"
+  frontend:
+    build:
+      context: ../marketplace-frontend
+    image: marketplace-frontend:marketing
+    environment:
+      CONFIG_PATH: /config/config.json
+    volumes:
+      - ./frontend/config.local-marketing.json:/config/config.json:ro
+    ports:
+      - "127.0.0.1:8080:8080"

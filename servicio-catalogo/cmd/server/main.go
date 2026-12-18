@@ -99,7 +99,7 @@ func salud(port string) int {
 func armarRepositorio(ctx context.Context, env func(string) string, log *slog.Logger) (ports.RepositorioProductos, func(context.Context) error, func(), error) {
 	if env("PGHOST") == "" {
 		log.Warn("PGHOST vacío: se usa el repositorio en memoria (solo desarrollo)")
-		return memoria.Nuevo(memoria.DatosIniciales()), nil, func() {}, nil
+		return memoria.Nuevo(append(memoria.DatosIniciales(), memoria.DatosAmpliados()...)), nil, func() {}, nil
 	}
 	esquema := env("CATALOGO_ESQUEMA")
 	if esquema == "" {

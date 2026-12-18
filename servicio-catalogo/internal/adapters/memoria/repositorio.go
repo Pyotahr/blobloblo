@@ -24,9 +24,9 @@ type Repositorio struct {
 func DatosIniciales() []domain.Producto {
 	t := time.Date(2026, 12, 5, 12, 0, 0, 0, time.UTC)
 	return []domain.Producto{
-		{ID: "p-001", Nombre: "Botella deportiva", Descripcion: "Botella 750 ml", Precio: 9990, Moneda: domain.MonedaCLP, ActualizadoEn: t},
-		{ID: "p-002", Nombre: "Polera técnica", Descripcion: "Polera de secado rápido", Precio: 14990, Moneda: domain.MonedaCLP, ActualizadoEn: t},
-		{ID: "p-003", Nombre: "Gorro de lana", Descripcion: "Gorro térmico", Precio: 5990, Moneda: domain.MonedaCLP, ActualizadoEn: t},
+		{ID: "p-001", Nombre: "Botella deportiva", Descripcion: "Botella 750 ml", Precio: 9990, Moneda: domain.MonedaCLP, ActualizadoEn: t, Categoria: "Deportes y outdoor"},
+		{ID: "p-002", Nombre: "Polera técnica", Descripcion: "Polera de secado rápido", Precio: 14990, Moneda: domain.MonedaCLP, ActualizadoEn: t, Categoria: "Vestuario"},
+		{ID: "p-003", Nombre: "Gorro de lana", Descripcion: "Gorro térmico", Precio: 5990, Moneda: domain.MonedaCLP, ActualizadoEn: t, Categoria: "Accesorios"},
 	}
 }
 

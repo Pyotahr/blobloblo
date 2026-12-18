@@ -1,0 +1,6 @@
+Ejecución de escenarios · célula A · 2026-12-13T10:24:19.337Z
+Commit: c7546c2417d8e1a5a5c67f0f220b42e2c41d6e67
+Docker 29.4.2
+Docker Compose version v5.1.3
+Chrome: /usr/bin/google-chrome · Go: go version go1.27.5 linux/amd64 · Node: v24.22.3
+Fin: 2026-12-13T10:26:13.621Z

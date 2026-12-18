@@ -1,0 +1,51 @@
+# 2026-12-13T10:25:35.536Z postgres detenido
+# 2026-12-13T10:25:35.551Z  GET http://localhost:8081/ready
+HTTP/1.1 503 Service Unavailable
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: 994ff4ee-080d-47d2-bd65-e4fc5ec2d66b
+X-Frame-Options: DENY
+Date: Sun, 13 Dec 2026 10:25:35 GMT
+Content-Length: 22
+
+{"estado":"no_listo"}
+
+
+# 2026-12-13T10:25:35.583Z  GET http://localhost:8081/api/v1/productos/p-001
+HTTP/1.1 503 Service Unavailable
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: 18236b8f-dd0c-4590-bf84-83ab5c95be88
+X-Frame-Options: DENY
+Date: Sun, 13 Dec 2026 10:25:35 GMT
+Content-Length: 147
+
+{"codigo":"CATALOGO_NO_DISPONIBLE","mensaje":"catálogo no disponible, intente más tarde","correlationId":"18236b8f-dd0c-4590-bf84-83ab5c95be88"}
+
+
+# 2026-12-13T10:25:35.800Z postgres iniciado
+# 2026-12-13T10:25:36.103Z  GET http://localhost:8081/api/v1/productos/p-001
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: 158b37a5-aba1-48c5-8370-5b8c66fafbb5
+X-Frame-Options: DENY
+Date: Sun, 13 Dec 2026 10:25:36 GMT
+Content-Length: 143
+
+{"id":"p-001","nombre":"Botella deportiva","descripcion":"Botella 750 ml","precio":9990,"moneda":"CLP","actualizadoEn":"2026-12-13T10:25:34Z"}
+
+
+servicio-catalogo: 2026-12-13T10:25:11.431599542Z reinicios=0 -> 2026-12-13T10:25:11.431599542Z reinicios=0

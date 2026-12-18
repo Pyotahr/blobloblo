@@ -36,6 +36,8 @@ type productoJSON struct {
 	Precio        int64  `json:"precio"`
 	Moneda        string `json:"moneda"`
 	ActualizadoEn string `json:"actualizadoEn"`
+	// Categoria es opcional y aditiva: los consumidores que no la conocen la ignoran.
+	Categoria string `json:"categoria,omitempty"`
 }
 
 type errorJSON struct {
@@ -49,6 +51,8 @@ const (
 	msgIDInvalido   = "id con formato inválido"
 	msgNoEncontrado = "no existe el producto indicado"
 	msgNoDisponible = "catálogo no disponible, intente más tarde"
+	msgSinRuta      = "no existe la ruta indicada"
+	msgMetodo       = "método no permitido, la API del catálogo es de solo lectura"
 )
 
 type claveCorrelacion struct{}
@@ -83,6 +87,12 @@ func NewHandler(cfg Config) http.Handler {
 	mux.HandleFunc("GET /ready", h.ready)
 	mux.HandleFunc("GET /api/v1/productos", h.listar)
 	mux.HandleFunc("GET /api/v1/productos/{id}", h.obtener)
+	// Sin estos patrones, ServeMux respondería 404/405 en texto plano, sin el formato común de error.
+	// Las rutas conocidas con otro método dan 405; GET tiene precedencia por ser más específico.
+	for _, ruta := range []string{"/health", "/ready", "/api/v1/productos", "/api/v1/productos/{id}"} {
+		mux.HandleFunc(ruta, h.metodoNoPermitido)
+	}
+	mux.HandleFunc("/", h.rutaDesconocida)
 	return h.middleware(mux)
 }
 
@@ -163,7 +173,7 @@ func (h *handler) error(w http.ResponseWriter, r *http.Request, err error) {
 }
 
 func aJSON(p domain.Producto) productoJSON {
-	return productoJSON{p.ID, p.Nombre, p.Descripcion, p.Precio, p.Moneda, p.ActualizadoEn.UTC().Format(time.RFC3339)}
+	return productoJSON{p.ID, p.Nombre, p.Descripcion, p.Precio, p.Moneda, p.ActualizadoEn.UTC().Format(time.RFC3339), p.Categoria}
 }
 
 func (h *handler) listar(w http.ResponseWriter, r *http.Request) {
@@ -186,6 +196,15 @@ func (h *handler) obtener(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	escribir(w, http.StatusOK, aJSON(p))
+}
+
+func (h *handler) rutaDesconocida(w http.ResponseWriter, r *http.Request) {
+	escribir(w, http.StatusNotFound, errorJSON{"NO_ENCONTRADO", msgSinRuta, correlacion(r)})
+}
+
+func (h *handler) metodoNoPermitido(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Allow", "GET, HEAD, OPTIONS")
+	escribir(w, http.StatusMethodNotAllowed, errorJSON{"METODO_NO_PERMITIDO", msgMetodo, correlacion(r)})
 }
 
 func (h *handler) health(w http.ResponseWriter, _ *http.Request) {

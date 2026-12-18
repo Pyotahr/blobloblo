@@ -1,0 +1,21 @@
+# Excepción temporal y acotada: CVE-2026-38755 en busybox 1.38.0-r13.
+# Alpine la corrigió justo en esa versión (https://secdb.alpinelinux.org/v3.25/main.json), pero la base
+# de Grype del 17-dic-2026 aún no registra la corrección y la informa igual.
+# La regla exige la versión exacta: una imagen con busybox anterior (vulnerable) sigue fallando.
+# Quitar este archivo cuando Grype deje de informarla. Detalle: evidencias/hito-2/celula-a/seguridad.md
+ignore:
+  - vulnerability: CVE-2026-38755
+    package:
+      name: busybox
+      version: 1.38.0-r13
+      type: apk
+  - vulnerability: CVE-2026-38755
+    package:
+      name: busybox-binsh
+      version: 1.38.0-r13
+      type: apk
+  - vulnerability: CVE-2026-38755
+    package:
+      name: ssl_client
+      version: 1.38.0-r13
+      type: apk

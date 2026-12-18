@@ -17,9 +17,37 @@ test('rutas desconocidas o parámetros peligrosos van a no-encontrada', () => {
   assert.equal(resolver('').id, 'catalogo')
 })
 
+test('el id de producto sigue el patrón del contrato de A ([A-Za-z0-9-]{1,40})', () => {
+  for (const r of ['/producto/p.1', '/producto/p_1', '/producto/p~1', `/producto/${'a'.repeat(41)}`]) {
+    assert.equal(resolver(r).id, 'no-encontrada', r)
+  }
+  assert.deepEqual(resolver(`/producto/${'a'.repeat(40)}`), { id: 'producto', params: { id: 'a'.repeat(40) } })
+  assert.deepEqual(resolver('/producto/P-120'), { id: 'producto', params: { id: 'P-120' } })
+  // Los demás parámetros conservan la regla general (p. ej. seguimiento admite puntos).
+  assert.equal(resolver('/seguimiento/a.b').id, 'seguimiento')
+})
+
 test('construir codifica parámetros y rechaza ids desconocidos', () => {
   assert.equal(construir('producto', { id: 'p-001' }), '/producto/p-001')
   assert.equal(construir('seguimiento', { pedidoId: 'a b' }), '/seguimiento/a%20b')
   assert.equal(construir('catalogo'), '/')
   assert.throws(() => construir('x'))
+})
+
+test('páginas informativas de la barra lateral', () => {
+  assert.deepEqual(resolver('/como-comprar'), { id: 'como-comprar', params: {} })
+  assert.equal(resolver('/acerca').id, 'no-encontrada')
+  assert.equal(resolver('/mis-pedidos').id, 'no-encontrada')
+  assert.deepEqual(resolver('/seguimiento'), { id: 'buscar-pedido', params: {} })
+  assert.deepEqual(resolver('/seguimiento/'), { id: 'buscar-pedido', params: {} })
+  assert.equal(construir('buscar-pedido'), '/seguimiento')
+  assert.equal(construir('como-comprar'), '/como-comprar')
+  assert.equal(resolver('/como-comprar/x').id, 'no-encontrada')
+})
+
+test('solo existe la ayuda; sin páginas que el Hito 1 no asigna a ninguna célula', () => {
+  assert.deepEqual(resolver('/ayuda'), { id: 'ayuda', params: {} })
+  for (const id of ['medios-de-pago', 'envios', 'compra-protegida', 'devoluciones', 'legal/terminos']) {
+    assert.equal(resolver(`/${id}`).id, 'no-encontrada', id)
+  }
 })

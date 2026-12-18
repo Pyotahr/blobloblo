@@ -3,8 +3,15 @@
 
 export const rutas = [
   { id: 'catalogo', patron: '/', titulo: 'Catálogo' },
-  { id: 'producto', patron: '/producto/:id', titulo: 'Producto' },
+  // El id sigue el patrón del contrato de A (openapi.yaml): un id que el catálogo rechazaría con 400 es «no encontrada».
+  { id: 'producto', patron: '/producto/:id', titulo: 'Producto', params: { id: /^[A-Za-z0-9-]{1,40}$/ } },
+  { id: 'buscar-pedido', patron: '/seguimiento', titulo: 'Seguimiento' },
   { id: 'seguimiento', patron: '/seguimiento/:pedidoId', titulo: 'Seguimiento' },
+  // Páginas informativas de la barra lateral (célula A), sin llamadas a APIs.
+  { id: 'como-comprar', patron: '/como-comprar', titulo: 'Cómo comprar' },
+  // Preguntas frecuentes (célula A): solo respuestas respaldadas por el Hito 1. «Sobre este sitio» es un modal del pie.
+  // Sin páginas de envíos, medios de pago, Compra Protegida ni devoluciones: el Hito 1 no las asigna a ninguna célula.
+  { id: 'ayuda', patron: '/ayuda', titulo: 'Preguntas frecuentes' },
 ]
 
 const segmentoSeguro = /^[A-Za-z0-9._~-]{1,64}$/
@@ -22,8 +29,9 @@ export function resolver(ruta) {
       if (esperado[i].startsWith(':')) {
         let valor
         try { valor = decodeURIComponent(partes[i]) } catch { ok = false; break }
-        if (!segmentoSeguro.test(valor)) { ok = false; break }
-        params[esperado[i].slice(1)] = valor
+        const nombre = esperado[i].slice(1)
+        if (!(r.params?.[nombre] ?? segmentoSeguro).test(valor)) { ok = false; break }
+        params[nombre] = valor
       } else if (esperado[i] !== partes[i]) { ok = false; break }
     }
     if (ok) return { id: r.id, params }

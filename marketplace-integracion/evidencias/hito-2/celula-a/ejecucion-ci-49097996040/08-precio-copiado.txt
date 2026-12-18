@@ -1,0 +1,14 @@
+go: downloading github.com/jackc/pgx/v5 v5.13.0
+go: downloading github.com/jackc/puddle/v2 v2.2.3
+go: downloading github.com/jackc/pgpassfile v1.0.0
+go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+go: downloading golang.org/x/text v0.41.0
+go: downloading golang.org/x/sync v0.22.0
+[OK ] 1. B crea pedido p-001 × 2 -> creado, precio copiado 9990, total 19980
+[OK ] 2. A cambia el precio de p-001 a 12990 en la base
+[OK ] 3. El catálogo ya publica 12990 (status 200)
+[OK ] 4. El pedido ya creado conserva 9990 (no consulta de nuevo a A)
+[OK ] 5. Un pedido nuevo copia el precio vigente 12990
+[OK ] 6. p-999 -> 404: B responde 422 PRODUCTO_NO_ENCONTRADO y NO crea el pedido
+[OK ] 7. id mal formado -> 400 ID_INVALIDO (B no reintenta)
+[OK ] 8. Se restaura p-001 a 9990

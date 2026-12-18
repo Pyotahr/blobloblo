@@ -1,0 +1,16 @@
+# 2026-12-13T10:25:17.265Z  GET http://localhost:8081/api/v1/productos/p-999
+HTTP/1.1 404 Not Found
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Content-Type: application/json
+Referrer-Policy: no-referrer
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Correlation-Id: fb884f57-f836-449b-a5a5-2d319ac2bf49
+X-Frame-Options: DENY
+Date: Sun, 13 Dec 2026 10:25:17 GMT
+Content-Length: 125
+
+{"codigo":"NO_ENCONTRADO","mensaje":"no existe el producto indicado","correlationId":"fb884f57-f836-449b-a5a5-2d319ac2bf49"}
+
+

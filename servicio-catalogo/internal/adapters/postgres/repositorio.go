@@ -60,11 +60,11 @@ func (r *Repositorio) Cerrar() { r.pool.Close() }
 // Listo comprueba la conexión (lo usa /ready).
 func (r *Repositorio) Listo(ctx context.Context) error { return r.pool.Ping(ctx) }
 
-const columnas = "id, nombre, descripcion, precio, moneda, actualizado_en"
+const columnas = "id, nombre, descripcion, precio, moneda, actualizado_en, categoria"
 
 func escanear(row pgx.Row) (domain.Producto, error) {
 	var p domain.Producto
-	err := row.Scan(&p.ID, &p.Nombre, &p.Descripcion, &p.Precio, &p.Moneda, &p.ActualizadoEn)
+	err := row.Scan(&p.ID, &p.Nombre, &p.Descripcion, &p.Precio, &p.Moneda, &p.ActualizadoEn, &p.Categoria)
 	return p, err
 }
 
