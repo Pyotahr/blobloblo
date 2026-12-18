@@ -14,10 +14,35 @@ import (
 )
 
 var dist = fstest.MapFS{
-	"index.html":      {Data: []byte("<!doctype html><div id=root></div>")},
-	"config.json":     {Data: []byte(`{"catalogo":"http://localhost:8081","pedidos":"http://localhost:8082"}`)},
-	"assets/app-1.js": {Data: []byte("console.log(1)")},
-	"favicon.svg":     {Data: []byte("<svg/>")},
+	"index.html":               {Data: []byte("<!doctype html><div id=root></div>")},
+	"config.json":              {Data: []byte(`{"catalogo":"http://localhost:8081","pedidos":"http://localhost:8082"}`)},
+	"assets/app-1.js":          {Data: []byte("console.log(1)")},
+	"favicon.svg":              {Data: []byte("<svg/>")},
+	"productos/p-001/foto.jpg": {Data: []byte("jpg")},
+}
+
+// Las carpetas del build nunca se listan: se responden como rutas del cliente (index.html).
+func TestCarpetasNoSeListan(t *testing.T) {
+	h := nuevoHandler(dist, "")
+	for _, ruta := range []string{"/assets", "/assets/", "/productos", "/productos/", "/productos/p-001/"} {
+		res := get(h, ruta)
+		cuerpo := res.Body.String()
+		if strings.Contains(cuerpo, "<a href") || strings.Contains(cuerpo, "foto.jpg") || strings.Contains(cuerpo, "app-1.js") {
+			t.Errorf("%s lista la carpeta: %d %q", ruta, res.Code, cuerpo)
+		}
+		if res.Code >= 300 && res.Code < 400 {
+			t.Errorf("%s redirige (%d): FileServer no debe atender carpetas", ruta, res.Code)
+		}
+	}
+	// Las carpetas se tratan como rutas del cliente: index.html, sin listado.
+	for _, ruta := range []string{"/assets/", "/productos/"} {
+		if res := get(h, ruta); res.Code != 200 || !strings.Contains(res.Body.String(), "id=root") {
+			t.Errorf("%s debe responder index.html: %d", ruta, res.Code)
+		}
+	}
+	if res := get(h, "/productos/p-001/foto.jpg"); res.Code != 200 || res.Body.String() != "jpg" {
+		t.Errorf("foto: %d", res.Code)
+	}
 }
 
 func get(h http.Handler, ruta string) *httptest.ResponseRecorder {

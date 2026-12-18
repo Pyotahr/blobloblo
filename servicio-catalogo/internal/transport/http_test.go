@@ -156,11 +156,38 @@ func TestCORS(t *testing.T) {
 
 func TestRutasDesconocidas(t *testing.T) {
 	h := servidor(memoria.Nuevo(nil), nil)
-	if res := pedir(h, "GET", "/pedidos", nil); res.Code != 404 {
-		t.Fatalf("ruta ajena: %d", res.Code)
+	casos := []struct {
+		metodo, ruta string
+		estado       int
+		codigo       string
+	}{
+		{"GET", "/pedidos", 404, "NO_ENCONTRADO"},
+		{"GET", "/api/v1/otra", 404, "NO_ENCONTRADO"},
+		{"GET", "/api/v1/productos/p-001/extra", 404, "NO_ENCONTRADO"},
+		{"POST", "/api/v1/productos", 405, "METODO_NO_PERMITIDO"},
+		{"DELETE", "/api/v1/productos/p-001", 405, "METODO_NO_PERMITIDO"},
+		{"PUT", "/ready", 405, "METODO_NO_PERMITIDO"},
 	}
-	if res := pedir(h, "POST", "/api/v1/productos", nil); res.Code != 405 {
-		t.Fatalf("escritura no permitida: %d", res.Code)
+	for _, c := range casos {
+		res := pedir(h, c.metodo, c.ruta, map[string]string{"X-Correlation-ID": "cid-1"})
+		if res.Code != c.estado {
+			t.Errorf("%s %s: %d, se esperaba %d", c.metodo, c.ruta, res.Code, c.estado)
+			continue
+		}
+		if ct := res.Header().Get("Content-Type"); ct != "application/json" {
+			t.Errorf("%s %s: Content-Type %q", c.metodo, c.ruta, ct)
+		}
+		e := decodificar[errorJSON](t, res)
+		if e.Codigo != c.codigo || e.Mensaje == "" || e.CorrelationID != "cid-1" {
+			t.Errorf("%s %s: cuerpo %+v", c.metodo, c.ruta, e)
+		}
+		if c.estado == 405 && res.Header().Get("Allow") != "GET, HEAD, OPTIONS" {
+			t.Errorf("%s %s: Allow %q", c.metodo, c.ruta, res.Header().Get("Allow"))
+		}
+	}
+	// Las rutas válidas siguen respondiendo con su handler (GET y HEAD).
+	if res := pedir(h, "HEAD", "/health", nil); res.Code != 200 {
+		t.Fatalf("HEAD /health: %d", res.Code)
 	}
 }
 

@@ -142,10 +142,14 @@ func nuevoHandler(files fs.FS, configPath string) http.Handler {
 		case limpia == "/" || limpia == "/index.html":
 			servirIndex(w, r, index)
 		case strings.HasPrefix(limpia, "/assets/"):
+			if !esArchivo(files, limpia) {
+				http.NotFound(w, r)
+				return
+			}
 			h.Set("Cache-Control", "public, max-age=31536000, immutable")
 			static.ServeHTTP(w, r)
 		default:
-			if _, err := fs.Stat(files, strings.TrimPrefix(limpia, "/")); err == nil {
+			if esArchivo(files, limpia) {
 				static.ServeHTTP(w, r)
 				return
 			}
@@ -157,6 +161,13 @@ func nuevoHandler(files fs.FS, configPath string) http.Handler {
 			servirIndex(w, r, index)
 		}
 	})
+}
+
+// esArchivo dice si la ruta es un archivo del build. Las carpetas quedan fuera a propósito:
+// http.FileServer listaría su contenido (p. ej. /productos/ o /assets/).
+func esArchivo(files fs.FS, limpia string) bool {
+	st, err := fs.Stat(files, strings.TrimPrefix(limpia, "/"))
+	return err == nil && !st.IsDir()
 }
 
 // servirIndex entrega el index.html incrustado en el build (contenido fijo, sin datos del cliente).

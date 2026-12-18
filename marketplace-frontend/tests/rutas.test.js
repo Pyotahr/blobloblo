@@ -17,6 +17,16 @@ test('rutas desconocidas o parámetros peligrosos van a no-encontrada', () => {
   assert.equal(resolver('').id, 'catalogo')
 })
 
+test('el id de producto sigue el patrón del contrato de A ([A-Za-z0-9-]{1,40})', () => {
+  for (const r of ['/producto/p.1', '/producto/p_1', '/producto/p~1', `/producto/${'a'.repeat(41)}`]) {
+    assert.equal(resolver(r).id, 'no-encontrada', r)
+  }
+  assert.deepEqual(resolver(`/producto/${'a'.repeat(40)}`), { id: 'producto', params: { id: 'a'.repeat(40) } })
+  assert.deepEqual(resolver('/producto/P-120'), { id: 'producto', params: { id: 'P-120' } })
+  // Los demás parámetros conservan la regla general (p. ej. seguimiento admite puntos).
+  assert.equal(resolver('/seguimiento/a.b').id, 'seguimiento')
+})
+
 test('construir codifica parámetros y rechaza ids desconocidos', () => {
   assert.equal(construir('producto', { id: 'p-001' }), '/producto/p-001')
   assert.equal(construir('seguimiento', { pedidoId: 'a b' }), '/seguimiento/a%20b')
