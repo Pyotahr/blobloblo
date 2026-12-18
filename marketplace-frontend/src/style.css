@@ -636,3 +636,11 @@ main{max-width:none;margin:0;padding:0;min-width:0}
   .cabecera{position:relative}
   .galeria-principal .imagen-grande{width:100%;max-height:calc(100vh - 32px)}
 }
+
+/* Filtro de precio en teléfonos: botón para cerrar el panel e ir a los resultados (solo pantallas angostas) */
+.ver-resultados{display:none}
+#resultados{scroll-margin-top:calc(var(--alto-cabecera,96px) + 12px)}
+@media (max-width:860px){
+  .ver-resultados{display:block;width:100%;margin-top:12px;background:var(--acento);border-color:var(--acento);color:#fff;font-weight:600;padding:12px 14px;min-height:44px}
+  .ver-resultados:hover{background:var(--acento-oscuro)}
+}

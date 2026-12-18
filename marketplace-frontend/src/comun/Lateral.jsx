@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useCatalogo } from '../secciones/a-catalogo/datos.jsx'
-import { limitesValidos, parsePrecio, precioExtremos } from '../secciones/a-catalogo/filtros.js'
+import { filtrar, limitesValidos, ORDENES, parsePrecio, precioExtremos } from '../secciones/a-catalogo/filtros.js'
 import { conFiltros, RANGOS } from './consulta.js'
 import { EnlacePedidos } from './EnlacePedidos.jsx'
 import { Enlace, useRuta } from './navegacion.jsx'
@@ -22,6 +22,20 @@ export function Lateral() {
   const validos = limitesValidos({ min, max })
   const extremos = precioExtremos(resultado?.estado === 'exito' ? resultado.datos : [])
   const aplicar = (cambios) => navegar(conFiltros(query, cambios), { reemplazar: enCatalogo })
+  // Cuántos productos verá el cliente con los filtros actuales (mismo cálculo que la grilla del catálogo).
+  const cuantos = resultado?.estado === 'exito'
+    ? filtrar(resultado.datos, { texto: query.q ?? '', categoria: query.categoria ?? '', min, max, orden: ORDENES[query.orden] ? query.orden : 'destacados' }).length
+    : null
+  const verResultados = () => {
+    setAbierto(false)
+    if (!enCatalogo) navegar(conFiltros(query, {}))
+    requestAnimationFrame(() => {
+      // La cabecera es fija y su alto cambia según el ancho: se descuenta para que no tape el conteo.
+      const alto = document.querySelector('.cabecera')?.getBoundingClientRect().height ?? 0
+      document.documentElement.style.setProperty('--alto-cabecera', `${Math.ceil(alto)}px`)
+      document.getElementById('resultados')?.scrollIntoView({ block: 'start' })
+    })
+  }
 
   return <aside className={`lateral${abierto ? ' lateral-abierto' : ''}`} aria-label="Filtros e información">
     <button type="button" className="lateral-menu" aria-expanded={abierto} aria-controls="lateral-contenido" onClick={() => setAbierto((v) => !v)}>
@@ -31,22 +45,10 @@ export function Lateral() {
       <section className="lateral-bloque" aria-labelledby="titulo-precio">
         <h2 id="titulo-precio" className="lateral-grupo">Precio</h2>
         <div className="precio-manual">
-          <label className="precio-campo">
-            <span>Desde</span>
-            <span className="precio-caja"><span aria-hidden="true">$</span>
-              <input inputMode="numeric" autoComplete="off" value={miles(min)} placeholder={extremos.min !== null ? miles(extremos.min) : 'mínimo'}
-                aria-invalid={!validos} aria-describedby={validos ? undefined : 'precio-error'}
-                onChange={(e) => aplicar({ min: parsePrecio(e.target.value) })} />
-            </span>
-          </label>
-          <label className="precio-campo">
-            <span>Hasta</span>
-            <span className="precio-caja"><span aria-hidden="true">$</span>
-              <input inputMode="numeric" autoComplete="off" value={miles(max)} placeholder={extremos.max !== null ? miles(extremos.max) : 'máximo'}
-                aria-invalid={!validos} aria-describedby={validos ? undefined : 'precio-error'}
-                onChange={(e) => aplicar({ max: parsePrecio(e.target.value) })} />
-            </span>
-          </label>
+          <CampoPrecio etiqueta="Desde" valor={min} sugerido={extremos.min} respaldo="mínimo" validos={validos}
+            onCambio={(n) => aplicar({ min: n })} onListo={() => setAbierto(false)} />
+          <CampoPrecio etiqueta="Hasta" valor={max} sugerido={extremos.max} respaldo="máximo" validos={validos}
+            onCambio={(n) => aplicar({ max: n })} onListo={() => setAbierto(false)} />
         </div>
         {!validos && <p id="precio-error" className="precio-error" role="alert">«Desde» es mayor que «Hasta». Mientras tanto no se filtra por precio.</p>}
         <ul className="rangos">
@@ -58,6 +60,10 @@ export function Lateral() {
           })}
         </ul>
         {(min !== null || max !== null) && <button type="button" className="boton-suave precio-limpiar" onClick={() => aplicar({ min: null, max: null })}>Quitar filtro de precio</button>}
+        {/* Solo en pantallas angostas (CSS): el panel tapa la grilla, así que este botón lo cierra y lleva a los resultados. */}
+        {cuantos !== null && <button type="button" className="ver-resultados" onClick={verResultados}>
+          Ver {cuantos} {cuantos === 1 ? 'producto' : 'productos'}
+        </button>}
       </section>
 
       <nav className="lateral-bloque" aria-label="Mis compras">
@@ -71,4 +77,24 @@ export function Lateral() {
       </nav>
     </div>
   </aside>
+}
+
+// CampoPrecio: mientras se escribe guarda solo los dígitos tal cual (sin punto de miles), para que el cursor no
+// salte y borrar funcione en teléfonos; el punto de miles se pone al salir de la casilla. «Listo» del teclado la cierra.
+function CampoPrecio({ etiqueta, valor, sugerido, respaldo, validos, onCambio, onListo }) {
+  const [texto, setTexto] = useState(null) // null = no se está editando: se muestra el valor de la URL formateado
+  // Si el valor cambió desde fuera (un atajo de rango, «Quitar filtro»), manda la URL y no lo escrito.
+  const editando = texto !== null && parsePrecio(texto) === valor
+  return <label className="precio-campo">
+    <span>{etiqueta}</span>
+    <span className="precio-caja"><span aria-hidden="true">$</span>
+      <input inputMode="numeric" pattern="[0-9]*" enterKeyHint="done" autoComplete="off"
+        value={editando ? texto : miles(valor)} placeholder={sugerido !== null ? miles(sugerido) : respaldo}
+        aria-invalid={!validos} aria-describedby={validos ? undefined : 'precio-error'}
+        onFocus={() => setTexto(valor === null ? '' : String(valor))}
+        onChange={(e) => { const solo = e.target.value.replace(/\D/g, '').slice(0, 9); setTexto(solo); onCambio(parsePrecio(solo)) }}
+        onBlur={() => setTexto(null)}
+        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); onListo() } }} />
+    </span>
+  </label>
 }

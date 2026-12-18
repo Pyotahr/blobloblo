@@ -66,7 +66,7 @@ function Listado({ productos, categoria, texto, orden, min, max }) {
   const config = useConfig()
   const { navegar } = useRuta()
   return <>
-    <p className="conteo" aria-live="polite">{visibles.length} {visibles.length === 1 ? 'producto' : 'productos'}{visibles.length > limite && ` · mostrando ${limite}`}</p>
+    <p id="resultados" className="conteo" aria-live="polite">{visibles.length} {visibles.length === 1 ? 'producto' : 'productos'}{visibles.length > limite && ` · mostrando ${limite}`}</p>
     {visibles.length === 0
       ? <div className="aviso sin-resultados"><p>No encontramos productos con esos filtros.</p>
           <p><Enlace a="/" className="boton-enlace">Quitar todos los filtros</Enlace></p></div>
