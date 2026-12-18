@@ -644,3 +644,14 @@ main{max-width:none;margin:0;padding:0;min-width:0}
   .ver-resultados{display:block;width:100%;margin-top:12px;background:var(--acento);border-color:var(--acento);color:#fff;font-weight:600;padding:12px 14px;min-height:44px}
   .ver-resultados:hover{background:var(--acento-oscuro)}
 }
+
+/* Pantalla de compra (ADR A-0004) */
+.boton-comprar{display:block;text-align:center;font-size:1.05rem;padding:12px 18px;min-height:44px}
+.compra-resumen{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;background:var(--superficie);border:1px solid var(--borde);border-radius:var(--radio);padding:14px;margin-bottom:16px}
+.compra-resumen p{margin:2px 0}
+.compra-foto{width:120px}
+.compra-nombre{font-weight:700;font-size:1.05rem}
+.compra-seguir{margin-top:16px}
+.compra-ficha{display:inline-flex;align-items:center;min-height:44px}
+.pendiente-compacto{padding:6px 10px;font-size:.8rem;margin:6px 0;border-width:1px}
+@media (max-width:560px){.compra-resumen{grid-template-columns:84px 1fr;gap:12px}.compra-foto{width:84px}}

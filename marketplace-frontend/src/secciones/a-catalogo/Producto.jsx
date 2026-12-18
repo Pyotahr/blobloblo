@@ -5,6 +5,7 @@ import { formatearPrecio } from '../../comun/formato.js'
 import { siguiente } from '../../comun/marketing.js'
 import { Enlace, useRuta } from '../../comun/navegacion.jsx'
 import { Ranura } from '../../comun/Ranura.jsx'
+import { construir } from '../../comun/rutas.js'
 import { usePedido } from '../../comun/usePedido.js'
 import { categoriaDe, SIN_CATEGORIA } from './filtros.js'
 import { FichaFantasma } from './Fantasmas.jsx'
@@ -17,7 +18,8 @@ const mensajes = {
 }
 
 
-// Detalle (célula A) con las ranuras de C (disponibilidad) y B (compra).
+// Detalle (célula A) con la ranura de C (disponibilidad) y el botón «Comprar» de A, que abre la pantalla
+// de compra /compra/:id donde B, C, D y E montan sus secciones (ADR A-0004).
 // Solo muestra campos del contrato de A (id, nombre, descripcion, precio, moneda, actualizadoEn) y la categoría
 // (mejora del Hito 2). Sin especificaciones, envíos, ofertas, medios de pago ni devoluciones: el Hito 1 no los asigna.
 export function Producto({ id }) {
@@ -51,7 +53,8 @@ export function Producto({ id }) {
               </div>
               {precio && <div className="bloque bloque-compra">
                 <h2 className="bloque-titulo">Comprar</h2>
-                <Ranura nombre="producto.compra" producto={p} config={config} navegar={navegar} />
+                <Enlace a={construir('compra', { id: p.id })} className="boton-enlace boton-comprar">Comprar</Enlace>
+                <p className="detalle">En el siguiente paso eliges la cantidad y confirmas. El precio queda fijo al crear el pedido.</p>
               </div>}
 
             </div>

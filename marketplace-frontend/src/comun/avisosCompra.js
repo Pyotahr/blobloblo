@@ -1,6 +1,6 @@
-// Canal entre la sección de compra (célula B) y la campana de la cabecera (célula A).
-// A solo muestra el aviso; quien lo dispara es B, al recibir 202 con el pedidoId
-// (Hito 1, §3.2.1 caso 6 y §6.2). La campana nunca inventa una compra: sin llamada de B, está vacía.
+// Canal entre la pantalla de compra y la campana de la cabecera (ambas de la célula A).
+// Lo dispara la pantalla de compra cuando B informa el 202 con alCrearPedido(pedidoId) (ADR A-0004;
+// antes lo llamaba B directamente). La campana nunca inventa una compra: sin pedido creado por B, está vacía.
 // El 202 significa pedido CREADO; la confirmación (CONFIRMADO o CANCELADO) se ve en el seguimiento.
 import { esPedidoId } from './pedidoId.js'
 
@@ -31,7 +31,7 @@ export function agregar(lista, aviso) {
   return [aviso, ...lista.filter((a) => a.pedidoId !== aviso.pedidoId)].slice(0, MAXIMO)
 }
 
-// avisarCompra: LA LLAMA LA CÉLULA B en su componente Compra, después del 202.
+// avisarCompra: la llama la pantalla de compra (A) al recibir alCrearPedido de B. B ya no necesita llamarla.
 // avisarCompra({ pedidoId, nombre: producto.nombre }) → true si el aviso es válido.
 export function avisarCompra({ pedidoId, nombre } = {}, storage) {
   const aviso = { pedidoId: typeof pedidoId === 'string' ? pedidoId.trim().toLowerCase() : pedidoId, nombre: typeof nombre === 'string' ? nombre.trim().slice(0, 120) : nombre, en: new Date().toISOString() }

@@ -12,7 +12,7 @@ const pasos = [
   },
   {
     id: 'compra', titulo: 'Compra',
-    texto: 'Aprieta «Comprar» en la ficha. El precio queda fijo en ese momento, aunque después cambie.',
+    texto: 'Aprieta «Comprar» en la ficha, elige la cantidad y confirma. Ahí mismo ves el estado del pedido y el resultado del pago. El precio queda fijo al crear el pedido, aunque después cambie.',
     dentro: 'Pedidos (célula B) crea el pedido y coordina la compra: reserva el stock con Inventario (C) y cobra con Pagos (D). Si el pago se rechaza, libera la reserva y el pedido se cancela.',
     icono: <><path d="M5 8h14l-1.5 11a2 2 0 0 1-2 1.7h-7A2 2 0 0 1 6.5 19z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></>,
   },

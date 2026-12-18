@@ -8,9 +8,14 @@ import * as despacho from './e-despacho-notificaciones/index.jsx' // ← célula
 export const componentes = {
   'catalogo.disponibilidad': inventario.DisponibilidadTarjeta, // ← célula C
   'producto.disponibilidad': inventario.Disponibilidad, //       ← célula C
-  'producto.compra': pedidos.Compra, //                          ← célula B
+  'compra.disponibilidad': inventario.Disponibilidad, //         ← célula C
+  'compra.pedido': pedidos.Compra, //                            ← célula B
+  'compra.estado': pedidos.EstadoPedido, //                      ← célula B
+  'compra.pago': pagos.ResultadoPago, //                         ← célula D
+  'compra.avisos': despacho.Notificaciones, //                   ← célula E
   'seguimiento.pedido': pedidos.EstadoPedido, //                 ← célula B
   'seguimiento.pago': pagos.ResultadoPago, //                    ← célula D
   'seguimiento.despacho': despacho.EstadoDespacho, //            ← célula E
   'seguimiento.notificaciones': despacho.Notificaciones, //      ← célula E
+  'campana.avisos': despacho.AvisoCampana, //                    ← célula E
 }

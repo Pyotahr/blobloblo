@@ -27,11 +27,11 @@ No hay variables `VITE_*`: las URL son públicas y viven en `config.json`, que n
 | Ruta | Contenido |
 |---|---|
 | `src/comun/` | Estructura común (A): rutas, `config.json`, cliente HTTP de 5 s, estados de pantalla, ranuras |
-| `src/secciones/a-catalogo/` | Catálogo, detalle de producto y estructura de seguimiento (A) |
+| `src/secciones/a-catalogo/` | Catálogo, detalle de producto y estructura de las pantallas de compra y seguimiento (A) |
 | `src/secciones/{b,c,d,e}-*/` | Espacios de cada célula |
 | `server/main.go` | Servidor estático: respaldo de rutas a `index.html`, `config.json` desde disco y CSP |
 
-Rutas: `/`, `/producto/:id`, `/seguimiento/:pedidoId` y 404 ([ADR A-0002](../marketplace-integracion/decisiones/A-0002-estrategia-de-rutas.md)).
+Rutas: `/`, `/producto/:id`, `/compra/:id`, `/seguimiento/:pedidoId` y 404 ([ADR A-0002](../marketplace-integracion/decisiones/A-0002-estrategia-de-rutas.md) y [A-0004](../marketplace-integracion/decisiones/A-0004-pantalla-de-compra.md)).
 
 ## Pipeline
 

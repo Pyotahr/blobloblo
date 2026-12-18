@@ -8,7 +8,8 @@
 import React from 'react'
 import { Pendiente } from '../Pendiente.jsx'
 
-// TODO(célula D) · ranura seguimiento.pago · página /seguimiento/:pedidoId
+// TODO(célula D) · ranuras seguimiento.pago (/seguimiento/:pedidoId) y compra.pago (/compra/:id)
+// En la pantalla de compra se muestra justo después de crear el pedido: el mismo componente, solo consulta.
 // Recibe: pedidoId, config, navegar. Lo que pide el Hito 1:
 //  - Solo consulta: el frontend nunca cobra ni revierte (§1.4 «B; Frontend (solo consulta)»).
 //  - GET {config.pagos}/api/v1/pagos?pedidoId={pedidoId} (§3.2.4).

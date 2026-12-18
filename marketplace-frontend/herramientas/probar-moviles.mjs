@@ -20,7 +20,7 @@ const FORMATOS = [
   ['768x1024 tableta', 768, 1024, 2],
 ]
 const PEDIDO = '3f2b8c1e-5a4d-4c6b-9e7f-1a2b3c4d5e6f'
-const RUTAS = ['/', '/?categoria=Calzado', '/?q=zzzz', '/producto/p-020', '/producto/p-999', '/seguimiento', `/seguimiento/${PEDIDO}`, '/como-comprar', '/ayuda', '/no-existe']
+const RUTAS = ['/', '/?categoria=Calzado', '/?q=zzzz', '/producto/p-020', '/producto/p-999', '/compra/p-020', '/seguimiento', `/seguimiento/${PEDIDO}`, '/como-comprar', '/ayuda', '/no-existe']
 
 const opcion = (nombre, defecto) => { const i = process.argv.indexOf(nombre); return i > 0 ? process.argv[i + 1] : defecto }
 const BASE = opcion('--url', 'http://localhost:8080').replace(/\/$/, '')
@@ -150,6 +150,11 @@ try {
       await tocar('.galeria-siguiente')
       await exigir(`document.querySelector('.galeria-principal img').src !== ${JSON.stringify(antes)}`, 'la galería no avanza')
     })
+    await paso('comprar', async () => {
+      await ir('/producto/p-020')
+      await tocar('.boton-comprar', 'Comprar')
+      await exigir(`location.pathname === '/compra/p-020' && document.querySelectorAll('.compra-pasos .paso').length === 5`, 'el botón no abre la pantalla de compra con sus cinco pasos')
+    })
     await paso('campana', async () => { await ir('/'); await tocar('.campana-boton'); await exigir(`!!document.querySelector('#panel-compras')`, 'el panel no abre') })
     await paso('seguimiento', async () => {
       await ir('/seguimiento')
@@ -165,7 +170,7 @@ try {
     })
     for (const e of new Set(errores)) problemas.push(`JavaScript: ${e}`)
     fallas += problemas.length
-    console.log(`${problemas.length ? '✖' : '✔'} ${formato}: ${RUTAS.length} rutas y 9 acciones${problemas.length ? `, ${problemas.length} problemas` : ''}`)
+    console.log(`${problemas.length ? '✖' : '✔'} ${formato}: ${RUTAS.length} rutas y 10 acciones${problemas.length ? `, ${problemas.length} problemas` : ''}`)
     for (const x of problemas) console.log('    ' + x)
   }
   await cdp('Browser.close').catch(() => {})

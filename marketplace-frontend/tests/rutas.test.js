@@ -27,6 +27,15 @@ test('el id de producto sigue el patrón del contrato de A ([A-Za-z0-9-]{1,40})'
   assert.equal(resolver('/seguimiento/a.b').id, 'seguimiento')
 })
 
+test('la pantalla de compra usa el mismo patrón de id que la ficha (ADR A-0004)', () => {
+  assert.deepEqual(resolver('/compra/p-001'), { id: 'compra', params: { id: 'p-001' } })
+  assert.deepEqual(resolver('/compra/p-001?pedido=7f3c9a10-2b4e-4d61-9a0f-1c2d3e4f5a6b'), { id: 'compra', params: { id: 'p-001' } })
+  for (const r of ['/compra', '/compra/p.1', `/compra/${'a'.repeat(41)}`, '/compra/p-001/extra']) {
+    assert.equal(resolver(r).id, 'no-encontrada', r)
+  }
+  assert.equal(construir('compra', { id: 'p-001' }), '/compra/p-001')
+})
+
 test('construir codifica parámetros y rechaza ids desconocidos', () => {
   assert.equal(construir('producto', { id: 'p-001' }), '/producto/p-001')
   assert.equal(construir('seguimiento', { pedidoId: 'a b' }), '/seguimiento/a%20b')
