@@ -1,6 +1,6 @@
 # Decisión A-0002 · Rutas del frontend sin librería (History API)
 
-**Célula:** A · **Fecha:** 12-dic-2026 · **Estado:** aceptada en el borrador
+**Célula:** A · **Fecha:** 12-dic-2026 · **Estado:** aceptada en el borrador · **Ampliada por** [A-0004](A-0004-pantalla-de-compra.md) (ruta `/compra/:id`)
 
 Contexto y problema:
 El frontend común necesita cuatro rutas, acordadas en el C4 (Figura 4): `/`, `/producto/:id`, `/seguimiento/:pedidoId` y una página 404. Cada enlace debe poder abrirse en una pestaña nueva o recargarse. Las cinco células montan secciones sobre estas rutas, así que la elección afecta a todos.

@@ -21,10 +21,19 @@ export function EstadoDespacho(props) {
   return <Pendiente celula="E" que="Estado del despacho" {...props} />
 }
 
-// TODO(célula E) · ranura seguimiento.notificaciones · página /seguimiento/:pedidoId
+// TODO(célula E) · ranuras seguimiento.notificaciones (/seguimiento/:pedidoId) y compra.avisos (/compra/:id)
 // Recibe: pedidoId, config, navegar. Lo que pide el Hito 1:
 //  - GET {config.notificaciones}/api/v1/notificaciones?pedidoId={pedidoId} (§1.4, figura 9).
 //  - Avisos del pedido, p. ej. COMPRA_CONFIRMADA, COMPRA_CANCELADA, DESPACHO_CREADO (§3.2.5).
 export function Notificaciones(props) {
   return <Pendiente celula="E" que="Notificaciones" {...props} />
+}
+
+// TODO(célula E) · ranura campana.avisos · campana de la cabecera, bajo cada compra de la sesión (ADR A-0004)
+// Recibe: pedidoId, config y compacto (true). Lo que se espera:
+//  - El último aviso del pedido (p. ej. «Compra confirmada»), con la misma consulta de Notificaciones.
+//  - Una o dos líneas: el panel de la campana es angosto.
+//  - Sin aviso todavía o con E caído: no inventar un estado; mostrar «sin avisos» o «avisos no disponibles».
+export function AvisoCampana(props) {
+  return <Pendiente celula="E" que="Último aviso" {...props} />
 }

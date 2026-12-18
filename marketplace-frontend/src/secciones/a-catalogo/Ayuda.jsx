@@ -7,7 +7,7 @@ import { normalizar } from './filtros.js'
 const GRUPOS = [
   { titulo: 'Compras', preguntas: [
     // §6.2 y §3.2.1 caso 6 (sección de B)
-    ['¿Cómo compro un producto?', 'Entra a la ficha del producto y usa «Comprar». Al crearse el pedido se abre su seguimiento con el código del pedido.'],
+    ['¿Cómo compro un producto?', 'Entra a la ficha del producto y usa «Comprar». En la pantalla de compra eliges la cantidad y confirmas; al crearse el pedido ves ahí mismo su estado, el pago y los avisos, y la campana guarda el código para el seguimiento.'],
     // §3.2.1 caso 2
     ['¿El precio puede cambiar después de comprar?', 'No. El precio queda fijo al crear el pedido, aunque después cambie en el catálogo.'],
     // §3.2.2 caso 3

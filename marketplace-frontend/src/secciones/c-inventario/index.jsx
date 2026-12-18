@@ -20,7 +20,7 @@ export function DisponibilidadTarjeta(props) {
   return <Pendiente celula="C" que="Disponibilidad" {...props} />
 }
 
-// TODO(célula C) · ranura producto.disponibilidad · página /producto/:id
+// TODO(célula C) · ranuras producto.disponibilidad (/producto/:id) y compra.disponibilidad (/compra/:id)
 // Recibe: producto, config, navegar.
 export function Disponibilidad(props) {
   return <Pendiente celula="C" que="Disponibilidad" {...props} />

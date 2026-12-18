@@ -1,13 +1,16 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { comprasGuardadas, agregar, escucharCompras } from './avisosCompra.js'
 import { useCerrarFuera } from './desplegable.js'
+import { useConfig } from './configuracion.jsx'
 import { Enlace } from './navegacion.jsx'
+import { Ranura } from './Ranura.jsx'
 import { construir } from './rutas.js'
 
-// Campana de compras (célula A, cabecera). Solo muestra los pedidos que la sección de B avisó con
-// avisarCompra() tras el 202 (ver avisosCompra.js). Al llegar un aviso la campana suena (animación)
-// y se abre con el nombre del artículo y el código del pedido, copiable, para el seguimiento.
-// Los avisos de E (correo/SMS simulados) no van aquí: se muestran en el seguimiento (ranura seguimiento.notificaciones).
+// Campana de compras (célula A, cabecera). Muestra los pedidos creados en esta sesión: la pantalla de compra
+// avisa con avisarCompra() cuando B informa el 202 (ver avisosCompra.js). Al llegar un aviso la campana suena
+// (animación) y se abre con el nombre del artículo y el código del pedido, copiable, para el seguimiento.
+// Bajo cada compra va la ranura campana.avisos: ahí E muestra su último aviso (p. ej. «Compra confirmada»),
+// porque quien notifica la confirmación es E (ADR A-0004). A no infiere el resultado del pedido.
 export function Campana() {
   const [lista, setLista] = useState(() => comprasGuardadas())
   const [abierta, setAbierta] = useState(false)
@@ -48,6 +51,7 @@ export function Campana() {
 }
 
 function AvisoCompra({ compra, reciente, alSeguir }) {
+  const config = useConfig()
   const [copiado, setCopiado] = useState(false)
   const codigo = useRef(null)
   useEffect(() => {
@@ -73,6 +77,7 @@ function AvisoCompra({ compra, reciente, alSeguir }) {
       <button type="button" className="boton-suave campana-copiar" onClick={copiar} aria-label={`Copiar código ${compra.pedidoId}`}>{copiado ? 'Copiado ✓' : 'Copiar'}</button>
     </div>
     <span className="oculto" aria-live="polite">{copiado ? 'Código copiado' : ''}</span>
+    <Ranura nombre="campana.avisos" pedidoId={compra.pedidoId} config={config} compacto />
     <Enlace a={construir('seguimiento', { pedidoId: compra.pedidoId })} className="campana-seguir" onClick={alSeguir}>Ver seguimiento →</Enlace>
   </li>
 }

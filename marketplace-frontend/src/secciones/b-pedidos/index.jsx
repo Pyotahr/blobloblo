@@ -8,17 +8,18 @@
 import React from 'react'
 import { Pendiente } from '../Pendiente.jsx'
 
-// TODO(célula B) · ranura producto.compra · página /producto/:id
-// Recibe: producto, config, navegar. Lo que pide el Hito 1:
-//  - Botón «Comprar»; cantidad entera de 1 a 20, validada antes de llamar (§4.3).
+// TODO(célula B) · ranura compra.pedido · página /compra/:id (ADR A-0004)
+// El botón «Comprar» de la ficha es de A y abre esta pantalla. Aquí va el formulario del pedido.
+// Recibe: producto, config, navegar, alCrearPedido y, si el pedido ya existe (recarga), pedidoId.
+// Lo que pide el Hito 1:
+//  - Cantidad entera de 1 a 20, validada antes de llamar (§4.3), y botón «Confirmar compra».
 //  - POST {config.pedidos}/api/v1/pedidos SIN precio (§3.2.1 caso 2).
 //  - Idempotency-Key UUID v4 en sessionStorage por intento de compra; se descarta al llegar a un
 //    estado final o al cambiar producto o cantidad. Un doble clic usa la misma clave (§6.2, §3.2.1 caso 6).
-//  - 202 → navegar a /seguimiento/:pedidoId (§3.2.1 caso 6).
-//  - 202 → además, avisar a la campana de la cabecera (célula A) con el artículo y el código:
-//      import { avisarCompra } from '../../comun/avisosCompra.js'
-//      avisarCompra({ pedidoId, nombre: producto.nombre })
-//    La campana suena, se abre y muestra el código copiable. Si B no la llama, la campana queda vacía.
+//  - 202 → llamar a alCrearPedido(pedidoId). Cambia por A-0004: ya no se navega al seguimiento.
+//    A deja el código en la URL, hace sonar la campana y monta en esta misma pantalla el estado
+//    del pedido (B), el resultado del pago (D) y los avisos (E). No hace falta llamar a avisarCompra.
+//  - El frontend nunca cobra: el cobro lo pide B a D dentro de la saga.
 //  - Más de 5 s → «Resultado incierto, reintentando» con la misma clave, con máximo de reintentos
 //    y luego reintento manual (§6.2, §4.4).
 //  - 422 PRODUCTO_NO_ENCONTRADO → «Producto no existe» y Volver (§3.2.1 caso 3).
@@ -27,7 +28,7 @@ export function Compra(props) {
   return <Pendiente celula="B" que="Crear pedido" {...props} />
 }
 
-// TODO(célula B) · ranura seguimiento.pedido · página /seguimiento/:pedidoId
+// TODO(célula B) · ranuras seguimiento.pedido (/seguimiento/:pedidoId) y compra.estado (/compra/:id)
 // Recibe: pedidoId, config, navegar. Lo que pide el Hito 1:
 //  - GET {config.pedidos}/api/v1/pedidos/{pedidoId} cada 3 s hasta un estado final:
 //    CONFIRMADO, o CANCELADO con motivo (§3.2.1 caso 7).

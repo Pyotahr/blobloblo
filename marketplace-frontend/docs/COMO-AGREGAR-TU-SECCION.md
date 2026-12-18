@@ -9,7 +9,7 @@ Todo lo que sigue sale del informe del Hito 1 (tabla §1.2 «Aporte al frontend�
 | A | `src/secciones/a-catalogo/` y `src/comun/` | Estructura, navegación, catálogo y config.json |
 | B | `src/secciones/b-pedidos/` | Formulario de compra y vista de estado del pedido |
 | C | `src/secciones/c-inventario/` | Disponibilidad en catálogo y compra |
-| D | `src/secciones/d-pagos/` | Resultado del pago en el seguimiento |
+| D | `src/secciones/d-pagos/` | Resultado del pago en la compra y el seguimiento |
 | E | `src/secciones/e-despacho-notificaciones/` | Seguimiento del despacho y avisos del pedido |
 
 Cada `index.jsx` empieza con «ESTE ARCHIVO LO INGRESA LA CÉLULA X» y tiene, sobre cada componente, un comentario `TODO(célula X)` con lo que el Hito 1 pide a esa pantalla. Mientras no se reemplace, el componente muestra «pendiente de implementar por la célula X».
@@ -18,13 +18,28 @@ Cada `index.jsx` empieza con «ESTE ARCHIVO LO INGRESA LA CÉLULA X» y tiene, s
 
 | Célula | Carpeta | Ranura (punto de montaje) | Página | Componente a reemplazar |
 |---|---|---|---|---|
-| B | `src/secciones/b-pedidos/` | `producto.compra` | `/producto/:id` | `Compra` |
+| B | `src/secciones/b-pedidos/` | `compra.pedido` | `/compra/:id` | `Compra` |
+| B | `src/secciones/b-pedidos/` | `compra.estado` | `/compra/:id` | `EstadoPedido` |
 | B | `src/secciones/b-pedidos/` | `seguimiento.pedido` | `/seguimiento/:pedidoId` | `EstadoPedido` |
 | C | `src/secciones/c-inventario/` | `catalogo.disponibilidad` | `/` (cada tarjeta) | `DisponibilidadTarjeta` |
 | C | `src/secciones/c-inventario/` | `producto.disponibilidad` | `/producto/:id` | `Disponibilidad` |
+| C | `src/secciones/c-inventario/` | `compra.disponibilidad` | `/compra/:id` | `Disponibilidad` |
+| D | `src/secciones/d-pagos/` | `compra.pago` | `/compra/:id` | `ResultadoPago` |
 | D | `src/secciones/d-pagos/` | `seguimiento.pago` | `/seguimiento/:pedidoId` | `ResultadoPago` |
 | E | `src/secciones/e-despacho-notificaciones/` | `seguimiento.despacho` | `/seguimiento/:pedidoId` | `EstadoDespacho` |
 | E | `src/secciones/e-despacho-notificaciones/` | `seguimiento.notificaciones` | `/seguimiento/:pedidoId` | `Notificaciones` |
+| E | `src/secciones/e-despacho-notificaciones/` | `compra.avisos` | `/compra/:id` | `Notificaciones` |
+| E | `src/secciones/e-despacho-notificaciones/` | `campana.avisos` | Campana de la cabecera | `AvisoCampana` |
+
+### La pantalla de compra (`/compra/:id`, ADR A-0004)
+
+El botón «Comprar» de la ficha es de A y abre esta pantalla. A pone el resumen del producto y el orden de los pasos:
+
+1. **Disponibilidad** (C).
+2. **Tu pedido** (B): cantidad y «Confirmar compra».
+3. **Estado del pedido** (B), 4. **Pago** (D) y 5. **Avisos** (E): se montan cuando B avisa que creó el pedido.
+
+El frontend **nunca cobra**: el cobro lo pide B a D dentro de la saga. D solo muestra el resultado.
 
 La fuente de verdad es `src/secciones/ranuras.js`, y `tests/secciones.test.js` comprueba que cada ranura tenga su componente.
 
@@ -33,12 +48,15 @@ La fuente de verdad es `src/secciones/ranuras.js`, y `tests/secciones.test.js` c
 | Página | Propiedades |
 |---|---|
 | `/` (tarjeta) y `/producto/:id` | `producto` (objeto del contrato de A: `id`, `nombre`, `precio`, `moneda`, ...), `config`, `navegar` |
+| `/compra/:id`, pasos 1 y 2 | `producto`, `config`, `navegar`; B además recibe `alCrearPedido(pedidoId)` y, si el pedido ya existe, `pedidoId` |
+| `/compra/:id`, pasos 3 a 5 | `pedidoId` (UUID ya validado, nunca vacío), `config`, `navegar` |
+| Campana (`campana.avisos`) | `pedidoId`, `config`, `compacto` (`true`: usa una o dos líneas) |
 | `/seguimiento/:pedidoId` | `pedidoId` (ya validado: `^[A-Za-z0-9._~-]{1,64}$`), `config`, `navegar` |
 
 - `config.<servicio>` es la URL base de tu API (`pedidos`, `inventario`, `pagos`, `despacho`, `notificaciones`). **No uses `VITE_*` ni escribas URL a mano.**
 - `navegar('/seguimiento/' + id)` cambia de página sin recargar. Para construir rutas usa `construir('seguimiento', { pedidoId })` de `src/comun/rutas.js`.
 - «Seguimiento» del menú («Consultar compra» en el Hito 1, figura 3) abre `/seguimiento` (célula A): la misma página con los cuatro espacios a la vista, pero sin montar las ranuras. Al ingresar un código pasa a `/seguimiento/:pedidoId` y ahí se montan las de B, D y E: tu componente nunca recibe un `pedidoId` vacío.
-- La ranura `producto.compra` solo se muestra cuando el catálogo entregó un precio válido. Tu sección nunca recibe un precio inventado.
+- La pantalla de compra solo monta las ranuras cuando el catálogo entregó un precio válido. Tu sección nunca recibe un precio inventado.
 
 ## 3. Cómo llamar a tu API
 
@@ -57,7 +75,7 @@ const r = await pedir(config.pedidos, '/api/v1/pedidos', {
 - Para mostrar el resultado usa `<Estado resultado={r} mensajesError={{ TU_CODIGO: 'texto' }} reintentar={fn}>` de `src/comun/estado.jsx`.
 - Para un GET al montar, el hook `usePedido(baseUrl, ruta)` devuelve `[resultado, reintentar]`.
 - Para consultar cada 3 s (seguimiento), llama a `pedir` en un `setInterval` y detente al llegar a un estado final.
-- **Célula B, al crear un pedido:** después del `202`, llama a `avisarCompra({ pedidoId, nombre: producto.nombre })` de `src/comun/avisosCompra.js` (la campana de la cabecera suena y muestra el código copiable) y navega a `construir('seguimiento', { pedidoId })` (Hito 1, §3.2.1 caso 6). El seguimiento solo acepta un `pedidoId` con formato UUID.
+- **Célula B, al crear un pedido:** después del `202`, llama a `alCrearPedido(pedidoId)` (ADR A-0004). A deja el código en la URL, hace sonar la campana y monta en la misma pantalla el estado del pedido, el pago y los avisos. Ya no hace falta llamar a `avisarCompra` ni navegar al seguimiento. El `pedidoId` debe ser un UUID.
 
 ## 4. Reglas
 

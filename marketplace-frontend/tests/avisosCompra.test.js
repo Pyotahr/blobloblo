@@ -38,8 +38,12 @@ test('un reintento con el mismo pedido no duplica el aviso', () => {
   assert.equal(agregar(agregar([], a), { ...a, nombre: 'A' }).length, 1)
 })
 
-test('el aviso lo dispara B: la campana de A no llama a ninguna API', () => {
-  const campana = readFileSync(new URL('../src/comun/Campana.jsx', import.meta.url), 'utf8')
-  assert.doesNotMatch(campana, /import[^\n]*\bavisarCompra\b|pedir\(|fetch\(/)
-  assert.match(readFileSync(new URL('../src/secciones/b-pedidos/index.jsx', import.meta.url), 'utf8'), /avisarCompra\(\{ pedidoId, nombre: producto\.nombre \}\)/)
+test('el aviso sale del 202 de B: la pantalla de compra lo dispara y la campana no llama a ninguna API (A-0004)', () => {
+  const leer = (r) => readFileSync(new URL(r, import.meta.url), 'utf8')
+  assert.doesNotMatch(leer('../src/comun/Campana.jsx'), /import[^\n]*\bavisarCompra\b|pedir\(|fetch\(/)
+  // A solo avisa dentro de alCrearPedido, que B llama tras el 202 con un pedidoId válido.
+  const compra = leer('../src/secciones/a-catalogo/PaginaCompra.jsx')
+  assert.match(compra, /const alCrearPedido = useCallback\(\(nuevo\) => \{\n\s+if \(!esPedidoId\(nuevo\)\) return false[\s\S]*avisarCompra\(\{ pedidoId: codigo, nombre: producto\.nombre \}\)/)
+  assert.equal(compra.match(/avisarCompra\(/g).length, 1)
+  assert.match(leer('../src/secciones/b-pedidos/index.jsx'), /llamar a alCrearPedido\(pedidoId\)/)
 })

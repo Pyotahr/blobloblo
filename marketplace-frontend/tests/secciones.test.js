@@ -24,12 +24,14 @@ test('las cuatro células B–E tienen espacio propio y ninguna ranura es de A',
   assert.deepEqual([...duenas].sort(), ['B', 'C', 'D', 'E'])
 })
 
-test('las ranuras siguen la tabla §1.2 del Hito 1 (aporte de cada célula al frontend)', () => {
+test('las ranuras siguen la tabla §1.2 del Hito 1, con la pantalla de compra de A-0004', () => {
   const de = (c) => Object.entries(ranuras).filter(([, r]) => r.celula === c).map(([n]) => n).sort()
-  assert.deepEqual(de('B'), ['producto.compra', 'seguimiento.pedido'])
-  assert.deepEqual(de('C'), ['catalogo.disponibilidad', 'producto.disponibilidad'])
-  assert.deepEqual(de('D'), ['seguimiento.pago'])
-  assert.deepEqual(de('E'), ['seguimiento.despacho', 'seguimiento.notificaciones'])
+  assert.deepEqual(de('B'), ['compra.estado', 'compra.pedido', 'seguimiento.pedido'])
+  assert.deepEqual(de('C'), ['catalogo.disponibilidad', 'compra.disponibilidad', 'producto.disponibilidad'])
+  assert.deepEqual(de('D'), ['compra.pago', 'seguimiento.pago'])
+  assert.deepEqual(de('E'), ['campana.avisos', 'compra.avisos', 'seguimiento.despacho', 'seguimiento.notificaciones'])
+  // El botón «Comprar» es de A: ya no existe una ranura de B en la ficha.
+  assert.equal(ranuras['producto.compra'], undefined)
   for (const r of Object.values(ranuras)) assert.equal(r.carpeta, celulas[r.celula].carpeta)
 })
 

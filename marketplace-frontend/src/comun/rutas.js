@@ -5,6 +5,9 @@ export const rutas = [
   { id: 'catalogo', patron: '/', titulo: 'Catálogo' },
   // El id sigue el patrón del contrato de A (openapi.yaml): un id que el catálogo rechazaría con 400 es «no encontrada».
   { id: 'producto', patron: '/producto/:id', titulo: 'Producto', params: { id: /^[A-Za-z0-9-]{1,40}$/ } },
+  // Pantalla de compra (ADR A-0004): A pone la página y el botón «Comprar»; B, C, D y E montan sus ranuras.
+  // Tras crear el pedido se agrega ?pedido=<uuid> para que recargar no pierda el resultado.
+  { id: 'compra', patron: '/compra/:id', titulo: 'Compra', params: { id: /^[A-Za-z0-9-]{1,40}$/ } },
   { id: 'buscar-pedido', patron: '/seguimiento', titulo: 'Seguimiento' },
   { id: 'seguimiento', patron: '/seguimiento/:pedidoId', titulo: 'Seguimiento' },
   // Páginas informativas de la barra lateral (célula A), sin llamadas a APIs.
